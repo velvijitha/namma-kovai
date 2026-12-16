@@ -1,0 +1,67 @@
+package com.nammakovai;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.nammakovai.support.IntegrationTest;
+import org.flywaydb.core.Flyway;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.web.servlet.assertj.MockMvcTester;
+
+/** Smoke test: does the application start, migrate the database and report healthy? */
+@IntegrationTest
+class ApplicationStartupTests {
+
+    @Autowired
+    private MockMvcTester mvc;
+
+    @Autowired
+    private Flyway flyway;
+
+    @Autowired
+    private JdbcTemplate jdbc;
+
+    @Autowired
+    private StringRedisTemplate redis;
+
+    @Test
+    void flywayAppliesEveryMigration() {
+        assertThat(flyway.info().pending()).isEmpty();
+        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("2");
+
+        Integer tables = jdbc.queryForObject("""
+                SELECT count(*) FROM information_schema.tables
+                WHERE table_schema = 'public' AND table_name <> 'flyway_schema_history'
+                """, Integer.class);
+        assertThat(tables).isEqualTo(19);
+    }
+
+    @Test
+    void redisStoresAndReturnsAValue() {
+        redis.opsForValue().set("smoke-test", "hello");
+
+        assertThat(redis.opsForValue().get("smoke-test")).isEqualTo("hello");
+    }
+
+    @Test
+    void healthIsUpAndHidesInternalDetails() {
+        assertThat(mvc.get().uri("/actuator/health")).hasStatusOk()
+                .bodyJson().extractingPath("$.status").isEqualTo("UP");
+        assertThat(mvc.get().uri("/actuator/health")).bodyJson().doesNotHavePath("$.components");
+        assertThat(mvc.get().uri("/actuator/health/readiness")).hasStatusOk();
+    }
+
+    @Test
+    void sensitiveActuatorEndpointsAreNotExposed() {
+        assertThat(mvc.get().uri("/actuator/env")).hasStatus(404);
+        assertThat(mvc.get().uri("/actuator/beans")).hasStatus(404);
+    }
+
+    @Test
+    void apiDocumentationListsOurEndpoints() {
+        assertThat(mvc.get().uri("/v3/api-docs")).hasStatusOk()
+                .bodyJson().hasPath("$.paths['/api/v1/categories']");
+    }
+}

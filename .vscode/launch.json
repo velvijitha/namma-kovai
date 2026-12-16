@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // F5 = start PostgreSQL and Redis, then run the backend with the debugger attached.
+      "type": "java",
+      "name": "Backend (dev)",
+      "request": "launch",
+      "mainClass": "com.nammakovai.NammaKovaiApplication",
+      "projectName": "namma-kovai-backend",
+      "cwd": "${workspaceFolder}/backend",
+      "vmArgs": "-Dspring.profiles.active=dev",
+      "console": "integratedTerminal",
+      "preLaunchTask": "Start database and Redis"
+    }
+  ]
+}

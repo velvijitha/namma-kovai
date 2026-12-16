@@ -1,0 +1,4 @@
+{
+  // Reload the Java project by itself whenever pom.xml changes.
+  "java.configuration.updateBuildConfiguration": "automatic"
+}

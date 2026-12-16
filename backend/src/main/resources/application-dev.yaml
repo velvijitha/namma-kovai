@@ -1,0 +1,24 @@
+# Development on your laptop. Active when you use "mvnw spring-boot:run" or the
+# VS Code "Backend (dev)" button.
+server:
+  # Reachable from this laptop only, not from your Wi-Fi network.
+  address: 127.0.0.1
+
+spring:
+  config:
+    # Reads the same .env file as Docker Compose, so the database password is
+    # written in exactly one place and never committed to Git.
+    import: "optional:file:../.env[.properties],optional:file:./.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+management:
+  endpoint:
+    health:
+      show-details: always

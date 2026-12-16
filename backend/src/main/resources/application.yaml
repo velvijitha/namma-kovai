@@ -1,0 +1,54 @@
+# Settings shared by every environment. Environment-specific values live in
+# application-dev.yaml (your laptop) and application-prod.yaml (deployment).
+spring:
+  application:
+    name: namma-kovai-backend
+  jpa:
+    # Flyway owns the schema. Hibernate only CHECKS that the Java entities
+    # match the tables, and refuses to start if they do not.
+    hibernate:
+      ddl-auto: validate
+    # Load everything the response needs inside the service layer. Leaving this
+    # on hides slow queries that run while the JSON is being written.
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  datasource:
+    hikari:
+      # 10 reusable database connections are plenty for one backend instance.
+      maximum-pool-size: 10
+  data:
+    redis:
+      # Redis is only a cache, so give up quickly when it is down. The default is
+      # 60 seconds, which would freeze every page that uses the cache.
+      connect-timeout: 2s
+      timeout: 2s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Expose only the health check; other actuator endpoints can leak details.
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        # "Ready for traffic" needs the database, but NOT Redis: Redis is only a
+        # cache, so the app must stay available without it.
+        readiness:
+          include: readinessState,db
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  paths-to-match: /api/**
+
+logging:
+  pattern:
+    # Puts the request ID on every log line written while handling a request.
+    correlation: "[%X{requestId:-}] "

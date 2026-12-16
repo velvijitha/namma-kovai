@@ -1,0 +1,20 @@
+# Production. Every value comes from environment variables.
+#   - Without the DB_ values the app does not start.
+#   - Without REDIS_HOST it does start, but has no cache: /actuator/health then
+#     reports DOWN, so check that address after every deployment.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+
+# The API documentation is for developers, not for the public site.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

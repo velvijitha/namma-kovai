@@ -1,0 +1,49 @@
+# Local development services: PostgreSQL (the data) and Redis (the cache).
+# The backend and frontend containers join in Phase 11.
+#
+# Start:  docker compose up -d --wait
+# Stop:   docker compose down          (keeps your data)
+# Reset:  docker compose down -v       (DELETES the database volume)
+name: namma-kovai
+
+services:
+  postgres:
+    # PostgreSQL 17: well supported by Flyway and Testcontainers.
+    image: postgres:17-alpine
+    container_name: namma-kovai-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nammakovai}
+      POSTGRES_USER: ${POSTGRES_USER:-nammakovai}
+      # Required: compose stops with this message if .env does not set it.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the .env file}
+    ports:
+      # 127.0.0.1 = reachable from this laptop only, not from your Wi-Fi network.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Read-only copies of the SQL files, so psql inside the container can run them.
+      - ./backend/src/main/resources/db/migration:/schema/migration:ro
+      - ./backend/src/test/resources/db:/schema/tests:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:8-alpine
+    container_name: namma-kovai-redis
+    # A pure cache: nothing is saved to disk, memory is capped, and the least
+    # recently used entries are dropped first. PostgreSQL stays the only
+    # source of truth, so losing Redis never loses data.
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  postgres-data:
