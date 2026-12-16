@@ -1,5 +1,5 @@
 # Production. Every value comes from environment variables.
-#   - Without the DB_ values the app does not start.
+#   - Without the DB_ values or JWT_SECRET the app does not start.
 #   - Without REDIS_HOST it does start, but has no cache: /actuator/health then
 #     reports DOWN, so check that address after every deployment.
 spring:
@@ -18,3 +18,11 @@ springdoc:
     enabled: false
   swagger-ui:
     enabled: false
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET}
+  # Needed for the very first start only. Remove both variables afterwards.
+  initial-admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}

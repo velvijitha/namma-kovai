@@ -1,0 +1,7 @@
+# Used by the automated tests only. These are not real secrets.
+app:
+  security:
+    jwt-secret: b25seS1mb3ItYXV0b21hdGVkLXRlc3RzLW5ldmVyLWZvci1yZWFsLXVzZQ==
+  initial-admin:
+    email: admin@test.example
+    password: test-admin-password

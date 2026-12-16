@@ -16,6 +16,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -55,6 +57,31 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(ConflictException.class)
     ResponseEntity<Object> handleConflict(ConflictException ex, WebRequest request) {
         return respond(ex, HttpStatus.CONFLICT, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(InvalidFieldException.class)
+    ResponseEntity<Object> handleInvalidField(InvalidFieldException ex, WebRequest request) {
+        return respondInvalid(ex, List.of(ex.getProblem()), new HttpHeaders(), HttpStatus.BAD_REQUEST, request);
+    }
+
+    /** Wrong login details, or a session that has ended. */
+    @ExceptionHandler(UnauthorizedException.class)
+    ResponseEntity<Object> handleUnauthorized(UnauthorizedException ex, WebRequest request) {
+        return respondUnauthorized(ex, ex.getMessage(), request);
+    }
+
+    // ---- Spring Security exceptions (see SecurityErrorHandler) --------------
+
+    /** No access token, or one that is expired or fake. */
+    @ExceptionHandler(AuthenticationException.class)
+    ResponseEntity<Object> handleAuthentication(AuthenticationException ex, WebRequest request) {
+        return respondUnauthorized(ex, "Please log in to continue.", request);
+    }
+
+    /** Logged in, but without the needed role. */
+    @ExceptionHandler(AccessDeniedException.class)
+    ResponseEntity<Object> handleAccessDenied(AccessDeniedException ex, WebRequest request) {
+        return respond(ex, HttpStatus.FORBIDDEN, "You do not have permission to do this.", request);
     }
 
     // ---- Database exceptions -----------------------------------------------
@@ -134,6 +161,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     private ResponseEntity<Object> respond(Exception ex, HttpStatus status, String detail, WebRequest request) {
         return handleExceptionInternal(
                 ex, ProblemDetail.forStatusAndDetail(status, detail), new HttpHeaders(), status, request);
+    }
+
+    /** The HTTP standard asks every 401 to say how to log in: with a Bearer token. */
+    private ResponseEntity<Object> respondUnauthorized(Exception ex, String detail, WebRequest request) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.set(HttpHeaders.WWW_AUTHENTICATE, "Bearer");
+        return handleExceptionInternal(ex, ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, detail),
+                headers, HttpStatus.UNAUTHORIZED, request);
     }
 
     private ResponseEntity<Object> respondInvalid(Exception ex, List<FieldProblem> errors,

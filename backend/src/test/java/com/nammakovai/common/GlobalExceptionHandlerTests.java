@@ -12,11 +12,16 @@ import java.sql.SQLException;
 import org.hibernate.exception.ConstraintViolationException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.MediaType;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,6 +42,11 @@ class GlobalExceptionHandlerTests {
     @Test
     void notFoundBecomes404() {
         assertProblem(mvc.get().uri("/fail/not-found").exchange(), 404, "No such place.");
+    }
+
+    @Test
+    void missingPermissionInsideAServiceBecomes403() {
+        assertProblem(mvc.get().uri("/fail/denied").exchange(), 403, "You do not have permission to do this.");
     }
 
     @Test
@@ -126,6 +136,17 @@ class GlobalExceptionHandlerTests {
     record Body(@NotBlank String name, @Min(1) @Max(5) int rating) {
     }
 
+    /** This test is about error messages only. AccessRulesTests checks the real security rules. */
+    @TestConfiguration
+    static class OpenSecurity {
+
+        @Bean
+        SecurityFilterChain allowEverything(HttpSecurity http) throws Exception {
+            return http.authorizeHttpRequests(rules -> rules.anyRequest().permitAll())
+                    .csrf(csrf -> csrf.disable()).build();
+        }
+    }
+
     /** Exists only for this test: each address fails in one particular way. */
     @RestController
     static class FailingController {
@@ -134,6 +155,7 @@ class GlobalExceptionHandlerTests {
         void fail(@PathVariable String how) {
             switch (how) {
                 case "not-found" -> throw new ResourceNotFoundException("No such place.");
+                case "denied" -> throw new AccessDeniedException("@PreAuthorize said no");
                 case "conflict" -> throw new ConflictException("Already done.");
                 case "optimistic-lock" -> throw new OptimisticLockingFailureException("stale version");
                 case "duplicate-email" -> throw violation("23505", "uq_users_email");

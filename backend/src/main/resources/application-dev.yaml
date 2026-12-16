@@ -22,3 +22,12 @@ management:
   endpoint:
     health:
       show-details: always
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET}
+    secure-cookie: false
+  # Creates the first administrator if there is none yet. Leave empty to skip.
+  initial-admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}

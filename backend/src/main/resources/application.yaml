@@ -19,6 +19,10 @@ spring:
     hikari:
       # 10 reusable database connections are plenty for one backend instance.
       maximum-pool-size: 10
+      data-source-properties:
+        # PostgreSQL error details contain the rejected values, such as the e-mail
+        # address of a duplicate sign-up. Personal data does not belong in log files.
+        logServerErrorDetail: false
   data:
     redis:
       # Redis is only a cache, so give up quickly when it is down. The default is
@@ -52,3 +56,12 @@ logging:
   pattern:
     # Puts the request ID on every log line written while handling a request.
     correlation: "[%X{requestId:-}] "
+
+# Our own settings (see AppSecurityProperties.java).
+app:
+  security:
+    issuer: namma-kovai
+    access-token-ttl: 15m
+    refresh-token-ttl: 7d
+    # The refresh cookie travels over HTTPS only. Switched off in dev (no HTTPS).
+    secure-cookie: true

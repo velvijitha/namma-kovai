@@ -3,6 +3,7 @@ package com.nammakovai;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.nammakovai.support.IntegrationTest;
+import com.nammakovai.support.TestBrowser;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +17,9 @@ class ApplicationStartupTests {
 
     @Autowired
     private MockMvcTester mvc;
+
+    @Autowired
+    private TestBrowser browser;
 
     @Autowired
     private Flyway flyway;
@@ -55,13 +59,19 @@ class ApplicationStartupTests {
 
     @Test
     void sensitiveActuatorEndpointsAreNotExposed() {
-        assertThat(mvc.get().uri("/actuator/env")).hasStatus(404);
-        assertThat(mvc.get().uri("/actuator/beans")).hasStatus(404);
+        // Even an administrator finds nothing there.
+        String token = browser.loginAs("admin@test.example", "test-admin-password").accessToken();
+
+        assertThat(browser.get("/actuator/env", token)).hasStatus(404);
+        assertThat(browser.get("/actuator/beans", token)).hasStatus(404);
     }
 
     @Test
     void apiDocumentationListsOurEndpoints() {
         assertThat(mvc.get().uri("/v3/api-docs")).hasStatusOk()
                 .bodyJson().hasPath("$.paths['/api/v1/categories']");
+        // The user ID comes from the token, so it must not appear as an input field.
+        assertThat(mvc.get().uri("/v3/api-docs")).bodyJson()
+                .doesNotHavePath("$.paths['/api/v1/users/me'].get.parameters");
     }
 }
