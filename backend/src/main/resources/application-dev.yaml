@@ -13,6 +13,9 @@ spring:
     url: jdbc:postgresql://localhost:5432/${POSTGRES_DB}
     username: ${POSTGRES_USER}
     password: ${POSTGRES_PASSWORD}
+  flyway:
+    # Also loads a few made-up places, so the app is not empty while you build.
+    locations: classpath:db/migration,classpath:db/dev-data
   data:
     redis:
       host: localhost

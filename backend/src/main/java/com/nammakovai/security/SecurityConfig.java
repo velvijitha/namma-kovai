@@ -32,7 +32,9 @@ public class SecurityConfig {
                         // Open to everyone:
                         .requestMatchers(HttpMethod.POST, AUTH_PATH + "register", AUTH_PATH + "login",
                                 AUTH_PATH + "refresh", AUTH_PATH + "logout").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/categories").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/categories", "/api/v1/cuisines",
+                                "/api/v1/destinations", "/api/v1/restaurants", "/api/v1/places/*",
+                                "/api/v1/places/*/reviews", "/media/**").permitAll()
                         .requestMatchers("/actuator/health/**").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         // Administrators only:

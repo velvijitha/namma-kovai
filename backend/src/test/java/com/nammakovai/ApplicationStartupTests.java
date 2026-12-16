@@ -73,5 +73,9 @@ class ApplicationStartupTests {
         // The user ID comes from the token, so it must not appear as an input field.
         assertThat(mvc.get().uri("/v3/api-docs")).bodyJson()
                 .doesNotHavePath("$.paths['/api/v1/users/me'].get.parameters");
+        // One input per field, otherwise the upload form in Swagger cannot work.
+        assertThat(mvc.get().uri("/v3/api-docs")).bodyJson()
+                .extractingPath("$.paths['/api/v1/admin/places/{placeId}/images'].post.parameters[*].name")
+                .asArray().contains("altText", "credit", "license");
     }
 }

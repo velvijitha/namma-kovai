@@ -13,8 +13,19 @@ spring:
     open-in-view: false
     properties:
       hibernate:
+        # Loads photos and cuisines for a whole list page with one extra query each,
+        # instead of one query per place (the "N+1 problem").
+        default_batch_fetch_size: 50
         jdbc:
           time_zone: UTC
+  jackson:
+    deserialization:
+      # Refuse 4.5 where a whole number is expected. The default silently turns it into 4.
+      accept-float-as-int: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
   datasource:
     hikari:
       # 10 reusable database connections are plenty for one backend instance.
@@ -25,6 +36,9 @@ spring:
         logServerErrorDetail: false
   data:
     redis:
+      repositories:
+        # We never store whole objects in Redis, so Spring need not look for such classes.
+        enabled: false
       # Redis is only a cache, so give up quickly when it is down. The default is
       # 60 seconds, which would freeze every page that uses the cache.
       connect-timeout: 2s
@@ -65,3 +79,6 @@ app:
     refresh-token-ttl: 7d
     # The refresh cookie travels over HTTPS only. Switched off in dev (no HTTPS).
     secure-cookie: true
+  storage:
+    # Uploaded photos. Git ignores this folder.
+    directory: uploads

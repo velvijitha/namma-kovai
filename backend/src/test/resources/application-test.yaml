@@ -2,6 +2,8 @@
 app:
   security:
     jwt-secret: b25seS1mb3ItYXV0b21hdGVkLXRlc3RzLW5ldmVyLWZvci1yZWFsLXVzZQ==
+  storage:
+    directory: target/test-uploads
   initial-admin:
     email: admin@test.example
     password: test-admin-password

@@ -3,6 +3,7 @@ package com.nammakovai.auth;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 
+import com.nammakovai.audit.AuditService;
 import com.nammakovai.support.IntegrationTest;
 import com.nammakovai.support.TestBrowser;
 import com.nammakovai.support.TestBrowser.Login;
@@ -11,7 +12,6 @@ import com.nammakovai.user.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,7 +33,7 @@ class InitialAdminCreatorTests {
     @Autowired
     private PasswordEncoder passwordEncoder;
     @Autowired
-    private JdbcClient jdbcClient;
+    private AuditService audit;
 
     @Test
     void startingTheAppCreatedOneAdminAndAnAuditEntry() {
@@ -78,7 +78,7 @@ class InitialAdminCreatorTests {
 
     private InitialAdminCreator creator(String email, String password) {
         return new InitialAdminCreator(
-                new InitialAdminProperties(email, password), users, userService, passwordEncoder, jdbcClient);
+                new InitialAdminProperties(email, password), users, userService, passwordEncoder, audit);
     }
 
     private void removeAllAdmins() {

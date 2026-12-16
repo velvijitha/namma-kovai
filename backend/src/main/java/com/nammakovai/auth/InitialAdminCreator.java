@@ -1,17 +1,20 @@
 package com.nammakovai.auth;
 
+import com.nammakovai.audit.AuditAction;
+import com.nammakovai.audit.AuditEntity;
+import com.nammakovai.audit.AuditService;
 import com.nammakovai.common.validation.PasswordRules;
 import com.nammakovai.user.RoleName;
 import com.nammakovai.user.User;
 import com.nammakovai.user.UserRepository;
 import com.nammakovai.user.UserService;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
-import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,15 +32,15 @@ public class InitialAdminCreator implements ApplicationRunner {
     private final UserRepository users;
     private final UserService userService;
     private final PasswordEncoder passwordEncoder;
-    private final JdbcClient jdbc;
+    private final AuditService audit;
 
     public InitialAdminCreator(InitialAdminProperties properties, UserRepository users, UserService userService,
-            PasswordEncoder passwordEncoder, JdbcClient jdbc) {
+            PasswordEncoder passwordEncoder, AuditService audit) {
         this.properties = properties;
         this.users = users;
         this.userService = userService;
         this.passwordEncoder = passwordEncoder;
-        this.jdbc = jdbc;
+        this.audit = audit;
     }
 
     @Override
@@ -62,11 +65,7 @@ public class InitialAdminCreator implements ApplicationRunner {
         }
         User admin = userService.create(email, passwordEncoder.encode(properties.password()),
                 "Administrator", Set.of(RoleName.CITIZEN, RoleName.ADMIN));
-        // actor_user_id stays NULL, which means "the system itself".
-        jdbc.sql("""
-                INSERT INTO audit_logs (action, entity_type, entity_id, after_state)
-                VALUES ('CREATE', 'USER', :id, '{"roles": ["CITIZEN", "ADMIN"]}'::jsonb)
-                """).param("id", admin.getId()).update();
+        audit.record(AuditAction.CREATE, AuditEntity.USER, admin.getId(), null, Map.of("roles", admin.getRoleNames()));
         log.info("Created the first administrator (user {})", admin.getId());
     }
 }

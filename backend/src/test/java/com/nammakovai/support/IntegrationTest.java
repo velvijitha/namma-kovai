@@ -15,6 +15,6 @@ import org.springframework.test.context.ActiveProfiles;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Import({TestContainersConfig.class, TestBrowser.class})
+@Import({TestContainersConfig.class, TestBrowser.class, TestAdmin.class})
 public @interface IntegrationTest {
 }

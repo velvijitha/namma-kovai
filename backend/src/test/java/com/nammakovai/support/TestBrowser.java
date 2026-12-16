@@ -6,6 +6,7 @@ import java.io.UnsupportedEncodingException;
 import java.util.UUID;
 import org.springframework.boot.test.context.TestComponent;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
@@ -68,7 +69,31 @@ public class TestBrowser {
     }
 
     public MvcTestResult get(String uri, String accessToken) {
-        return mvc.get().uri(uri).header(HttpHeaders.AUTHORIZATION, "Bearer " + accessToken).exchange();
+        return send(HttpMethod.GET, uri, accessToken, null);
+    }
+
+    public MvcTestResult post(String uri, String accessToken, String json) {
+        return send(HttpMethod.POST, uri, accessToken, json);
+    }
+
+    public MvcTestResult put(String uri, String accessToken, String json) {
+        return send(HttpMethod.PUT, uri, accessToken, json);
+    }
+
+    public MvcTestResult delete(String uri, String accessToken) {
+        return send(HttpMethod.DELETE, uri, accessToken, null);
+    }
+
+    /** Without a token this is a visitor who is not logged in. */
+    public MvcTestResult send(HttpMethod method, String uri, String accessToken, String json) {
+        var request = mvc.method(method).uri(uri);
+        if (accessToken != null) {
+            request.header(HttpHeaders.AUTHORIZATION, "Bearer " + accessToken);
+        }
+        if (json != null) {
+            request.contentType(MediaType.APPLICATION_JSON).content(json);
+        }
+        return request.exchange();
     }
 
     public MvcTestResult postJson(String uri, String json) {
