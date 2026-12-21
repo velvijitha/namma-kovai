@@ -5,7 +5,8 @@ import { useAuth } from "../auth/AuthContext";
 import { MAIN_TABS, SITEMAP } from "../content/sections";
 import { Logo } from "./Logo";
 
-function SearchBox({ className = "" }: { className?: string }) {
+/** The search box: small in the header, large at the top of the home page. */
+export function SearchBox({ className = "", large = false, label = "Search namma kovai" }: { className?: string; large?: boolean; label?: string }) {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const location = useLocation();
@@ -26,15 +27,17 @@ function SearchBox({ className = "" }: { className?: string }) {
 
   return (
     <form role="search" onSubmit={submit} className={`relative ${className}`}>
-      <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-muted" />
+      <Search aria-hidden className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted ${large ? "left-4 size-5" : "left-3 size-[18px]"}`} />
       <input
         type="search"
         value={text}
         onChange={(event) => setText(event.target.value)}
         maxLength={60}
-        placeholder="Biryani, Peelamedu, PSG..."
-        aria-label="Search namma kovai"
-        className="w-full rounded-md border border-line bg-surface py-2 pl-10 pr-3 text-[15px] text-ink outline-none transition-colors placeholder:text-muted focus:border-link"
+        placeholder={large ? "Biryani, Peelamedu, PSG..." : "Search Kovai"}
+        aria-label={label}
+        className={`w-full border border-line bg-surface text-ink outline-none transition-colors placeholder:text-muted focus:border-lime ${large
+          ? "rounded-xl py-3.5 pl-12 pr-4 text-base"
+          : "rounded-md py-2 pl-10 pr-3 text-[15px]"}`}
       />
     </form>
   );
@@ -65,8 +68,11 @@ function Account() {
   );
 }
 
+/** Tabs that only fit on wide screens; between 1024 and 1280 px they are under "More". */
+const WIDE_ONLY = ["/entertainment", "/areas"];
+
 /** The red line under the current page is the only place the header uses colour. */
-const TAB = "shrink-0 border-b-[3px] py-3 text-[15px] font-medium transition-colors xl:py-[21px]";
+const TAB = "shrink-0 border-b-[3px] py-3 text-[15px] font-medium transition-colors lg:py-[21px]";
 const tabColour = (active: boolean) => (active ? "border-kovai text-ink" : "border-transparent text-muted hover:text-ink");
 
 /** The panel behind "More": every page of the sitemap. */
@@ -112,20 +118,23 @@ export function Layout() {
         Skip to content
       </a>
       <header className="sticky top-0 z-30 border-b border-line bg-page">
-        <div className="page-width flex flex-wrap items-center gap-x-5 xl:flex-nowrap xl:gap-x-8">
-          <Link to="/" className="shrink-0 py-3 xl:py-0" aria-label="namma kovai home">
-            <Logo className="h-8 w-auto" />
+        <div className="page-width flex flex-wrap items-center gap-x-5 lg:flex-nowrap lg:gap-x-6 xl:gap-x-8">
+          <Link to="/" className="shrink-0 py-3 lg:py-0" aria-label="namma kovai home">
+            <Logo className="h-10 w-auto" />
           </Link>
-          <span className="order-2 ml-auto lg:order-4 lg:ml-0 xl:order-4"><Account /></span>
-          <SearchBox className="order-3 w-full lg:ml-auto lg:w-72 xl:w-60" />
-          <div className="order-4 flex w-full min-w-0 items-end gap-6 xl:order-2 xl:w-auto">
-            <nav aria-label="Main" className="no-scrollbar flex min-w-0 gap-5 overflow-x-auto xl:gap-6">
+          <span className="order-2 ml-auto lg:order-4 lg:ml-0"><Account /></span>
+          <SearchBox className="order-3 w-full lg:ml-auto lg:w-52 xl:w-64" />
+          <div className="order-4 flex w-full min-w-0 items-end gap-6 lg:order-2 lg:w-auto">
+            <nav aria-label="Main" className="no-scrollbar flex min-w-0 gap-5 overflow-x-auto lg:overflow-visible xl:gap-6">
               {tabs.map(({ to, label }) => (
-                <NavLink key={to} to={to} className={({ isActive }) => `${TAB} ${tabColour(isActive)}`}>{label}</NavLink>
+                <NavLink key={to} to={to}
+                  className={({ isActive }) => `${TAB} ${tabColour(isActive)} ${WIDE_ONLY.includes(to) ? "lg:max-xl:hidden" : ""}`}>
+                  {label}
+                </NavLink>
               ))}
             </nav>
             <button ref={moreButton} type="button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(!menuOpen)}
-              className={`${TAB} ml-auto flex items-center gap-1 xl:ml-0 ${tabColour(menuOpen)}`}>
+              className={`${TAB} ml-auto flex items-center gap-1 lg:ml-0 ${tabColour(menuOpen)}`}>
               More
               {menuOpen ? <X aria-hidden className="size-4" /> : <ChevronDown aria-hidden className="size-4" />}
             </button>
@@ -141,7 +150,7 @@ export function Layout() {
       <footer className="mt-20 bg-surface">
         <div className="page-width grid gap-10 py-12 md:grid-cols-[1fr_1.4fr]">
           <div className="max-w-sm">
-            <Logo className="h-10 w-auto" />
+            <Logo className="h-12 w-auto" />
             <p className="mt-5 text-sm leading-relaxed text-muted">
               Kovai is this city, and also the small red gourd that climbs the hedges here. That is the fruit in our name.
             </p>

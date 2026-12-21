@@ -15,7 +15,7 @@ export function NotFoundPage() {
           <ButtonLink to="/areas">Explore areas</ButtonLink>
         </div>
       </div>
-      <Photo picture={examplePicture("city-flyover")} label={false} className="aspect-[4/3] rounded-md" />
+      <Photo picture={examplePicture("city-flyover")} label={false} className="aspect-[4/3] rounded-2xl" />
     </div>
   );
 }

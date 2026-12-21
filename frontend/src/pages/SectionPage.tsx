@@ -93,6 +93,21 @@ function useFilters(info: SectionInfo) {
 }
 
 /** One section of the sitemap, e.g. "Hotels & Stays": filters beside the listings, then the guide text. */
+/** The three example photos beside each section's title. */
+const STACKS: Record<SectionInfo["section"], string[]> = {
+  FOOD: ["biryani-3", "dosa-2", "chicken65-3"],
+  STAYS: ["room-1", "hotelpool-1", "lobby-1"],
+  VISIT: ["gopuram-1", "waterfall-1", "tea-garden-1"],
+  SHOPPING: ["saree-1", "jewellery-1", "vegetables-1"],
+  EDUCATION: ["library-2", "lecture-1", "lab-1"],
+  CAREERS: ["laptop-1", "workshop-1", "conference-1"],
+  HEALTH: ["stethoscope-2", "pharmacy-1", "dental-1"],
+  ENTERTAINMENT: ["cinema-1", "popcorn-1", "arcade-1"],
+  SPORTS: ["turf-1", "gym-1", "cricket-1"],
+  SERVICES: ["post-1", "coins-1", "petrol-1"],
+  TRANSPORT: ["bus-1", "train-1", "auto-1"],
+};
+
 export function SectionPage({ info }: { info: SectionInfo }) {
   const { filter, set, filtered, clear } = useFilters(info);
   const categories = useQuery({ queryKey: ["categories", info.section], queryFn: () => listCategories({ section: info.section }) });
@@ -116,7 +131,7 @@ export function SectionPage({ info }: { info: SectionInfo }) {
   return (
     <div className="page-width space-y-12 py-8 sm:py-12">
       <title>{`${info.title} in Coimbatore – namma kovai`}</title>
-      <PageTitle title={info.title} subtitle={info.intro}>
+      <PageTitle title={info.title} subtitle={info.intro} photos={STACKS[info.section]}>
         <p className="text-sm text-muted">
           {total === undefined ? " "
             : filtered ? `${total} ${total === 1 ? "listing matches" : "listings match"} your filters.`

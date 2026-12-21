@@ -19,7 +19,7 @@ export function AboutPage() {
         <PageTitle title="About Coimbatore" subtitle={OVERVIEW} />
         {TOWN_HALL && (
           <figure>
-            <Photo picture={TOWN_HALL} label={false} className="aspect-[4/3] rounded-md" />
+            <Photo picture={TOWN_HALL} label={false} className="aspect-[4/3] rounded-2xl" />
             <figcaption className="mt-2 text-xs text-muted">{TOWN_HALL.alt}. <PhotoCredit picture={{ ...TOWN_HALL, example: false }} /></figcaption>
           </figure>
         )}
@@ -42,7 +42,7 @@ export function AboutPage() {
           <h2 id="food-title" className="font-board text-[34px] leading-none">Kongu food, and what to eat</h2>
           {MEALS && (
             <figure className="mt-5">
-              <Photo picture={MEALS} label={false} className="aspect-[4/3] rounded-md" />
+              <Photo picture={MEALS} label={false} className="aspect-[4/3] rounded-2xl" />
               <figcaption className="mt-2 text-xs text-muted">{MEALS.alt}. <PhotoCredit picture={{ ...MEALS, example: false }} /></figcaption>
             </figure>
           )}

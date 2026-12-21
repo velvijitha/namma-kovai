@@ -23,19 +23,29 @@ function Status({ place }: { place: Place }) {
   return good.length > 0 ? <p className="mt-1 text-[13px] text-link">{good.join(" · ")}</p> : null;
 }
 
+/** Width of a card in a row: swiped on a phone, one column of a grid from 1024 px. */
+export const ROW_CARD = "w-[72vw] sm:w-[300px] lg:w-auto";
+
 /**
  * One place in a list: a photo, the name, what it is and where. The picture chosen for the card
  * goes along to the place page, so the page opens with the same photo.
  */
-export function PlaceCard({ place, picture, wide, big }: { place: Place; picture: Picture | null; wide?: boolean; big?: boolean }) {
+export function PlaceCard({ place, picture, wide, big, className = "" }: {
+  place: Place;
+  picture: Picture | null;
+  /** In a row that scrolls sideways on phones. */
+  wide?: boolean;
+  big?: boolean;
+  className?: string;
+}) {
   return (
     <Link
       to={`/p/${place.slug}`}
       state={{ picture: picture?.example ? picture.id : null }}
-      className={`group block shrink-0 snap-start ${wide ? "w-[72vw] sm:w-[280px]" : "w-full"}`}
+      className={`group block shrink-0 snap-start ${wide ? ROW_CARD : "w-full"} ${className}`}
     >
-      <Photo picture={picture} className={`rounded-md ${big ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[4/3]"}`} />
-      <div className="pt-2.5">
+      <Photo picture={picture} zoom className={`rounded-xl ${big ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[4/3]"}`} />
+      <div className="pt-3">
         <div className="flex items-start justify-between gap-3">
           <h3 className={`font-board leading-tight text-ink decoration-kovai decoration-2 underline-offset-4 group-hover:underline ${big ? "text-2xl sm:text-3xl" : "text-xl"}`}>
             {place.name}
@@ -56,8 +66,8 @@ export function PlaceCard({ place, picture, wide, big }: { place: Place; picture
 
 export function PlaceCardSkeleton({ wide }: { wide?: boolean }) {
   return (
-    <div className={`shrink-0 ${wide ? "w-[72vw] sm:w-[280px]" : "w-full"}`} aria-hidden>
-      <div className="aspect-[4/3] animate-pulse rounded-md bg-surface" />
+    <div className={`shrink-0 ${wide ? ROW_CARD : "w-full"}`} aria-hidden>
+      <div className="aspect-[4/3] animate-pulse rounded-xl bg-surface" />
       <div className="mt-3 h-5 w-2/3 animate-pulse rounded bg-surface" />
       <div className="mt-2 h-4 w-1/2 animate-pulse rounded bg-surface" />
     </div>
@@ -100,7 +110,7 @@ export function PlaceList({ places }: { places: Place[] }) {
         return (
           <li key={place.id} className="border-b border-line">
             <Link to={`/p/${place.slug}`} state={{ picture: picture?.example ? picture.id : null }} className="group flex gap-4 py-3.5">
-              <Photo picture={picture} label={false} className="aspect-[4/3] w-24 shrink-0 rounded-sm sm:w-28" />
+              <Photo picture={picture} label={false} zoom className="aspect-[4/3] w-24 shrink-0 rounded-lg sm:w-28" />
               <div className="min-w-0 flex-1">
                 <h3 className="font-board text-lg leading-tight decoration-kovai decoration-2 underline-offset-4 group-hover:underline">{place.name}</h3>
                 <p className="mt-0.5 line-clamp-1 text-sm text-muted">{cardDetails(place)}</p>
@@ -121,7 +131,7 @@ export function PlaceListSkeleton({ count = 6 }: { count?: number }) {
     <div className="grid gap-x-8 sm:grid-cols-2" aria-hidden>
       {Array.from({ length: count }, (_, index) => (
         <div key={index} className="flex gap-4 border-b border-line py-3.5">
-          <div className="aspect-[4/3] w-24 animate-pulse rounded-sm bg-surface sm:w-28" />
+          <div className="aspect-[4/3] w-24 animate-pulse rounded-lg bg-surface sm:w-28" />
           <div className="flex-1 space-y-2 pt-1"><div className="h-4 w-2/3 rounded bg-surface" /><div className="h-3 w-1/2 rounded bg-surface" /></div>
         </div>
       ))}

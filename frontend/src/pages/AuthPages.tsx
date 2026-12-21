@@ -13,7 +13,7 @@ function AuthCard({ title, subtitle, children }: { title: string; subtitle: stri
   return (
     <div className="mx-auto grid w-full max-w-5xl gap-10 px-4 py-8 sm:px-6 sm:py-12 md:grid-cols-[1fr_1fr] md:gap-14">
       <figure className="hidden md:block">
-        <Photo picture={SIDE_PHOTO} label={false} className="aspect-[4/5] rounded-md" />
+        <Photo picture={SIDE_PHOTO} label={false} className="aspect-[4/5] rounded-2xl" />
         {SIDE_PHOTO && <figcaption className="mt-2 text-xs text-muted">{SIDE_PHOTO.alt}. <PhotoCredit picture={{ ...SIDE_PHOTO, example: false }} /></figcaption>}
       </figure>
       <div className="md:pt-6">

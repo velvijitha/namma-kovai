@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { Closure, Verification } from "../api/types";
 import { closureLabel, verificationLabel } from "../lib/format";
+import { PhotoStack } from "./PhotoStack";
 
 /** Green chip like "4.3 ★". A place without reviews shows nothing on cards, never "0 stars". */
 export function RatingBadge({ rating, count, large }: { rating: number | null; count?: number; large?: boolean }) {
@@ -73,12 +74,22 @@ export function SectionHeading({ title, subtitle, link, id, extra }: {
   );
 }
 
-export function PageTitle({ title, subtitle, children }: { title: string; subtitle?: ReactNode; children?: ReactNode }) {
-  return (
-    <header className="space-y-3">
+/** A page's title. With `photos`, three example photos sit beside it in a tilted stack. */
+export function PageTitle({ title, subtitle, photos, children }: { title: string; subtitle?: ReactNode; photos?: string[]; children?: ReactNode }) {
+  const text = (
+    <div className="space-y-3">
       <h1 className="font-board text-[44px] leading-[0.95] sm:text-6xl">{title}</h1>
       {subtitle && <p className="max-w-2xl text-[17px] leading-relaxed text-muted">{subtitle}</p>}
       {children}
+    </div>
+  );
+  if (!photos) {
+    return <header>{text}</header>;
+  }
+  return (
+    <header className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-12">
+      {text}
+      <PhotoStack ids={photos} className="mx-auto w-full max-w-[300px] py-2 md:max-w-none" />
     </header>
   );
 }

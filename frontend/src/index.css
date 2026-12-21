@@ -28,7 +28,8 @@
   --color-line: #26382d;      /* rules between things */
   --color-tint: #182a20;      /* quiet labels */
   --color-link: #7fb68f;      /* links */
-  --color-kovai: #d9432f;     /* the fruit: the current page and dates */
+  --color-kovai: #d9432f;     /* kovai red: the current page, dates, the logo tag's shadow */
+  --color-lime: #c8f73c;      /* the logo tag */
   --color-warn: #e8c36a;      /* things to check before you go */
   --color-danger: #f08a80;    /* errors and closures */
 }

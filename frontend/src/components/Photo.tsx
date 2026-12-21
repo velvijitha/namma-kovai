@@ -4,7 +4,7 @@ import type { Picture } from "../content/pictures";
  * A photo that fills its box. Example photos carry a small "Example photo" label in the corner, so
  * nobody takes a stock plate of biryani for a picture of that restaurant.
  */
-export function Photo({ picture, large, eager, className = "", label = true }: {
+export function Photo({ picture, large, eager, className = "", label = true, zoom = false }: {
   picture: Picture | null;
   /** Use the large copy (place pages, the home page). */
   large?: boolean;
@@ -13,6 +13,8 @@ export function Photo({ picture, large, eager, className = "", label = true }: {
   className?: string;
   /** Show "Example photo" on example photos. */
   label?: boolean;
+  /** Zoom in a little when the card around it (a "group") is hovered. */
+  zoom?: boolean;
 }) {
   if (!picture) {
     return <div aria-hidden className={`bg-surface ${className}`} />;
@@ -26,7 +28,7 @@ export function Photo({ picture, large, eager, className = "", label = true }: {
         alt={picture.example ? `Example photo: ${picture.alt}` : picture.alt}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
-        className="size-full object-cover"
+        className={`size-full object-cover ${zoom ? "transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none" : ""}`}
       />
       {picture.example && label && (
         <span aria-hidden className="absolute bottom-2 left-2 rounded-sm bg-page/75 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-ink/80">

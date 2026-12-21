@@ -20,7 +20,7 @@ import { NotFoundPage } from "./NotFoundPage";
 /**
  * No photo of this place yet: show the example photo its card showed, and say plainly what it is.
  */
-function ExampleGallery({ place }: { place: Place }) {
+function ExampleGallery({ place, className }: { place: Place; className: string }) {
   const state = useLocation().state as { picture?: string | null } | null;
   const picture = placeExample(place, state?.picture);
   if (!picture) {
@@ -28,7 +28,7 @@ function ExampleGallery({ place }: { place: Place }) {
   }
   return (
     <figure>
-      <Photo picture={picture} large eager label={false} className="aspect-[16/9] rounded-md sm:aspect-[21/8]" />
+      <Photo picture={picture} large eager label={false} className={className} />
       <figcaption className="mt-2 text-xs leading-relaxed text-muted">
         <span className="font-semibold text-ink/80">We have no photo of {place.name} yet.</span>{" "}
         This one only shows what to expect ({picture.alt.charAt(0).toLowerCase() + picture.alt.slice(1)}).{" "}
@@ -44,19 +44,19 @@ function Gallery({ place }: { place: Place }) {
   const images = place.images;
   const main: Image | undefined = images[chosen];
   if (!main) {
-    return <ExampleGallery place={place} />;
+    return null;
   }
   // Up to two other photos go in a column on the right (desktop only).
   const others = images.filter((_, index) => index !== chosen).slice(0, 2);
   return (
     <div>
       <div className={`grid gap-2 ${others.length > 0 ? "sm:grid-cols-[2fr_1fr] sm:grid-rows-2" : ""}`}>
-        <div className="aspect-[16/9] overflow-hidden rounded-md bg-surface sm:row-span-2 sm:aspect-auto sm:h-[440px]">
+        <div className="aspect-[16/9] overflow-hidden rounded-3xl bg-surface sm:row-span-2 sm:aspect-auto sm:h-[440px]">
           <img src={main.url} alt={main.altText} className="size-full object-cover object-[center_35%]" />
         </div>
         {others.map((image) => (
           <button key={image.id} type="button" onClick={() => setChosen(images.indexOf(image))}
-            className={`hidden overflow-hidden rounded-md sm:block ${others.length === 1 ? "sm:row-span-2" : ""}`}
+            className={`hidden overflow-hidden rounded-2xl sm:block ${others.length === 1 ? "sm:row-span-2" : ""}`}
             aria-label={`Show photo: ${image.altText}`}>
             <img src={image.thumbnailUrl} alt="" className="size-full object-cover transition-transform hover:scale-105" />
           </button>
@@ -66,7 +66,7 @@ function Gallery({ place }: { place: Place }) {
         <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto sm:hidden">
           {images.map((image, index) => (
             <button key={image.id} type="button" onClick={() => setChosen(index)} aria-label={`Show photo ${index + 1}`}
-              className={`size-16 shrink-0 overflow-hidden rounded-sm ring-2 ${index === chosen ? "ring-link" : "ring-transparent"}`}>
+              className={`size-16 shrink-0 overflow-hidden rounded-lg ring-2 ${index === chosen ? "ring-link" : "ring-transparent"}`}>
               <img src={image.thumbnailUrl} alt="" className="size-full object-cover" />
             </button>
           ))}
@@ -257,7 +257,9 @@ export function PlacePage() {
         </nav>
       )}
       <Gallery place={data} />
-      <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
+      {/* With no photo of its own, the example photo goes on top on a phone and beside the facts on a laptop. */}
+      {data.images.length === 0 && <div className="lg:hidden"><ExampleGallery place={data} className="aspect-[16/10] rounded-3xl" /></div>}
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-8">
           <header>
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -290,7 +292,10 @@ export function PlacePage() {
           <div className="lg:hidden"><Facts place={data} /></div>
           <Reviews placeId={data.id} count={data.reviewCount} />
         </div>
-        <div className="hidden lg:block"><Facts place={data} /></div>
+        <div className="hidden space-y-8 lg:block">
+          {data.images.length === 0 && <ExampleGallery place={data} className="aspect-[4/3] rounded-3xl" />}
+          <Facts place={data} />
+        </div>
       </div>
     </article>
   );

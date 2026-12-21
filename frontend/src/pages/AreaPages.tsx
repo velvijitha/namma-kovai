@@ -25,7 +25,8 @@ export function AreasPage() {
     <div className="page-width space-y-10 py-8 sm:py-12">
       <title>Explore areas of Coimbatore – namma kovai</title>
       <PageTitle title="Explore Areas"
-        subtitle="Coimbatore neighbourhood by neighbourhood. Places outside the city, like Valparai or Anaikatti, are under District trips on Places to Visit." />
+        subtitle="Coimbatore neighbourhood by neighbourhood. Places outside the city, like Valparai or Anaikatti, are under District trips on Places to Visit."
+        photos={["area-town-hall", "area-ukkadam", "area-rs-puram"]} />
       {areas.isPending && <Spinner />}
       {areas.isError && <Notice tone="error">The areas could not be loaded. Is the backend running?</Notice>}
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
@@ -34,7 +35,7 @@ export function AreasPage() {
           return (
             <li key={area.id}>
               <Link to={`/areas/${area.slug}`} className="group block">
-                <Photo picture={picture} label={false} className="aspect-[4/3] rounded-md" />
+                <Photo picture={picture} label={false} zoom className="aspect-[4/3] rounded-2xl" />
                 <span className="mt-2 block font-board text-2xl leading-tight decoration-kovai decoration-2 underline-offset-4 group-hover:underline">{area.name}</span>
                 <span className="block text-sm text-muted">{area.placeCount} {area.placeCount === 1 ? "listing" : "listings"}</span>
                 {picture && <span className="mt-0.5 block text-xs text-muted/90">{picture.alt}</span>}
@@ -100,18 +101,21 @@ export function AreaPage() {
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link to="/areas" className="hover:text-ink hover:underline">Explore Areas</Link>
       </nav>
-      {picture && (
-        <figure>
-          <Photo picture={{ ...picture, example: false }} large eager className="aspect-[16/9] rounded-md sm:aspect-[21/7]" />
-          <figcaption className="mt-2 text-xs text-muted">
-            {ownPhoto ? picture.alt : `No photo of ${data.name} yet. This is elsewhere in Coimbatore: ${picture.alt.charAt(0).toLowerCase()}${picture.alt.slice(1)}`}.{" "}
-            <PhotoCredit picture={{ ...picture, example: false }} />
-          </figcaption>
-        </figure>
-      )}
-      <PageTitle title={data.name} subtitle={data.description ?? undefined}>
-        <p className="text-sm text-muted">{data.placeCount} {data.placeCount === 1 ? "listing" : "listings"} in {data.name} so far.</p>
-      </PageTitle>
+      {/* Title on the left, the photo on the right; on a phone the photo comes first. */}
+      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-12">
+        {picture && (
+          <figure className="lg:order-2">
+            <Photo picture={{ ...picture, example: false }} large eager className="aspect-[16/10] rounded-3xl lg:aspect-[4/3]" />
+            <figcaption className="mt-2 text-xs text-muted">
+              {ownPhoto ? picture.alt : `No photo of ${data.name} yet. This is elsewhere in Coimbatore: ${picture.alt.charAt(0).toLowerCase()}${picture.alt.slice(1)}`}.{" "}
+              <PhotoCredit picture={{ ...picture, example: false }} />
+            </figcaption>
+          </figure>
+        )}
+        <PageTitle title={data.name} subtitle={data.description ?? undefined}>
+          <p className="text-sm text-muted">{data.placeCount} {data.placeCount === 1 ? "listing" : "listings"} in {data.name} so far.</p>
+        </PageTitle>
+      </div>
       {sections.length > 0 && (
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Section">
           <Chip active={!chosen} onClick={() => choose()}>All</Chip>

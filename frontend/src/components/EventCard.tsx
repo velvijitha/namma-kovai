@@ -30,7 +30,7 @@ export function EventRow({ event }: { event: Event }) {
           </p>
           {event.status !== "PUBLISHED" && <p className="mt-1 text-sm font-semibold text-danger">{STATUS_TEXT[event.status]}</p>}
         </div>
-        <Photo picture={eventExample(event)} label={false} className="hidden aspect-[4/3] w-36 shrink-0 rounded-sm sm:block" />
+        <Photo picture={eventExample(event)} label={false} className="hidden aspect-[4/3] w-36 shrink-0 rounded-lg sm:block" />
       </Link>
     </li>
   );

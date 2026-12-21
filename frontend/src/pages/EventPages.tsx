@@ -44,7 +44,8 @@ export function EventsPage() {
   return (
     <div className="page-width space-y-8 py-8 sm:py-12">
       <title>Events and hackathons in Coimbatore – namma kovai</title>
-      <PageTitle title="Events & Hackathons" subtitle="College fests, hackathons, symposiums, meetups and conferences around Coimbatore." />
+      <PageTitle title="Events & Hackathons" subtitle="College fests, hackathons, symposiums, meetups and conferences around Coimbatore."
+        photos={["hackathon-1", "concert-1", "conference-2"]} />
       <Notice tone="warning">{CHECK_FIRST}</Notice>
       <div className="space-y-3">
         <div className="flex gap-2" role="group" aria-label="When">
@@ -185,7 +186,7 @@ export function EventPage() {
           {data.description && <p className="max-w-2xl whitespace-pre-line leading-relaxed text-ink/85">{data.description}</p>}
           {picture && (
             <figure className="max-w-2xl pt-2">
-              <Photo picture={picture} label={false} className="aspect-[16/9] rounded-md" />
+              <Photo picture={picture} label={false} className="aspect-[16/9] rounded-2xl" />
               <figcaption className="mt-2 text-xs text-muted">
                 Not from this event: a picture of {picture.alt.charAt(0).toLowerCase() + picture.alt.slice(1)}. <PhotoCredit picture={picture} />
               </figcaption>
