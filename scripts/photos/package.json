@@ -1,0 +1,12 @@
+{
+  "name": "namma-kovai-example-photos",
+  "private": true,
+  "type": "module",
+  "description": "Downloads the example photos from Wikimedia Commons and makes small web copies.",
+  "scripts": {
+    "get": "node get-example-photos.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}

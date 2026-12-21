@@ -23,6 +23,10 @@ public class Category {
     @Column(nullable = false, length = 20)
     private CategoryKind kind;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private Section section;
+
     @Column(nullable = false, length = 60)
     private String name;
 
@@ -45,6 +49,10 @@ public class Category {
 
     public CategoryKind getKind() {
         return kind;
+    }
+
+    public Section getSection() {
+        return section;
     }
 
     public String getName() {

@@ -1,5 +1,7 @@
 package com.nammakovai.place;
 
+import com.nammakovai.area.Area;
+import com.nammakovai.area.AreaRepository;
 import com.nammakovai.audit.AuditAction;
 import com.nammakovai.audit.AuditEntity;
 import com.nammakovai.audit.AuditService;
@@ -14,6 +16,7 @@ import com.nammakovai.common.exception.ResourceNotFoundException;
 import com.nammakovai.place.dto.AdminPlaceResponse;
 import com.nammakovai.place.dto.AdminPlaceRow;
 import com.nammakovai.place.dto.DestinationRequest;
+import com.nammakovai.place.dto.ListingRequest;
 import com.nammakovai.place.dto.OpeningHours;
 import com.nammakovai.place.dto.PlaceDetails;
 import com.nammakovai.place.dto.RestaurantRequest;
@@ -39,17 +42,22 @@ public class AdminPlaceService {
     private final PlaceRepository places;
     private final DestinationRepository destinations;
     private final RestaurantRepository restaurants;
+    private final ListingRepository listings;
     private final CategoryRepository categories;
+    private final AreaRepository areas;
     private final CuisineRepository cuisines;
     private final Slugs slugs;
     private final AuditService audit;
 
     AdminPlaceService(PlaceRepository places, DestinationRepository destinations, RestaurantRepository restaurants,
-            CategoryRepository categories, CuisineRepository cuisines, Slugs slugs, AuditService audit) {
+            ListingRepository listings, CategoryRepository categories, AreaRepository areas, CuisineRepository cuisines,
+            Slugs slugs, AuditService audit) {
         this.places = places;
         this.destinations = destinations;
         this.restaurants = restaurants;
+        this.listings = listings;
         this.categories = categories;
+        this.areas = areas;
         this.cuisines = cuisines;
         this.slugs = slugs;
         this.audit = audit;
@@ -78,6 +86,18 @@ public class AdminPlaceService {
         Restaurant restaurant = new Restaurant(adminId);
         fill(restaurant, request);
         return saveNew(restaurant);
+    }
+
+    public AdminPlaceResponse createListing(Long adminId, ListingRequest request) {
+        Listing listing = new Listing(adminId);
+        fillShared(listing, request.slug(), request.details());
+        return saveNew(listing);
+    }
+
+    public AdminPlaceResponse updateListing(Long id, ListingRequest request) {
+        Listing listing = listings.findById(id).orElseThrow(AdminPlaceService::notFound);
+        checkVersion(listing, request.version());
+        return saveChange(listing, AuditAction.UPDATE, () -> fillShared(listing, request.slug(), request.details()));
     }
 
     public AdminPlaceResponse updateDestination(Long id, DestinationRequest request) {
@@ -163,14 +183,42 @@ public class AdminPlaceService {
                 .orElseThrow(() -> new InvalidFieldException("details.categoryId",
                         "is not a category for a " + place.getType().name().toLowerCase()));
         checkNotInFuture("details.verifiedOn", details.verifiedOn());
-        if (details.source() == null && (details.verifiedOn() != null || place.getStatus() == PlaceStatus.ACTIVE)) {
+        checkVerification(details);
+        if (details.source() == null && place.getStatus() == PlaceStatus.ACTIVE) {
             throw new InvalidFieldException("details.source", "is needed for verified or published places");
         }
+        Area locality = details.areaId() == null ? null : areas.findById(details.areaId())
+                .orElseThrow(() -> new InvalidFieldException("details.areaId", "is not an area in our list"));
         // An existing place keeps its slug even if the name changes, so old links keep working.
         String slug = requestedSlug != null ? requestedSlug
                 : place.getSlug() != null ? place.getSlug()
                 : slugs.createFrom(details.name());
-        place.apply(details, category, slug);
+        place.apply(details, category, locality, slug);
+    }
+
+    /**
+     * The honesty rules. The database checks the same, but here the admin gets a clear
+     * message per field instead of a general error.
+     */
+    private static void checkVerification(PlaceDetails details) {
+        if ((details.latitude() == null) != (details.longitude() == null)) {
+            throw new InvalidFieldException("details.longitude", "must be given together with the latitude");
+        }
+        if (details.verification() == VerificationStatus.NEEDS_VERIFICATION) {
+            if (details.verifiedOn() != null) {
+                throw new InvalidFieldException("details.verifiedOn", "must be empty while the place needs verification");
+            }
+            return;
+        }
+        if (details.verifiedOn() == null) {
+            throw new InvalidFieldException("details.verifiedOn", "is needed: the day the details were checked");
+        }
+        if (details.source() == null) {
+            throw new InvalidFieldException("details.source", "is needed for verified or published places");
+        }
+        if (details.verification() == VerificationStatus.VERIFIED && !details.hasPin()) {
+            throw new InvalidFieldException("details.latitude", "is needed: a verified place has a checked map pin");
+        }
     }
 
     private AdminPlaceResponse saveNew(Place place) {

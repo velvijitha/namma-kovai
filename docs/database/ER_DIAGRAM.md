@@ -1,8 +1,9 @@
 # Namma Kovai: Database Design (ER Diagram)
 
-PostgreSQL schema for Namma Kovai. The source of truth is the Flyway migration
-[`V1__init_schema.sql`](../../backend/src/main/resources/db/migration/V1__init_schema.sql);
-this page explains it. GitHub renders the diagrams below automatically.
+PostgreSQL schema for Namma Kovai. The source of truth is the Flyway migrations in
+[`db/migration`](../../backend/src/main/resources/db/migration): V1 creates the tables, V2 adds
+the categories and cuisines, V3 adds the city directory (areas, listings, new events table) and
+V4 adds login sessions and V5 five more shop categories. This page shows the result after V5. GitHub renders the diagrams below automatically.
 
 ## How to read the diagrams
 
@@ -22,7 +23,7 @@ after it show the columns. To stay readable they leave out `created_at` /
 `places.created_by`, `events.created_by`, `reviews.moderated_by` and
 `user_submissions.reviewer_id` (all of which point to `users`).
 
-## 1. Overview: all 19 tables
+## 1. Overview: all 21 tables
 
 ```mermaid
 erDiagram
@@ -34,6 +35,10 @@ erDiagram
     categories ||--o{ events : "classifies"
     places ||--o| destinations : "is a"
     places ||--o| restaurants : "is a"
+    places ||--o| listings : "is a"
+    areas |o--o{ places : "contains"
+    areas |o--o{ events : "hosts"
+    places |o--o{ events : "venue of"
     restaurants ||--o{ restaurant_cuisines : "serves"
     cuisines ||--o{ restaurant_cuisines : "served at"
     places ||--o{ place_images : "shown in"
@@ -78,13 +83,14 @@ erDiagram
     refresh_tokens {
         bigint id PK
         bigint user_id FK
+        uuid session_id "one login in one browser"
         varchar token_hash UK "SHA-256, never the raw token"
         timestamptz expires_at
-        timestamptz revoked_at
+        timestamptz revoked_at "when it was exchanged for the next one"
     }
 ```
 
-## 3. Places and food: one parent table, two child tables
+## 3. Places and food: one parent table, three child tables
 
 ```mermaid
 erDiagram
@@ -92,32 +98,45 @@ erDiagram
     categories ||--o{ places : "classifies"
     places ||--o| destinations : "is a"
     places ||--o| restaurants : "is a"
+    places ||--o| listings : "is a"
+    areas |o--o{ places : "contains"
     restaurants ||--o{ restaurant_cuisines : "serves"
     cuisines ||--o{ restaurant_cuisines : "served at"
     places ||--o{ place_images : "shown in"
     places ||--o{ opening_hours : "open during"
 
+    areas {
+        bigint id PK
+        varchar slug UK
+        varchar name UK
+        varchar description
+        integer sort_order
+    }
     categories {
         bigint id PK
-        varchar kind "DESTINATION, RESTAURANT or EVENT"
+        varchar kind "DESTINATION, RESTAURANT, LISTING or EVENT"
+        varchar section "page of the website: FOOD, STAYS, VISIT, ..."
         varchar name
         varchar slug "unique within a kind"
         integer sort_order
     }
     places {
         bigint id PK
-        varchar place_type "DESTINATION or RESTAURANT"
+        varchar place_type "DESTINATION, RESTAURANT or LISTING"
         bigint category_id FK "kind must match place_type"
         varchar name
         varchar slug UK
         varchar short_description
         varchar description
         varchar address
-        varchar area
-        double latitude
-        double longitude
+        varchar area "text shown on the card"
+        bigint area_id FK "null if the area is unknown"
+        varchar scope "CITY or DISTRICT (day trip)"
+        double latitude "null if there is no map pin"
+        double longitude "null if there is no map pin"
         varchar status "DRAFT, ACTIVE or ARCHIVED"
-        varchar verification_status "UNVERIFIED or VERIFIED"
+        varchar closure "TEMPORARILY_CLOSED, PERMANENTLY_CLOSED or null"
+        varchar verification_status "NEEDS_VERIFICATION, PLATFORM_CONFIRMED or VERIFIED"
         varchar source "where details were verified"
         timestamptz last_verified_at
         timestamptz hours_verified_at "hours shown only if set"
@@ -136,6 +155,9 @@ erDiagram
         bigint place_id PK "FK to places"
         integer price_level "1 to 4, null if unknown"
         varchar veg_type "null if unknown"
+    }
+    listings {
+        bigint place_id PK "FK to places"
     }
     cuisines {
         bigint id PK
@@ -167,9 +189,14 @@ erDiagram
 
 ## 4. Events and hackathons
 
+Most event listings give only dates. Times, organiser, mode and venue stay empty until
+someone confirms them, because we do not invent them.
+
 ```mermaid
 erDiagram
     categories ||--o{ events : "classifies"
+    places |o--o{ events : "venue of"
+    areas |o--o{ events : "hosts"
 
     events {
         bigint id PK
@@ -177,16 +204,23 @@ erDiagram
         varchar title
         varchar slug UK
         varchar summary
-        varchar organizer_name
-        varchar mode "IN_PERSON, ONLINE or HYBRID"
-        varchar venue_name "required unless ONLINE"
-        timestamptz start_at
-        timestamptz end_at
+        varchar organizer_name "null if unknown"
+        varchar mode "IN_PERSON, ONLINE, HYBRID or null"
+        varchar venue_name "null if unknown"
+        bigint venue_place_id FK "the venue's own page, if listed"
+        bigint area_id FK
+        date start_date
+        date end_date
+        time start_time "null if not announced"
+        time end_time "null if not announced"
+        varchar date_note
         varchar registration_url
-        timestamptz registration_deadline
-        varchar status "DRAFT, PUBLISHED or CANCELLED"
-        timestamptz published_at
+        date registration_deadline
+        varchar price_note "null if unknown"
+        varchar status "DRAFT, PUBLISHED, POSTPONED, CANCELLED or ARCHIVED"
+        varchar verification_status
         varchar source_url "required"
+        timestamptz last_checked_at
         tsvector search_vector "generated"
         integer version
     }
@@ -265,16 +299,18 @@ erDiagram
 | Identity | `users` | one account | e-mail unique and lower-case; only password hashes fit |
 | | `roles` | one role (CITIZEN, ADMIN) | name unique |
 | | `user_roles` | "user U has role R" | composite PK, so no duplicates |
-| | `refresh_tokens` | one login session | stores a SHA-256 hash only |
-| Content | `categories` | one category of one kind | unique per kind; (id, kind) is a FK target |
-| | `places` | one destination or restaurant (shared parent) | category kind must match; Coimbatore-region coordinates; verified needs source |
+| | `refresh_tokens` | one token of a login session | stores a SHA-256 hash only; every token belongs to a session |
+| Content | `areas` | one neighbourhood | name and slug unique |
+| | `categories` | one category of one kind | unique per kind; (id, kind) is a FK target; section must fit the kind |
+| | `places` | one destination, restaurant or listing (shared parent) | category kind must match; map pin optional, inside the Coimbatore region; verified needs a pin, a source and a date |
 | | `destinations` | destination-only details | 1:1 with places; parent must be a DESTINATION |
 | | `restaurants` | restaurant-only details | 1:1 with places; price 1 to 4 or unknown |
+| | `listings` | a hotel, college, hospital, cinema ... | 1:1 with places; no fields of its own yet |
 | | `cuisines` | one cuisine (Kongu, Chettinad ...) | name and slug unique |
 | | `restaurant_cuisines` | "restaurant serves cuisine" | composite PK |
 | | `place_images` | one photo | alt text required; at most one cover per place |
 | | `opening_hours` | one open period on one weekday | day 1 to 7; several periods per day allowed |
-| | `events` | one event or hackathon | end after start; venue unless online; source URL required |
+| | `events` | one event or hackathon | end not before start; source URL required |
 | Engagement | `reviews` | one user's review of one place | rating 1 to 5; one per user per place |
 | | `favorites` | "user saved place" | composite PK |
 | | `place_views` | "user viewed place" (latest + count) | one row per pair, updated by upsert |
@@ -284,10 +320,10 @@ erDiagram
 
 ## The design decisions
 
-1. **One `places` parent table, two child tables.** Reviews, favourites, images and
-   opening hours work for destinations and restaurants with real foreign keys,
+1. **One `places` parent table, three child tables.** Reviews, favourites, images and
+   opening hours work for destinations, restaurants and listings with real foreign keys,
    with no duplicated tables. A composite foreign key `(place_id, place_type)`
-   guarantees that a place is never both kinds and never silently changes type.
+   guarantees that a place is never two kinds and never silently changes type.
 2. **Categories, flags and cuisines are different things.** A category is the
    single "type" (Temples, Cafe, Hackathon). "Hidden gem" is a flag, because a
    temple can also be a hidden gem. Cuisines are many-to-many, so a "Kongu"
@@ -301,6 +337,9 @@ erDiagram
    date, verified opening hours require a source, and events require a source URL.
 6. **Optimistic locking.** `version` on places and events means the second of two
    simultaneous admin edits fails instead of overwriting the first.
+7. **A login is a session.** All refresh tokens of one login share a `session_id`. A copied
+   token ends that session only. Tokens from before V4 share one session per user, because
+   they cannot be traced back to their login.
 
 ## What happens on delete
 
@@ -308,6 +347,7 @@ erDiagram
 |---|---|
 | a user | roles, tokens, favourites, views, own searches, own submissions are deleted (CASCADE). **Blocked** if the user has reviews or audit entries (RESTRICT): disable the account instead |
 | a place | child row, images, hours, favourites, views, reviews and corrections are deleted (CASCADE). Normally places are archived, not deleted |
+| an area | its places and events stay, without an area (SET NULL) |
 | a category or cuisine still in use | **blocked** |
 | an audit log row | **always blocked** (trigger), as are UPDATE and TRUNCATE |
 
@@ -325,7 +365,10 @@ erDiagram
 | `ix_restaurant_cuisines_cuisine` | cuisine filter |
 | `ix_reviews_place_created` | reviews on a detail page |
 | `ix_reviews_status_created` | moderation queue |
-| `ix_events_status_start`, `ix_events_open_deadlines` (partial) | upcoming events, "closing soon" |
+| `ix_events_status_dates`, `ix_events_category_start` | upcoming and past events, category filter |
+| `ix_places_area_status` | area pages |
+| `ix_categories_section` | category chips of a section |
+| `ix_refresh_tokens_session` | ending one login session |
 | `ix_place_views_user_recent` | "recently viewed" |
 | `ix_search_history_user_recent`, `ix_search_history_created` | my history, analytics |
 | `ix_user_submissions_status_created` | admin submissions inbox |

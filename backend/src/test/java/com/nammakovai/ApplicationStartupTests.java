@@ -33,13 +33,13 @@ class ApplicationStartupTests {
     @Test
     void flywayAppliesEveryMigration() {
         assertThat(flyway.info().pending()).isEmpty();
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("2");
+        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("5");
 
         Integer tables = jdbc.queryForObject("""
                 SELECT count(*) FROM information_schema.tables
                 WHERE table_schema = 'public' AND table_name <> 'flyway_schema_history'
                 """, Integer.class);
-        assertThat(tables).isEqualTo(19);
+        assertThat(tables).isEqualTo(21); // V3 adds areas and listings
     }
 
     @Test

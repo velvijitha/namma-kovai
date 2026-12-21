@@ -20,7 +20,7 @@ WITH sample (category, name, slug, short_description, area, latitude, longitude,
      'Made-up hidden gem for testing the app. It does not exist.',   'Sample West',    10.950, 76.760, TRUE,  NULL),
     ('museums-culture',     'Sample Textile Museum', 'sample-textile-museum',
      'Made-up museum for testing the app. It does not exist.',       'Sample East',    11.025, 77.020, FALSE, 'Sample text: tickets at the door'),
-    ('shopping',            'Sample Street Market',  'sample-street-market',
+    ('markets',             'Sample Street Market',  'sample-street-market',
      'Made-up market for testing the app. It does not exist.',       'Sample Central', 11.005, 76.965, FALSE, NULL)
 ), new_places AS (
     INSERT INTO places (place_type, category_id, name, slug, short_description, area, latitude, longitude, status, source)

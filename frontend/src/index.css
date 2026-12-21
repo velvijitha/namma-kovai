@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "@fontsource/metropolis/400.css";
+@import "@fontsource/metropolis/500.css";
+@import "@fontsource/metropolis/600.css";
+@import "@fontsource/metropolis/700.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/anek-tamil/wdth.css";
+
+/*
+ * Our design tokens, from the city guide research (section 15): a near-black page, white text
+ * and dark green for actions. Tailwind turns each one into classes such as bg-surface or
+ * text-muted. The red is the ripe kovai fruit in our logo; it marks where you are, nothing else.
+ *
+ * Headings use Anek Tamil, which draws Tamil and English letters as one family, so a heading can
+ * mix both. Reading text stays in Metropolis; it has no Tamil letters and no rupee sign, so the
+ * browser takes those from Inter and Anek Tamil.
+ */
+@theme {
+  --font-sans: "Metropolis", "Inter Variable", "Anek Tamil Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-tamil: "Anek Tamil Variable", "Metropolis", sans-serif;
+  --color-page: #050806;      /* the page itself */
+  --color-surface: #0c1410;   /* menus, fields, the footer */
+  --color-raised: #111c15;    /* hover */
+  --color-ink: #f5f7f5;       /* headings and body text */
+  --color-muted: #a8b4aa;     /* descriptions and small print */
+  --color-green: #143d2b;     /* main buttons, pressed filters */
+  --color-accent: #2f6b49;    /* hover, rating chips */
+  --color-line: #26382d;      /* rules between things */
+  --color-tint: #182a20;      /* quiet labels */
+  --color-link: #7fb68f;      /* links */
+  --color-kovai: #d9432f;     /* the fruit: the current page and dates */
+  --color-warn: #e8c36a;      /* things to check before you go */
+  --color-danger: #f08a80;    /* errors and closures */
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-page font-sans text-ink antialiased;
+}
+
+/* Headings: bold and a little narrow, like the painted boards over shops here. */
+@utility font-board {
+  font-family: "Anek Tamil Variable", "Metropolis", sans-serif;
+  font-stretch: 82%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Content lines up with the header and footer. */
+@utility page-width {
+  @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6;
+}
+
+/* A visible ring for keyboard users, none for mouse clicks. */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-link;
+}
+
+/* Horizontal rows scroll, but without a grey bar under every row. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

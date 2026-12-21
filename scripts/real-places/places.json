@@ -1,0 +1,206 @@
+{
+  "about": "Real places in and around Coimbatore. Every fact comes from the Wikipedia article in 'source'; map positions come from that article or from its Wikidata item. Photos come from Wikimedia Commons; the import script reads each photo's licence and photographer from Commons itself. No opening hours, prices or ratings are given here, because Wikipedia does not confirm them.",
+  "places": [
+    {
+      "slug": "marudhamalai-temple",
+      "name": "Marudhamalai Temple",
+      "category": "temples",
+      "area": "Marudhamalai",
+      "latitude": 11.04611,
+      "longitude": 76.85194,
+      "hiddenGem": false,
+      "shortDescription": "Hilltop temple on the edge of the Western Ghats, reached by a ghat road or a stepped path of about 837 steps.",
+      "description": "The Marudhachalamurthy Temple sits on a hillock at Marudhamalai, along the Western Ghats on the western side of Coimbatore. You can go up by the ghat road or climb the stepped footpath of roughly 837 steps.\n\nThe Hindu Religious and Charitable Endowments Department runs the temple's roads and entry, and operates shuttle buses and lifts to make the climb easier.",
+      "source": "https://en.wikipedia.org/wiki/Marudhamalai",
+      "photos": [
+        { "file": "Maruthamalai Rajagopuram 1.jpg", "alt": "The new rajagopuram (gateway tower) and stone steps of Marudhamalai temple" }
+      ]
+    },
+    {
+      "slug": "perur-pateeswarar-temple",
+      "name": "Perur Pateeswarar Temple",
+      "category": "temples",
+      "area": "Perur",
+      "latitude": 10.97583,
+      "longitude": 76.91472,
+      "hiddenGem": false,
+      "shortDescription": "Ancient Shiva temple on the bank of the Noyyal river, one of the two historic temples of the city.",
+      "description": "Perur Pateeswarar Temple is a temple of Lord Shiva at Perur, in the west of Coimbatore, on the bank of the Noyyal river. Tradition says the Chola king Karikala built it in the 2nd century CE, and poets such as Arunagirinathar sang about it.\n\nTogether with Koniamman Temple it is one of the two historic temples of Coimbatore. Its temple car festival at Panguni Uthiram draws large crowds.",
+      "source": "https://en.wikipedia.org/wiki/Perur_Pateeswarar_Temple,_Coimbatore",
+      "photos": [
+        { "file": "PERUR PATTEESHWARAR TEMPLE.jpg", "alt": "Entrance tower of Perur Pateeswarar Temple" },
+        { "file": "Perur car festival.jpg", "alt": "Devotees pulling the temple car during the Panguni Uthiram festival at Perur" }
+      ]
+    },
+    {
+      "slug": "koniamman-temple",
+      "name": "Koniamman Temple",
+      "category": "temples",
+      "area": "Town Hall",
+      "latitude": 10.99333,
+      "longitude": 76.96361,
+      "hiddenGem": false,
+      "shortDescription": "Temple of Koniamman, the guardian goddess of Coimbatore, in the heart of the old city at Town Hall.",
+      "description": "Arulmigu Koniamman Temple stands at Town Hall, in the centre of Coimbatore. Koniamman, a form of Parvati, is seen as the guardian deity of the city, and the city's name may come from her.\n\nThe temple goes back to the 11th century. Its 84-foot gopuram was completed in 2011. The temple car festival in the Tamil month of Panguni is the biggest local festival in the city.",
+      "source": "https://en.wikipedia.org/wiki/Arulmigu_Koniamman_Temple",
+      "photos": [
+        { "file": "Koniamman kovil.jpg", "alt": "Koniamman Temple in Coimbatore" }
+      ]
+    },
+    {
+      "slug": "eachanari-vinayagar-temple",
+      "name": "Eachanari Vinayagar Temple",
+      "category": "temples",
+      "area": "Eachanari",
+      "latitude": 10.91667,
+      "longitude": 76.98333,
+      "hiddenGem": false,
+      "shortDescription": "Well-known Vinayagar temple at Eachanari, about 12 km from the city on NH 209.",
+      "description": "This temple of Lord Vinayagar (Ganesha) is in the village of Eachanari, about 12 km from Coimbatore on NH 209.\n\nThe story goes that the 6-foot idol was being carried by cart from Madurai to Perur Pateeswarar Temple when the axle broke at this spot, so the temple was built where the idol came to rest.",
+      "source": "https://en.wikipedia.org/wiki/Eachanari_Vinayagar_Temple",
+      "photos": [
+        { "file": "Panorama view of Eachanari Vinayakar Temple Coimbatore.jpg", "alt": "Wide view of Eachanari Vinayagar Temple" }
+      ]
+    },
+    {
+      "slug": "adiyogi-shiva-statue",
+      "name": "Adiyogi Shiva Statue",
+      "category": "tourist-attractions",
+      "area": "Isha Yoga Centre",
+      "latitude": 10.97944,
+      "longitude": 76.735,
+      "hiddenGem": false,
+      "shortDescription": "34-metre steel bust of Shiva at the Isha Yoga Centre, listed by Guinness as the largest bust sculpture in the world.",
+      "description": "Adiyogi is a 34-metre-tall steel bust of Shiva at the Isha Yoga Centre, west of Coimbatore. It was designed by Sadhguru, the founder of the Isha Foundation.\n\nGuinness World Records lists it as the largest bust sculpture in the world.",
+      "source": "https://en.wikipedia.org/wiki/Adiyogi_Shiva_bust",
+      "photos": [
+        { "file": "Adiyogi-4-Isha yoga centre-coimbatore-India.jpg", "alt": "The Adiyogi Shiva bust at the Isha Yoga Centre" }
+      ]
+    },
+    {
+      "slug": "siruvani-waterfalls",
+      "name": "Siruvani Waterfalls",
+      "category": "parks-nature",
+      "area": "Siruvani",
+      "latitude": 10.93801,
+      "longitude": 76.68718,
+      "hiddenGem": true,
+      "shortDescription": "Waterfall and reservoir in the Western Ghats, 36 km west of the city, where Coimbatore gets its drinking water.",
+      "description": "Siruvani lies about 36 km west of Coimbatore in the Western Ghats. The reservoir here was built to give Coimbatore its drinking water, and the falls come down in several cascades above a bathing area.",
+      "source": "https://en.wikipedia.org/wiki/Siruvani_Waterfalls",
+      "photos": [
+        { "file": "Siruvani Falls above bathing area.jpg", "alt": "Siruvani waterfall above the bathing area" },
+        { "file": "Siruvani Falls Upper Cascades.jpg", "alt": "The upper cascades of Siruvani falls" }
+      ]
+    },
+    {
+      "slug": "velliangiri-mountains",
+      "name": "Velliangiri Mountains",
+      "category": "parks-nature",
+      "area": "Western Ghats",
+      "latitude": 10.9888,
+      "longitude": 76.6873,
+      "hiddenGem": false,
+      "shortDescription": "Seven hills of the Western Ghats, rising to 1,840 metres, where the Noyyal river begins.",
+      "description": "The Velliangiri Mountains are part of the Nilgiri Biosphere Reserve in the Western Ghats. The seven hills rise from 520 to 1,840 metres, between the Coimbatore plains, the Palakkad district of Kerala, the Nilgiris and the Siruvani hills.\n\nThe Noyyal river starts here, and the hills feed the Siruvani dam, the main source of drinking water for Coimbatore.",
+      "source": "https://en.wikipedia.org/wiki/Velliangiri_Mountains",
+      "photos": [
+        { "file": "Velliangiri Mountains.jpg", "alt": "View of the Velliangiri Mountains" }
+      ]
+    },
+    {
+      "slug": "valankulam-lake",
+      "name": "Valankulam Lake",
+      "category": "parks-nature",
+      "area": "Trichy Road",
+      "latitude": 10.99169,
+      "longitude": 76.97217,
+      "hiddenGem": false,
+      "shortDescription": "City lake between Trichy Road and the Sungam bypass, where you can watch water birds.",
+      "description": "Valankulam is one of the lakes of Coimbatore, between Trichy Road and the Sungam bypass road. The railway line from Coimbatore Junction to Podanur runs over the lake.\n\nBirds such as little grebes and purple moorhens can be seen here.",
+      "source": "https://en.wikipedia.org/wiki/Valankulam_Lake",
+      "photos": [
+        { "file": "Valankulam Lake at Sunset.jpg", "alt": "Valankulam Lake at sunset" }
+      ]
+    },
+    {
+      "slug": "singanallur-lake",
+      "name": "Singanallur Lake",
+      "category": "parks-nature",
+      "area": "Singanallur",
+      "latitude": 10.98905,
+      "longitude": 77.02274,
+      "hiddenGem": true,
+      "shortDescription": "One of the nine large lakes of the city, with cormorants, egrets, grebes and ibises.",
+      "description": "Singanallur Lake covers about 1.15 square kilometres in Singanallur and is about 4 metres deep on average. It is one of the nine large lakes in Coimbatore.\n\nWater birds such as cormorants, egrets, little grebes and glossy ibises can be seen here.",
+      "source": "https://en.wikipedia.org/wiki/Singanallur_Lake",
+      "photos": [
+        { "file": "Cormorants-Egrets-Singanallur Lake.JPG", "alt": "Cormorants and egrets at Singanallur Lake" },
+        { "file": "Little Grebe Singanallur Lake Coimbatore.jpg", "alt": "A little grebe swimming on Singanallur Lake" }
+      ]
+    },
+    {
+      "slug": "monkey-falls",
+      "name": "Monkey Falls",
+      "category": "parks-nature",
+      "area": "Aliyar",
+      "latitude": 10.45781,
+      "longitude": 76.96889,
+      "hiddenGem": false,
+      "shortDescription": "Natural waterfall beside the Pollachi–Valparai ghat road in the Anaimalai Hills.",
+      "description": "Monkey Falls is a natural waterfall in the Anaimalai Hills, on the ghat road from Pollachi to Valparai in Coimbatore district. It is about 30 km from Pollachi and about 6 km from Aliyar Dam.",
+      "source": "https://en.wikipedia.org/wiki/Monkey_Falls",
+      "photos": [
+        { "file": "IGWS&NPUpper AliyarMonkey falls.jpg", "alt": "Monkey Falls in the Anaimalai Hills" }
+      ]
+    },
+    {
+      "slug": "gass-forest-museum",
+      "name": "Gass Forest Museum",
+      "category": "museums-culture",
+      "area": "Cowley Brown Road",
+      "address": "Forest College Campus, Cowley Brown Road, Coimbatore",
+      "latitude": 11.01361,
+      "longitude": 76.94583,
+      "hiddenGem": true,
+      "shortDescription": "Government natural history museum in the Forest College campus, with animals, birds and trees of the forests.",
+      "description": "Gass Forest Museum is a natural history museum run by the Institute of Forest Genetics and Tree Breeding (IFGTB), in the Forest College campus on Cowley Brown Road.\n\nIts collection includes preserved animals such as a leopard, a gaur and a chinkara, birds such as the peacock, and wood samples such as a sandalwood trunk.",
+      "source": "https://en.wikipedia.org/wiki/Gass_Forest_Museum",
+      "photos": [
+        { "file": "Gauss museum.jpg", "alt": "Front of the Gass Forest Museum building" },
+        { "file": "Leopard at Gass Forest Museum, Coimbatore, Tamil Nadu, India.jpg", "alt": "A preserved leopard on display at Gass Forest Museum" }
+      ]
+    },
+    {
+      "slug": "gedee-car-museum",
+      "name": "Gedee Car Museum",
+      "category": "museums-culture",
+      "latitude": 11.00664,
+      "longitude": 76.97793,
+      "hiddenGem": false,
+      "shortDescription": "Private vintage car museum with cars from France, Germany, Japan, the UK, the US and more.",
+      "description": "The Gedee Car Museum was opened in 2015 by G. D. Gopal in memory of his father, G. D. Naidu. It is part of the GD Museums complex, together with the GD Science Museum and the Experimenta Science Centre.\n\nThe collection has cars of about 35 brands from countries such as France, Germany, Japan, Spain, the United Kingdom and the United States, and a locally built replica of the Benz Patent-Motorwagen, seen as the first practical car.",
+      "source": "https://en.wikipedia.org/wiki/Gedee_Car_Museum",
+      "photos": [
+        { "file": "Gedee Car Museum 20221126 143349.jpg", "alt": "Vintage cars inside the Gedee Car Museum" },
+        { "file": "1956 Plymouth Plaza, Gedee Car Museum, Coimbatore, IND (1).jpg", "alt": "A 1956 Plymouth Plaza, built by Premier Automobiles, at the Gedee Car Museum" }
+      ]
+    },
+    {
+      "slug": "brookefields-mall",
+      "name": "Brookefields Mall",
+      "category": "malls",
+      "area": "Brookebond Road",
+      "latitude": 11.00838,
+      "longitude": 76.95984,
+      "hiddenGem": false,
+      "shortDescription": "Shopping mall on Brookebond Road with brand stores, a six-screen cinema and a food court.",
+      "description": "Brookefields opened in May 2009 on Brookebond Road (Krishnasamy Road). It has stores of major clothing brands, a six-screen multiplex cinema and a food court with dishes from many cuisines.",
+      "source": "https://en.wikipedia.org/wiki/Brookefields_Mall",
+      "photos": [
+        { "file": "Brook Fields Mall @ Coimbatore.jpg", "alt": "Front of Brookefields Mall" },
+        { "file": "Inside Brookefields.jpg", "alt": "Inside Brookefields Mall, seen from the ground floor" }
+      ]
+    }
+  ]
+}

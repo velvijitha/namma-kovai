@@ -68,16 +68,24 @@ $fn$;
 
 
 -- =============================================================================
--- 1. Reference data from V2
+-- 1. Reference data from V2 and V3
 -- =============================================================================
 DO $$
 BEGIN
     PERFORM pg_temp.expect_true('V2: roles CITIZEN and ADMIN exist',
         (SELECT count(*) FROM roles WHERE name IN ('CITIZEN', 'ADMIN')) = 2);
-    PERFORM pg_temp.expect_true('V2: 5 destination, 4 restaurant and 6 event categories',
-        (SELECT count(*) FROM categories WHERE kind = 'DESTINATION') = 5
-        AND (SELECT count(*) FROM categories WHERE kind = 'RESTAURANT') = 4
-        AND (SELECT count(*) FROM categories WHERE kind = 'EVENT') = 6);
+    PERFORM pg_temp.expect_true('V5: 15 destination, 14 food, 85 listing and 17 event categories',
+        (SELECT count(*) FROM categories WHERE kind = 'DESTINATION') = 15
+        AND (SELECT count(*) FROM categories WHERE kind = 'RESTAURANT') = 14
+        AND (SELECT count(*) FROM categories WHERE kind = 'LISTING') = 85
+        AND (SELECT count(*) FROM categories WHERE kind = 'EVENT') = 17);
+    PERFORM pg_temp.expect_true('V3: every one of the 12 sections has categories',
+        (SELECT count(DISTINCT section) FROM categories) = 12);
+    PERFORM pg_temp.expect_true('V3: "shopping" became "malls" in the Shopping section',
+        EXISTS (SELECT 1 FROM categories WHERE slug = 'malls' AND section = 'SHOPPING')
+        AND NOT EXISTS (SELECT 1 FROM categories WHERE slug = 'shopping'));
+    PERFORM pg_temp.expect_true('V3: the 24 areas of the research document exist',
+        (SELECT count(*) FROM areas) = 24);
     PERFORM pg_temp.expect_true('V2: Kongu cuisine exists',
         EXISTS (SELECT 1 FROM cuisines WHERE slug = 'kongu'));
 END $$;
@@ -158,24 +166,38 @@ SELECT id, 6, TIME '18:00', TIME '01:00' FROM places WHERE slug = 'sample-filter
 UNION ALL
 SELECT id, 7, TIME '00:00', TIME '00:00' FROM places WHERE slug = 'sample-street-stall';
 
--- Events: a published in-person hackathon, and an online workshop draft (no venue needed).
+-- Events: a checked in-person hackathon with times, and a lead that only has dates
+-- (no times, organiser, mode or venue: that is allowed, we never guess them).
 INSERT INTO events (category_id, title, slug, summary, organizer_name, mode, venue_name,
-                    start_at, end_at, registration_url, registration_deadline,
-                    status, published_at, source_url)
+                    start_date, end_date, start_time, end_time, registration_url, registration_deadline,
+                    status, verification_status, last_checked_at, source_url)
 VALUES ((SELECT id FROM categories WHERE kind = 'EVENT' AND slug = 'hackathon'),
         'Sample Campus Hackathon', 'sample-campus-hackathon',
         'Test row only - not a real event.', 'Sample College Coding Club', 'IN_PERSON',
         'Sample College Auditorium',
-        now() + INTERVAL '10 days', now() + INTERVAL '11 days',
-        'https://example.test/register', now() + INTERVAL '5 days',
-        'PUBLISHED', now(), 'https://example.test/sample-hackathon');
-INSERT INTO events (category_id, title, slug, summary, organizer_name, mode,
-                    start_at, end_at, source_url)
+        current_date + 10, current_date + 11, TIME '09:00', TIME '17:00',
+        'https://example.test/register', current_date + 5,
+        'PUBLISHED', 'VERIFIED', now(), 'https://example.test/sample-hackathon');
+INSERT INTO events (category_id, title, slug, summary, start_date, end_date, source_url)
 VALUES ((SELECT id FROM categories WHERE kind = 'EVENT' AND slug = 'workshop'),
         'Sample Online Workshop', 'sample-online-workshop',
-        'Test row only - not a real event.', 'Sample Organiser', 'ONLINE',
-        now() + INTERVAL '20 days', now() + INTERVAL '20 days 2 hours',
+        'Test row only - not a real event.', current_date + 20, current_date + 20,
         'https://example.test/sample-workshop');
+
+-- V3: a place without a map pin (a research lead), and a listing (a hotel).
+INSERT INTO places (place_type, category_id, name, slug, short_description, area, area_id, status, source)
+VALUES ('RESTAURANT',
+        (SELECT id FROM categories WHERE kind = 'RESTAURANT' AND slug = 'mess'),
+        'Sample Lead Mess', 'sample-lead-mess', 'Test row only - not a real mess.',
+        'Test Area and other branches', (SELECT id FROM areas WHERE slug = 'peelamedu'), 'ACTIVE',
+        'Research lead');
+INSERT INTO restaurants (place_id) SELECT id FROM places WHERE slug = 'sample-lead-mess';
+INSERT INTO places (place_type, category_id, name, slug, short_description, scope, status, source)
+VALUES ('LISTING',
+        (SELECT id FROM categories WHERE kind = 'LISTING' AND slug = 'resorts'),
+        'Sample Hill Resort', 'sample-hill-resort', 'Test row only - not a real resort.', 'DISTRICT', 'ACTIVE',
+        'Research lead');
+INSERT INTO listings (place_id) SELECT id FROM places WHERE slug = 'sample-hill-resort';
 
 -- A review, plus the rating-counter update the review service will do in the
 -- same transaction.
@@ -213,8 +235,8 @@ SELECT id, 'hill temple', '{"category": "temples"}', 1
 FROM users WHERE email = 'temp.user@example.test';
 INSERT INTO search_history (user_id, query, result_count) VALUES (NULL, 'coffee', 1);
 
-INSERT INTO refresh_tokens (user_id, token_hash, expires_at)
-SELECT id, repeat('ab', 32), now() + INTERVAL '7 days'
+INSERT INTO refresh_tokens (user_id, session_id, token_hash, expires_at)
+SELECT id, gen_random_uuid(), repeat('ab', 32), now() + INTERVAL '7 days'
 FROM users WHERE email = 'temp.user@example.test';
 
 -- Submissions: a pending suggestion, and an approved correction.
@@ -281,8 +303,18 @@ BEGIN
         (SELECT count(*) FROM opening_hours
          WHERE (opens_at = TIME '18:00' AND closes_at = TIME '01:00')
             OR (opens_at = TIME '00:00' AND closes_at = TIME '00:00')) = 2);
-    PERFORM pg_temp.expect_true('Events: an online event needs no venue',
-        EXISTS (SELECT 1 FROM events WHERE slug = 'sample-online-workshop' AND venue_name IS NULL));
+    PERFORM pg_temp.expect_true('Events: a lead with only dates needs no times, organiser, mode or venue',
+        EXISTS (SELECT 1 FROM events WHERE slug = 'sample-online-workshop'
+                AND start_time IS NULL AND organizer_name IS NULL AND mode IS NULL AND venue_name IS NULL));
+    PERFORM pg_temp.expect_true('Events: new events start as drafts that need verification',
+        (SELECT status = 'DRAFT' AND verification_status = 'NEEDS_VERIFICATION'
+         FROM events WHERE slug = 'sample-online-workshop'));
+    PERFORM pg_temp.expect_true('V3: a place without a map pin is allowed and needs verification',
+        (SELECT latitude IS NULL AND verification_status = 'NEEDS_VERIFICATION' AND scope = 'CITY'
+         FROM places WHERE slug = 'sample-lead-mess'));
+    PERFORM pg_temp.expect_true('V3: a listing child row gets its place_type default',
+        (SELECT l.place_type FROM listings l JOIN places p ON p.id = l.place_id
+         WHERE p.slug = 'sample-hill-resort') = 'LISTING');
 END $$;
 
 -- The updated_at trigger: the stall was created with 2020 timestamps, so any
@@ -336,35 +368,40 @@ BEGIN
               SELECT id, -1 FROM users WHERE email = 'citizen.one@example.test' $sql$,
         'fk_user_roles_role');
     PERFORM pg_temp.expect_error('refresh_tokens: only a SHA-256 hex hash may be stored',
-        $sql$ INSERT INTO refresh_tokens (user_id, token_hash, expires_at)
-              SELECT id, 'raw-token-value', now() + INTERVAL '1 day'
+        $sql$ INSERT INTO refresh_tokens (user_id, session_id, token_hash, expires_at)
+              SELECT id, gen_random_uuid(), 'raw-token-value', now() + INTERVAL '1 day'
               FROM users WHERE email = 'citizen.one@example.test' $sql$,
         'ck_refresh_tokens_hash_format');
     PERFORM pg_temp.expect_error('refresh_tokens: expiry must be after creation',
-        $sql$ INSERT INTO refresh_tokens (user_id, token_hash, expires_at)
-              SELECT id, repeat('cd', 32), now() - INTERVAL '1 day'
+        $sql$ INSERT INTO refresh_tokens (user_id, session_id, token_hash, expires_at)
+              SELECT id, gen_random_uuid(), repeat('cd', 32), now() - INTERVAL '1 day'
               FROM users WHERE email = 'citizen.one@example.test' $sql$,
         'ck_refresh_tokens_expiry');
     PERFORM pg_temp.expect_error('refresh_tokens: the same token hash cannot be stored twice',
-        $sql$ INSERT INTO refresh_tokens (user_id, token_hash, expires_at)
-              SELECT id, repeat('ab', 32), now() + INTERVAL '1 day'
+        $sql$ INSERT INTO refresh_tokens (user_id, session_id, token_hash, expires_at)
+              SELECT id, gen_random_uuid(), repeat('ab', 32), now() + INTERVAL '1 day'
               FROM users WHERE email = 'citizen.one@example.test' $sql$,
         'uq_refresh_tokens_hash');
+    PERFORM pg_temp.expect_error('refresh_tokens: every token belongs to a login session',
+        $sql$ INSERT INTO refresh_tokens (user_id, token_hash, expires_at)
+              SELECT id, repeat('ef', 32), now() + INTERVAL '1 day'
+              FROM users WHERE email = 'citizen.one@example.test' $sql$,
+        '23502');
 END $$;
 
 -- ---- categories and places --------------------------------------------------
 DO $$
 BEGIN
-    PERFORM pg_temp.expect_error('categories: kind must be DESTINATION, RESTAURANT or EVENT',
-        $sql$ INSERT INTO categories (kind, name, slug) VALUES ('HOTEL', 'Hotels', 'hotels') $sql$,
+    PERFORM pg_temp.expect_error('categories: kind must be DESTINATION, RESTAURANT, LISTING or EVENT',
+        $sql$ INSERT INTO categories (kind, section, name, slug) VALUES ('HOTEL', 'STAYS', 'Hotels', 'hotels') $sql$,
         'ck_categories_kind');
     PERFORM pg_temp.expect_error('categories: slug must be lower-case-with-dashes',
-        $sql$ INSERT INTO categories (kind, name, slug)
-              VALUES ('DESTINATION', 'Bad Slug', 'Bad Slug') $sql$,
+        $sql$ INSERT INTO categories (kind, section, name, slug)
+              VALUES ('DESTINATION', 'VISIT', 'Bad Slug', 'Bad Slug') $sql$,
         'ck_categories_slug');
     PERFORM pg_temp.expect_error('categories: slug is unique within a kind',
-        $sql$ INSERT INTO categories (kind, name, slug)
-              VALUES ('DESTINATION', 'Temples Again', 'temples') $sql$,
+        $sql$ INSERT INTO categories (kind, section, name, slug)
+              VALUES ('DESTINATION', 'VISIT', 'Temples Again', 'temples') $sql$,
         'uq_categories_kind_slug');
     PERFORM pg_temp.expect_error('categories: a category in use cannot be deleted',
         $sql$ DELETE FROM categories WHERE kind = 'DESTINATION' AND slug = 'temples' $sql$,
@@ -396,7 +433,40 @@ BEGIN
         '23502');
     PERFORM pg_temp.expect_error('places: VERIFIED needs a source and a verification date',
         $sql$ UPDATE places SET verification_status = 'VERIFIED' WHERE slug = 'sample-hill-temple' $sql$,
-        'ck_places_verified_needs_source');
+        'ck_places_checked_needs_source');
+    PERFORM pg_temp.expect_error('places: PLATFORM_CONFIRMED also needs the date it was seen',
+        $sql$ UPDATE places SET verification_status = 'PLATFORM_CONFIRMED' WHERE slug = 'sample-lead-mess' $sql$,
+        'ck_places_checked_needs_source');
+    PERFORM pg_temp.expect_error('places: VERIFIED includes a checked map pin',
+        $sql$ UPDATE places SET verification_status = 'VERIFIED', last_verified_at = now()
+              WHERE slug = 'sample-lead-mess' $sql$,
+        'ck_places_verified_needs_pin');
+    PERFORM pg_temp.expect_error('places: the old UNVERIFIED value is gone',
+        $sql$ UPDATE places SET verification_status = 'UNVERIFIED', last_verified_at = now()
+              WHERE slug = 'sample-lead-mess' $sql$,
+        'ck_places_verification_status');
+    PERFORM pg_temp.expect_error('places: half a map pin is refused',
+        $sql$ UPDATE places SET latitude = 11.0 WHERE slug = 'sample-lead-mess' $sql$,
+        'ck_places_coordinates_pair');
+    PERFORM pg_temp.expect_error('places: scope is CITY or DISTRICT',
+        $sql$ UPDATE places SET scope = 'STATE' WHERE slug = 'sample-lead-mess' $sql$,
+        'ck_places_scope');
+    PERFORM pg_temp.expect_error('places: closure must be a known value',
+        $sql$ UPDATE places SET closure = 'CLOSED_FOREVER' WHERE slug = 'sample-lead-mess' $sql$,
+        'ck_places_closure');
+    PERFORM pg_temp.expect_error('places: the area must exist',
+        $sql$ UPDATE places SET area_id = -1 WHERE slug = 'sample-lead-mess' $sql$,
+        'fk_places_area');
+    PERFORM pg_temp.expect_error('places: a listing cannot use a food category',
+        $sql$ UPDATE places SET category_id = (SELECT id FROM categories WHERE kind = 'RESTAURANT' AND slug = 'cafe')
+              WHERE slug = 'sample-hill-resort' $sql$,
+        'fk_places_category');
+    PERFORM pg_temp.expect_error('categories: a hotel category cannot be put in the Food section',
+        $sql$ UPDATE categories SET section = 'FOOD' WHERE kind = 'LISTING' AND slug = 'resorts' $sql$,
+        'ck_categories_section');
+    PERFORM pg_temp.expect_error('areas: slug must be URL-friendly',
+        $sql$ INSERT INTO areas (slug, name, description) VALUES ('Bad Area!', 'Bad Area', 'Test.') $sql$,
+        'ck_areas_slug');
     PERFORM pg_temp.expect_error('places: verified opening hours need a source',
         $sql$ UPDATE places SET hours_verified_at = now() WHERE slug = 'sample-hill-temple' $sql$,
         'ck_places_hours_need_source');
@@ -471,33 +541,28 @@ END $$;
 DO $$
 BEGIN
     PERFORM pg_temp.expect_error('events: the end cannot be before the start',
-        $sql$ INSERT INTO events (category_id, title, slug, summary, organizer_name, mode,
-                                  start_at, end_at, source_url)
+        $sql$ INSERT INTO events (category_id, title, slug, summary, start_date, end_date, source_url)
               VALUES ((SELECT id FROM categories WHERE kind = 'EVENT' AND slug = 'workshop'),
-                      'Backwards Event', 'backwards-event', 'Test.', 'Test Org', 'ONLINE',
-                      now() + INTERVAL '2 days', now() + INTERVAL '1 day',
+                      'Backwards Event', 'backwards-event', 'Test.', current_date + 2, current_date + 1,
                       'https://example.test/e') $sql$,
         'ck_events_dates');
-    PERFORM pg_temp.expect_error('events: in-person events need a venue',
-        $sql$ INSERT INTO events (category_id, title, slug, summary, organizer_name, mode,
-                                  start_at, end_at, source_url)
-              VALUES ((SELECT id FROM categories WHERE kind = 'EVENT' AND slug = 'workshop'),
-                      'No Venue Event', 'no-venue-event', 'Test.', 'Test Org', 'IN_PERSON',
-                      now() + INTERVAL '1 day', now() + INTERVAL '2 days',
-                      'https://example.test/e') $sql$,
-        'ck_events_venue_required');
+    PERFORM pg_temp.expect_error('events: an end time needs a start time',
+        $sql$ UPDATE events SET end_time = TIME '18:00' WHERE slug = 'sample-online-workshop' $sql$,
+        'ck_events_end_time_needs_start');
+    PERFORM pg_temp.expect_error('events: on a one-day event the end time cannot be before the start time',
+        $sql$ UPDATE events SET start_time = TIME '18:00', end_time = TIME '09:00'
+              WHERE slug = 'sample-online-workshop' $sql$,
+        'ck_events_times');
     PERFORM pg_temp.expect_error('events: a source URL is required (no unsourced events)',
-        $sql$ INSERT INTO events (category_id, title, slug, summary, organizer_name, mode,
-                                  start_at, end_at)
+        $sql$ INSERT INTO events (category_id, title, slug, summary, start_date, end_date)
               VALUES ((SELECT id FROM categories WHERE kind = 'EVENT' AND slug = 'workshop'),
-                      'Unsourced Event', 'unsourced-event', 'Test.', 'Test Org', 'ONLINE',
-                      now() + INTERVAL '1 day', now() + INTERVAL '2 days') $sql$,
+                      'Unsourced Event', 'unsourced-event', 'Test.', current_date + 1, current_date + 2) $sql$,
         '23502');
-    PERFORM pg_temp.expect_error('events: PUBLISHED needs a published_at time',
-        $sql$ UPDATE events SET status = 'PUBLISHED' WHERE slug = 'sample-online-workshop' $sql$,
-        'ck_events_published_at');
+    PERFORM pg_temp.expect_error('events: a checked event needs the date of the check',
+        $sql$ UPDATE events SET verification_status = 'PLATFORM_CONFIRMED' WHERE slug = 'sample-online-workshop' $sql$,
+        'ck_events_checked_needs_date');
     PERFORM pg_temp.expect_error('events: the registration deadline cannot be after the event ends',
-        $sql$ UPDATE events SET registration_deadline = end_at + INTERVAL '1 day'
+        $sql$ UPDATE events SET registration_deadline = end_date + 1
               WHERE slug = 'sample-campus-hackathon' $sql$,
         'ck_events_deadline');
     PERFORM pg_temp.expect_error('events: must use an EVENT category',
@@ -505,13 +570,15 @@ BEGIN
               SET category_id = (SELECT id FROM categories WHERE kind = 'DESTINATION' AND slug = 'temples')
               WHERE slug = 'sample-online-workshop' $sql$,
         'fk_events_category');
-    PERFORM pg_temp.expect_error('events: latitude and longitude come as a pair',
-        $sql$ UPDATE events SET latitude = 11.0 WHERE slug = 'sample-campus-hackathon' $sql$,
-        'ck_events_coordinates_pair');
-    PERFORM pg_temp.expect_error('events: a cover image needs alt text',
-        $sql$ UPDATE events SET cover_image_key = 'test/cover.webp'
-              WHERE slug = 'sample-campus-hackathon' $sql$,
-        'ck_events_cover_alt');
+    PERFORM pg_temp.expect_error('events: mode must be a known value',
+        $sql$ UPDATE events SET mode = 'SOMEWHERE' WHERE slug = 'sample-online-workshop' $sql$,
+        'ck_events_mode');
+    PERFORM pg_temp.expect_error('events: unknown status is refused',
+        $sql$ UPDATE events SET status = 'DELETED' WHERE slug = 'sample-online-workshop' $sql$,
+        'ck_events_status');
+    PERFORM pg_temp.expect_error('events: javascript: links are refused',
+        $sql$ UPDATE events SET registration_url = 'javascript:alert(1)' WHERE slug = 'sample-campus-hackathon' $sql$,
+        'ck_events_registration_url');
 END $$;
 
 -- ---- reviews, favourites, search history ------------------------------------
@@ -633,7 +700,7 @@ BEGIN
         AND NOT EXISTS (SELECT 1 FROM opening_hours WHERE place_id IN (SELECT id FROM deleted_place))
         AND NOT EXISTS (SELECT 1 FROM favorites     WHERE place_id IN (SELECT id FROM deleted_place)));
     PERFORM pg_temp.expect_true('Cascade: other users and places are untouched',
-        (SELECT count(*) FROM users) = 2 AND (SELECT count(*) FROM places) = 2);
+        (SELECT count(*) FROM users) = 2 AND (SELECT count(*) FROM places) = 4);
 END $$;
 
 

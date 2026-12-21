@@ -71,6 +71,24 @@ public class TestAdmin {
         return draft;
     }
 
+    /** A published directory entry (hotel, hospital, college ...) without a map pin, like a research lead. */
+    public CreatedPlace publishedListing(String name, String category, String area) {
+        CreatedPlace draft = created(post("/listings", listingJson(name, category, area, null)));
+        assertThat(post("/places/" + draft.id() + "/publish", null)).hasStatusOk();
+        return draft;
+    }
+
+    public String listingJson(String name, String category, String area, Integer version) {
+        return """
+                {"details": {"categoryId": %d, "name": "%s", "shortDescription": "Only used by the tests",
+                             "area": "Test area", "areaId": %s, "source": "Research lead"}, "version": %s}"""
+                .formatted(categoryId("LISTING", category), name, area == null ? "null" : areaId(area), version);
+    }
+
+    public long areaId(String slug) {
+        return jdbc.queryForObject("SELECT id FROM areas WHERE slug = ?", Long.class, slug);
+    }
+
     public static CreatedPlace created(MvcTestResult result) {
         assertThat(result).hasStatus(201);
         String json = TestBrowser.body(result);

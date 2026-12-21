@@ -7,17 +7,21 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.nammakovai.support.IntegrationTest;
 import com.nammakovai.support.TestBrowser;
 import com.nammakovai.support.TestBrowser.Login;
+import jakarta.persistence.EntityManager;
+import java.time.Duration;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.locks.LockSupport;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /** Refresh, logout, password change, and what happens when a refresh token is stolen. */
 @IntegrationTest
@@ -37,8 +41,14 @@ class SessionTests {
     @Autowired
     private SessionService sessions;
 
+    @Autowired
+    private TransactionTemplate transactions;
+
+    @Autowired
+    private EntityManager entityManager;
+
     @Test
-    void refreshGivesNewTokensAndUsesUpTheOldOne() {
+    void refreshGivesNewTokens() {
         Login first = browser.registerNewUser();
 
         MvcTestResult result = browser.refresh(first.refreshToken());
@@ -47,12 +57,28 @@ class SessionTests {
         Login second = toLogin(result);
         assertThat(second.refreshToken()).isNotEqualTo(first.refreshToken());
         assertThat(browser.get("/api/v1/users/me", second.accessToken())).hasStatusOk();
-        assertThat(browser.refresh(first.refreshToken())).hasStatus(401);
-        assertThat(browser.refresh(second.refreshToken())).hasStatusOk();
+        Login third = toLogin(browser.refresh(second.refreshToken()));
+        assertThat(third.refreshToken()).isNotIn(first.refreshToken(), second.refreshToken());
     }
 
     @Test
-    void oldTokenSentLaterIsTheftAndEndsEverySession() {
+    void aRefreshWhoseAnswerWasLostCanBeRepeated() {
+        Login login = browser.registerNewUser();
+        // The page reloads while this refresh is on its way: the server answers, the browser never sees it.
+        Login lost = toLogin(browser.refresh(login.refreshToken()));
+
+        MvcTestResult again = browser.refresh(login.refreshToken());
+
+        assertThat(again).hasStatusOk();
+        Login now = toLogin(again);
+        assertThat(now.refreshToken()).isEqualTo(lost.refreshToken());
+        assertThat(browser.get("/api/v1/users/me", now.accessToken())).hasStatusOk();
+        assertThat(browser.refresh(now.refreshToken())).hasStatusOk();
+        assertThat(sessionRows(login)).isEqualTo(3); // no extra tokens were made for the repeat
+    }
+
+    @Test
+    void oldTokenSentLaterIsTheftAndEndsOnlyThatLogin() {
         Login laptop = browser.registerNewUser();
         Login phone = browser.loginAs(laptop.email(), PASSWORD);
         Login laptopNow = toLogin(browser.refresh(laptop.refreshToken()));
@@ -60,17 +86,19 @@ class SessionTests {
 
         assertThat(browser.refresh(laptop.refreshToken())).hasStatus(401);
 
-        assertThat(sessionRows(laptop)).isZero();
+        // The thief and the laptop shared that login, so it ends for both. The phone never had the token.
         assertThat(browser.refresh(laptopNow.refreshToken())).hasStatus(401);
-        assertThat(browser.refresh(phone.refreshToken())).hasStatus(401);
-        // A new login must work normally, even if a dead token is sent once more.
+        assertThat(sessionRows(laptop)).isEqualTo(1);
+        Login phoneNow = toLogin(browser.refresh(phone.refreshToken()));
+        assertThat(browser.get("/api/v1/users/me", phoneNow.accessToken())).hasStatusOk();
+        // The dead token stays dead, and a new login works normally.
+        assertThat(browser.refresh(laptop.refreshToken())).hasStatus(401);
         Login again = browser.loginAs(laptop.email(), PASSWORD);
-        assertThat(browser.refresh(phone.refreshToken())).hasStatus(401);
         assertThat(browser.refresh(again.refreshToken())).hasStatusOk();
     }
 
     @Test
-    void manyTabsRefreshingAtOnceKeepTheSessionAlive() throws Exception {
+    void manyTabsRefreshingAtOnceAllGetTheSameNewCookie() throws Exception {
         Login login = browser.registerNewUser();
         Callable<MvcTestResult> refresh = () -> browser.refresh(login.refreshToken());
 
@@ -79,12 +107,11 @@ class SessionTests {
             results = threads.invokeAll(Collections.nCopies(6, refresh)).stream().map(SessionTests::valueOf).toList();
         }
 
-        List<MvcTestResult> winners = results.stream().filter(r -> r.getResponse().getStatus() == 200).toList();
-        assertThat(winners).hasSize(1);
-        assertThat(results).filteredOn(r -> r.getResponse().getStatus() == 401).hasSize(5)
-                // A losing tab must not delete the cookie the winning tab just received.
-                .allSatisfy(r -> assertThat(r.getResponse().getHeader("Set-Cookie")).isNull());
-        assertThat(browser.refresh(toLogin(winners.getFirst()).refreshToken())).hasStatusOk();
+        // Tabs share one cookie jar: whichever answer arrives last, the jar holds the right token.
+        assertThat(results).allSatisfy(r -> assertThat(r).hasStatusOk());
+        List<String> cookies = results.stream().map(r -> toLogin(r).refreshToken()).distinct().toList();
+        assertThat(cookies).hasSize(1);
+        assertThat(browser.refresh(cookies.getFirst())).hasStatusOk();
     }
 
     @Test
@@ -122,6 +149,38 @@ class SessionTests {
         assertThat(browser.refresh(laptop.refreshToken())).hasStatus(401);
         assertThat(browser.refresh(phone.refreshToken())).hasStatusOk();
         assertThat(mvc.post().uri("/api/v1/auth/logout")).hasStatus(204);
+    }
+
+    @Test
+    void logoutEndsTheWholeLoginEvenForARepeatedRefresh() {
+        Login login = browser.registerNewUser();
+        Login now = toLogin(browser.refresh(login.refreshToken()));
+
+        assertThat(browser.logout(now.refreshToken())).hasStatus(204);
+
+        assertThat(sessionRows(login)).isZero();
+        // A moment ago this token could be repeated; after logout it must not bring the login back.
+        assertThat(browser.refresh(login.refreshToken())).hasStatus(401);
+        assertThat(browser.refresh(now.refreshToken())).hasStatus(401);
+    }
+
+    @Test
+    void logoutWaitsForARunningRefreshAndEndsItToo() throws Exception {
+        Login login = browser.registerNewUser();
+
+        try (ExecutorService threads = Executors.newSingleThreadExecutor()) {
+            // The refresh has saved its new token but not committed yet when the logout arrives.
+            Future<MvcTestResult> logout = transactions.execute(status -> {
+                sessions.refresh(login.refreshToken());
+                entityManager.flush();
+                Future<MvcTestResult> started = threads.submit(() -> browser.logout(login.refreshToken()));
+                waitUntilSomeoneIsBlocked();
+                return started;
+            });
+            assertThat(logout.get()).hasStatus(204);
+        }
+
+        assertThat(sessionRows(login)).isZero();
     }
 
     @Test
@@ -167,6 +226,17 @@ class SessionTests {
     private void pretendTokensWereUsedAMinuteAgo(Login login) {
         jdbc.update("UPDATE refresh_tokens SET revoked_at = revoked_at - interval '1 minute' "
                 + "WHERE user_id = ? AND revoked_at IS NOT NULL", login.userId());
+    }
+
+    /** Waits until another database connection is stuck behind a lock that we hold. */
+    private void waitUntilSomeoneIsBlocked() {
+        for (int i = 0; i < 100; i++) {
+            if (jdbc.queryForObject("SELECT count(*) FROM pg_locks WHERE NOT granted", Integer.class) > 0) {
+                return;
+            }
+            LockSupport.parkNanos(Duration.ofMillis(50).toNanos());
+        }
+        throw new AssertionError("The logout never had to wait for the refresh");
     }
 
     private Integer sessionRows(Login login) {

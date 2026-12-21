@@ -8,10 +8,13 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface DestinationRepository extends JpaRepository<Destination, Long> {
 
-    @EntityGraph(attributePaths = "category")
+    /** Every filter is optional. The pattern comes from PlaceService.likePattern. */
+    @EntityGraph(attributePaths = {"category", "locality"})
     @Query("""
             select p from Destination p
             where p.status = com.nammakovai.place.PlaceStatus.ACTIVE
-              and (:categorySlug is null or p.category.slug = :categorySlug)""")
-    Page<Destination> findPublic(String categorySlug, Pageable page);
+              and (:categorySlug is null or p.category.slug = :categorySlug)
+              and (:hiddenGem is null or p.hiddenGem = :hiddenGem)
+              and (:pattern is null or lower(p.name) like :pattern escape '!' or lower(p.area) like :pattern escape '!')""")
+    Page<Destination> findPublic(String categorySlug, Boolean hiddenGem, String pattern, Pageable page);
 }

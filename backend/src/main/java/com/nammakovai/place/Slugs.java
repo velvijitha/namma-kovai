@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 
 /** Makes web address parts: "Café Coffee & Co." becomes "cafe-coffee-co". */
 @Component
-class Slugs {
+public class Slugs {
 
     private static final int MAX_LENGTH = 130; // leaves room for "-2" at the end
 
@@ -31,7 +31,8 @@ class Slugs {
         return slug;
     }
 
-    static String simplify(String name) {
+    /** Only the rule, without checking which slugs are taken. */
+    public static String simplify(String name) {
         String plain = Normalizer.normalize(name, Normalizer.Form.NFKD)
                 .replaceAll("\\p{M}", "")           // accents: é becomes e
                 .toLowerCase(Locale.ROOT)

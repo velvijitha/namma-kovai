@@ -1,5 +1,6 @@
 package com.nammakovai.place;
 
+import com.nammakovai.area.Area;
 import com.nammakovai.category.Category;
 import com.nammakovai.common.CoimbatoreTime;
 import com.nammakovai.place.dto.PlaceDetails;
@@ -67,14 +68,23 @@ public abstract class Place {
     @Column(length = 300)
     private String address;
 
+    /** The text on the card, e.g. "R.S. Puram and other branches". */
     @Column(length = 80)
     private String area;
 
-    @Column(nullable = false)
-    private double latitude;
+    /** The area page this place appears on. Null when it is not clearly one area. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "area_id")
+    private Area locality;
 
-    @Column(nullable = false)
-    private double longitude;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private Scope scope = Scope.CITY;
+
+    /** Both null = no checked map pin yet; the website then offers a map search. */
+    private Double latitude;
+
+    private Double longitude;
 
     @Column(length = 20)
     private String phone;
@@ -88,7 +98,11 @@ public abstract class Place {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "verification_status", nullable = false, length = 20)
-    private VerificationStatus verificationStatus = VerificationStatus.UNVERIFIED;
+    private VerificationStatus verificationStatus = VerificationStatus.NEEDS_VERIFICATION;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 30)
+    private Closure closure;
 
     @Column(length = 500)
     private String source;
@@ -143,8 +157,11 @@ public abstract class Place {
     public abstract PlaceType getType();
 
     /** Copies the fields of the admin form. */
-    public void apply(PlaceDetails details, Category newCategory, String newSlug) {
+    public void apply(PlaceDetails details, Category newCategory, Area newLocality, String newSlug) {
         this.category = newCategory;
+        this.locality = newLocality;
+        this.scope = details.scope();
+        this.closure = details.closure();
         this.slug = newSlug;
         this.name = details.name();
         this.shortDescription = details.shortDescription();
@@ -156,10 +173,8 @@ public abstract class Place {
         this.phone = details.phone();
         this.websiteUrl = details.websiteUrl();
         this.source = details.source();
+        this.verificationStatus = details.verification();
         this.lastVerifiedAt = CoimbatoreTime.startOf(details.verifiedOn());
-        this.verificationStatus = details.verifiedOn() == null
-                ? VerificationStatus.UNVERIFIED
-                : VerificationStatus.VERIFIED;
     }
 
     public void setOpeningHours(Collection<OpeningSlot> slots, String newSource, LocalDate verifiedOn) {
@@ -176,10 +191,6 @@ public abstract class Place {
 
     public void changeStatus(PlaceStatus newStatus) {
         this.status = newStatus;
-    }
-
-    public boolean isVerified() {
-        return verificationStatus == VerificationStatus.VERIFIED;
     }
 
     /** 4.3, or null without reviews. "0 stars" would look like a terrible place. */
@@ -223,11 +234,27 @@ public abstract class Place {
         return area;
     }
 
-    public double getLatitude() {
+    public Area getLocality() {
+        return locality;
+    }
+
+    public Scope getScope() {
+        return scope;
+    }
+
+    public Closure getClosure() {
+        return closure;
+    }
+
+    public VerificationStatus getVerificationStatus() {
+        return verificationStatus;
+    }
+
+    public Double getLatitude() {
         return latitude;
     }
 
-    public double getLongitude() {
+    public Double getLongitude() {
         return longitude;
     }
 

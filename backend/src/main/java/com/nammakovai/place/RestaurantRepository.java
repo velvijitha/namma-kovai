@@ -8,10 +8,12 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface RestaurantRepository extends JpaRepository<Restaurant, Long> {
 
-    @EntityGraph(attributePaths = "category")
+    /** Every filter is optional. The pattern comes from PlaceService.likePattern. */
+    @EntityGraph(attributePaths = {"category", "locality"})
     @Query("""
             select p from Restaurant p
             where p.status = com.nammakovai.place.PlaceStatus.ACTIVE
-              and (:categorySlug is null or p.category.slug = :categorySlug)""")
-    Page<Restaurant> findPublic(String categorySlug, Pageable page);
+              and (:categorySlug is null or p.category.slug = :categorySlug)
+              and (:pattern is null or lower(p.name) like :pattern escape '!' or lower(p.area) like :pattern escape '!')""")
+    Page<Restaurant> findPublic(String categorySlug, String pattern, Pageable page);
 }

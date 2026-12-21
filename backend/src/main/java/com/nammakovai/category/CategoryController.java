@@ -1,6 +1,6 @@
 package com.nammakovai.category;
 
-import com.nammakovai.category.dto.CategoryResponse;
+import com.nammakovai.category.dto.CategoryCount;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
@@ -22,8 +22,9 @@ public class CategoryController {
     }
 
     @GetMapping
-    @Operation(summary = "List categories, optionally of one kind")
-    public List<CategoryResponse> list(@RequestParam(required = false) CategoryKind kind) {
-        return categoryService.list(kind);
+    @Operation(summary = "List categories with their number of listings, optionally of one kind or section")
+    public List<CategoryCount> list(@RequestParam(required = false) CategoryKind kind,
+            @RequestParam(required = false) Section section) {
+        return categoryService.list(kind, section);
     }
 }

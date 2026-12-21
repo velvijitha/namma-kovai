@@ -92,6 +92,21 @@ class PlacePagesTests {
     }
 
     @Test
+    void findsPlacesByNameOrAreaAndHiddenGems() {
+        String slug = admin.publishedDestination().slug();
+        String word = slug.substring(slug.length() - 8);
+
+        assertThat(allSlugs("/api/v1/destinations?q=" + word.toUpperCase())).containsExactly(slug);
+        assertThat(allSlugs("/api/v1/destinations?hiddenGem=true&q=" + word)).containsExactly(slug);
+        assertThat(allSlugs("/api/v1/destinations?hiddenGem=false&q=" + word)).isEmpty();
+        assertThat(allSlugs("/api/v1/restaurants?q=" + word)).isEmpty();
+        // % and _ are wildcards in SQL. Here they must be plain characters.
+        assertThat(allSlugs("/api/v1/destinations?q=%25")).isEmpty();
+        assertThat(allSlugs("/api/v1/destinations?q=_")).isEmpty();
+        assertThat(mvc.get().uri("/api/v1/destinations?q=" + "x".repeat(61))).hasStatus(400);
+    }
+
+    @Test
     void pagesNeitherRepeatNorSkipPlaces() {
         for (int i = 0; i < 3; i++) {
             admin.publishedDestination();

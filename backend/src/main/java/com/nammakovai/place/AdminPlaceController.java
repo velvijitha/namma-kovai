@@ -6,6 +6,7 @@ import com.nammakovai.config.OpenApiConfig;
 import com.nammakovai.place.dto.AdminPlaceResponse;
 import com.nammakovai.place.dto.AdminPlaceRow;
 import com.nammakovai.place.dto.DestinationRequest;
+import com.nammakovai.place.dto.ListingRequest;
 import com.nammakovai.place.dto.OpeningHours;
 import com.nammakovai.place.dto.RestaurantRequest;
 import com.nammakovai.security.CurrentUserId;
@@ -76,6 +77,19 @@ public class AdminPlaceController {
     @Operation(summary = "Edit a restaurant, cafe or food stall")
     public AdminPlaceResponse updateRestaurant(@PathVariable Long id, @Valid @RequestBody RestaurantRequest request) {
         return service.updateRestaurant(id, request);
+    }
+
+    @PostMapping("/listings")
+    @Operation(summary = "Add a hotel, college, hospital, cinema, sports venue, transport hub or service (draft)")
+    public ResponseEntity<AdminPlaceResponse> createListing(
+            @CurrentUserId Long adminId, @Valid @RequestBody ListingRequest request) {
+        return created(service.createListing(adminId, request));
+    }
+
+    @PutMapping("/listings/{id}")
+    @Operation(summary = "Edit a listing")
+    public AdminPlaceResponse updateListing(@PathVariable Long id, @Valid @RequestBody ListingRequest request) {
+        return service.updateListing(id, request);
     }
 
     @PutMapping("/places/{id}/opening-hours")

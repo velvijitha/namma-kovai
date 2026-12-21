@@ -12,7 +12,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.MountableFile;
 
 /**
- * Migrates an empty PostgreSQL with Flyway, then runs the 85 checks in
+ * Migrates an empty PostgreSQL with Flyway, then runs the 104 checks in
  * db/schema_tests.sql. It has its own container because those checks expect a
  * database that holds only the reference data from V2.
  */
@@ -36,6 +36,6 @@ class SchemaConstraintTests {
 
         // psql prints NOTICE and ERROR lines on stderr, so a failure shows exactly which check broke.
         assertThat(result.getExitCode()).as(result.getStderr()).isZero();
-        assertThat(result.getStderr()).contains("ALL 85 SCHEMA CHECKS PASSED");
+        assertThat(result.getStderr()).contains("ALL 104 SCHEMA CHECKS PASSED");
     }
 }
