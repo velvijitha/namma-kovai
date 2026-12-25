@@ -42,7 +42,7 @@
     {
       "label": "Add the real places and photos",
       "type": "shell",
-      "command": "node scripts/real-places/import.mjs",
+      "command": "node scripts/real-places/import.mjs --hide-samples",
       "problemMatcher": []
     },
     {
@@ -54,7 +54,7 @@
     {
       "label": "Add the city directory",
       "type": "shell",
-      "command": "node scripts/directory/import.mjs",
+      "command": "node scripts/directory/import.mjs --hide-samples",
       "problemMatcher": []
     },
     {

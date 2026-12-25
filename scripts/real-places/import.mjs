@@ -1,6 +1,7 @@
-// Adds the real places from places.json to Namma Kovai, each with photos from Wikimedia Commons.
+// Adds the real places from places.json to namma kovai, each with photos from Wikimedia Commons.
 //
 //   node scripts/real-places/import.mjs                 add the places that are not there yet
+//   node scripts/real-places/import.mjs --dry-run       only show what is missing; change nothing
 //   node scripts/real-places/import.mjs --hide-samples  also archive the made-up "Sample ..." places to visit
 //
 // The backend must be running. The script logs in as the admin from .env (ADMIN_EMAIL and
@@ -18,6 +19,7 @@ import { allPlacesForAdmin, askCommons, call, download, logIn, uploadPhoto, why 
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const hideSamples = process.argv.includes("--hide-samples");
+const dryRun = process.argv.includes("--dry-run");
 
 async function addPlace(place, { token, categoryIds, photoFacts }) {
   const categoryId = categoryIds.get(place.category);
@@ -101,6 +103,12 @@ async function main() {
     console.log(`- ${place.name}: ${note}`);
     return false;
   });
+
+  if (dryRun) {
+    for (const place of todo) console.log(`+ ${place.name}: would be added`);
+    console.log(`\nDry run: ${todo.length} of ${places.length} places are not there yet. Nothing was changed.`);
+    return;
+  }
 
   const photoFacts = await askCommons(todo.flatMap((place) => place.photos.map((photo) => photo.file)));
   let added = 0;

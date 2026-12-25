@@ -9276,6 +9276,215 @@
    "latitude": 10.968798,
    "longitude": 76.955813,
    "source": "https://www.openstreetmap.org/node/14112486789"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "Domino’s Pizza",
+   "shortDescription": "Pizza, garlic bread and sides, mostly for delivery. This branch is in Saibaba Colony.",
+   "area": "Saibaba Colony",
+   "areaSlug": "saibaba-colony",
+   "scope": "CITY",
+   "slug": "dominos-pizza",
+   "latitude": 11.026036,
+   "longitude": 76.943815,
+   "cuisines": [
+    "italian-pizza"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "source": "https://www.openstreetmap.org/node/1468079275",
+   "refresh": true
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "Pizza Hut",
+   "shortDescription": "Pizza and pasta, to eat in or take home. This branch is in R.S. Puram.",
+   "area": "R.S. Puram",
+   "areaSlug": "rs-puram",
+   "scope": "CITY",
+   "slug": "pizza-hut",
+   "latitude": 11.003327,
+   "longitude": 76.951383,
+   "cuisines": [
+    "italian-pizza"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "source": "https://www.openstreetmap.org/node/1472703564",
+   "refresh": true
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "Subway",
+   "shortDescription": "Sandwiches and salads made to order. This branch is in Nanjundapuram.",
+   "area": "Nanjundapuram",
+   "areaSlug": "ramanathapuram",
+   "scope": "CITY",
+   "slug": "subway",
+   "latitude": 10.987733,
+   "longitude": 77.000916,
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "source": "https://www.openstreetmap.org/node/5646146322",
+   "refresh": true
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "McDonald’s",
+   "shortDescription": "Burgers, fries and McFlurries. This branch is in Ram Nagar.",
+   "area": "Ram Nagar",
+   "areaSlug": "gandhipuram",
+   "scope": "CITY",
+   "slug": "mcdonalds",
+   "latitude": 11.00959,
+   "longitude": 76.958855,
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "source": "https://www.openstreetmap.org/node/6110273281",
+   "refresh": true
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "Domino’s Pizza",
+   "shortDescription": "Pizza, garlic bread and sides, mostly for delivery. This branch is in G.N. Mills.",
+   "area": "G.N. Mills",
+   "areaSlug": "kavundampalayam",
+   "scope": "CITY",
+   "slug": "dominos-kavundampalayam",
+   "latitude": 11.069234,
+   "longitude": 76.942832,
+   "cuisines": [
+    "italian-pizza"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "source": "https://www.openstreetmap.org/node/6924503056"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "cafe",
+   "name": "Cafe Coffee Day",
+   "shortDescription": "Coffee, cold drinks and snacks. This branch is in Red Fields.",
+   "area": "Red Fields",
+   "areaSlug": "race-course",
+   "scope": "CITY",
+   "slug": "cafe-coffee-day-race-course",
+   "latitude": 11.002222,
+   "longitude": 76.982383,
+   "cuisines": [
+    "beverages"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "source": "https://www.openstreetmap.org/node/7227880322"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "Domino’s Pizza",
+   "shortDescription": "Pizza, garlic bread and sides, mostly for delivery. This branch is in Peelamedu.",
+   "area": "Peelamedu",
+   "areaSlug": "peelamedu",
+   "scope": "CITY",
+   "slug": "dominos-peelamedu",
+   "latitude": 11.024514,
+   "longitude": 77.00627,
+   "cuisines": [
+    "italian-pizza"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "source": "https://www.openstreetmap.org/node/13607908597"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "cafe",
+   "name": "Starbucks Coffee",
+   "shortDescription": "Coffee, tea and light meals. This branch is in Pappanaickenpalayam.",
+   "area": "Pappanaickenpalayam",
+   "areaSlug": "lakshmi-mills",
+   "scope": "CITY",
+   "slug": "starbucks-lakshmi-mills",
+   "latitude": 11.013169,
+   "longitude": 76.986937,
+   "cuisines": [
+    "beverages"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "source": "https://www.openstreetmap.org/node/13613702869"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "Pizza Hut",
+   "shortDescription": "Pizza and pasta, to eat in or take home. This branch is in G.N. Mills.",
+   "area": "G.N. Mills",
+   "areaSlug": "kavundampalayam",
+   "scope": "CITY",
+   "slug": "pizza-hut-kavundampalayam",
+   "latitude": 11.068821,
+   "longitude": 76.942993,
+   "cuisines": [
+    "italian-pizza"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "source": "https://www.openstreetmap.org/node/13629409907"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "Wow! Momo",
+   "shortDescription": "Steamed, fried and pan-fried momos. This branch is in P.N. Pudur.",
+   "area": "P.N. Pudur",
+   "areaSlug": "vadavalli",
+   "scope": "CITY",
+   "slug": "wow-momo",
+   "latitude": 11.018321,
+   "longitude": 76.920868,
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "source": "https://www.openstreetmap.org/node/14301482157",
+   "refresh": true
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "Wow! Momo",
+   "shortDescription": "Steamed, fried and pan-fried momos. This branch is in Town Hall.",
+   "area": "Town Hall",
+   "areaSlug": "town-hall",
+   "scope": "CITY",
+   "slug": "wow-momo-town-hall",
+   "latitude": 10.999927,
+   "longitude": 76.950327,
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "source": "https://www.openstreetmap.org/node/14303949462"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "Domino’s Pizza",
+   "shortDescription": "Pizza, garlic bread and sides, mostly for delivery. This branch is in Civil Aerodrome.",
+   "area": "Civil Aerodrome",
+   "areaSlug": "kalapatti",
+   "scope": "CITY",
+   "slug": "dominos-kalapatti",
+   "latitude": 11.040226,
+   "longitude": 77.040839,
+   "cuisines": [
+    "italian-pizza"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "source": "https://www.openstreetmap.org/node/14315904439"
   }
  ],
  "updates": [],

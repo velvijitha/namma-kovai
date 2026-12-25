@@ -11,12 +11,17 @@
 //   node scripts/directory/import.mjs --dry-run       only check the file against the backend; change nothing
 //   node scripts/directory/import.mjs --hide-samples  also archive every made-up "Sample ..." place
 //
+// An entry with "refresh": true is always brought in line with the file, even without --refresh.
+// That is how the old one-line entries of chains (for example "KFC, at several branches") became
+// their first real branch without changing their web address.
+//
 // The backend must be running (see the README). Like scripts/real-places/import.mjs it logs in as
 // the admin from .env and uses the normal admin API, so the backend validates everything and every
 // change lands in the audit log.
 //
 // Every entry is published with the label "Needs verification": the research found the name, the
-// kind of place and the area, nothing more. Running the script twice is safe: entries whose web
+// kind of place and the area, nothing more. The exception is an entry with "verification":
+// "PLATFORM_CONFIRMED", such as the KFC branches, which come from the brand's own store list. Running the script twice is safe: entries whose web
 // address (slug) already exists are left alone.
 
 import { readFile } from "node:fs/promises";
@@ -76,8 +81,10 @@ function placeRequest(place, ids) {
     latitude: place.latitude ?? null,
     longitude: place.longitude ?? null,
     scope: place.scope,
+    websiteUrl: place.websiteUrl ?? null,
     source: place.source,
-    verification: "NEEDS_VERIFICATION",
+    verification: place.verification ?? "NEEDS_VERIFICATION",
+    verifiedOn: place.verifiedOn ?? null,
   };
   const request = { slug: place.slug, details };
   if (place.kind === "DESTINATION") Object.assign(request, { hiddenGem: place.hiddenGem ?? false, entryFeeNote: null });
@@ -120,9 +127,18 @@ async function refreshPlace(place, row, { token, ids }) {
   const wanted = placeRequest(place, ids);
   const details = {
     ...current.details,
+    name: wanted.details.name,
     shortDescription: wanted.details.shortDescription,
+    description: wanted.details.description ?? current.details.description,
+    websiteUrl: wanted.details.websiteUrl ?? current.details.websiteUrl,
     area: wanted.details.area,
     areaId: wanted.details.areaId,
+    address: wanted.details.address ?? current.details.address,
+    latitude: wanted.details.latitude ?? current.details.latitude,
+    longitude: wanted.details.longitude ?? current.details.longitude,
+    source: wanted.details.source,
+    verification: wanted.details.verification,
+    verifiedOn: wanted.details.verifiedOn ?? current.details.verifiedOn,
   };
   const request = { slug: current.slug, details, version: current.version };
   let changed = JSON.stringify(details) !== JSON.stringify(current.details);
@@ -141,14 +157,46 @@ async function refreshPlace(place, row, { token, ids }) {
   return true;
 }
 
-/** Gives a place its first photo. A place that already has one is left alone. */
+/** "https://commons.wikimedia.org/wiki/File:Lisieux_Gate.jpg" -> "Lisieux Gate.jpg" */
+function commonsFileOf(sourceUrl) {
+  const name = decodeURIComponent((sourceUrl ?? "").split("/File:")[1] ?? "");
+  return name.replaceAll("_", " ");
+}
+
+/**
+ * Which photos of the file are still to be added. The first photo of a place goes in only while the
+ * place has none (or only our extra ones, when the first could not be downloaded last time), so a
+ * photo an admin chose is never pushed aside. An entry with "extra": true (a library, a classroom,
+ * a sports ground) is added after the others, once.
+ */
+async function photosToAdd(entries) {
+  const wanted = [];
+  const pages = new Map();
+  for (const entry of entries) {
+    if (!pages.has(entry.slug)) pages.set(entry.slug, await call("GET", `/api/v1/places/${entry.slug}`));
+    const page = pages.get(entry.slug);
+    if (page.status !== 200) continue;
+    const shown = page.data.images.map((image) => commonsFileOf(image.sourceUrl));
+    const ofPlace = entries.filter((other) => other.slug === entry.slug);
+    if (!entry.extra) {
+      const extras = ofPlace.filter((other) => other.extra).map((other) => other.file);
+      if (shown.every((file) => extras.includes(file))) wanted.push(entry);
+    } else if (!shown.includes(entry.file)) {
+      wanted.push({ ...entry, sortOrder: 10 + ofPlace.indexOf(entry) });
+    }
+  }
+  return wanted;
+}
+
+/** Downloads one photo from Commons and adds it to its place. */
 async function addPhoto(entry, { token, existing, photoFacts }) {
   const row = existing.get(entry.slug);
   if (!row) return "not on the site";
   const facts = photoFacts.get(entry.file);
   if (!facts || facts.problem) return `no photo: "${entry.file}" ${facts?.problem ?? "was not found"}`;
-  await uploadPhoto(token, row.id, { ...entry, ...facts, bytes: await download(facts) });
-  return `photo added (${facts.author}, ${facts.licence})`;
+  // Some photographers fill the author field with a whole paragraph: "credit" then holds just the name.
+  await uploadPhoto(token, row.id, { ...entry, ...facts, author: entry.credit ?? facts.author, bytes: await download(facts) });
+  return `${entry.extra ? "extra photo" : "photo"} added (${entry.credit ?? facts.author}, ${facts.licence})`;
 }
 
 /** Moves an older place to its new category, scope or area page. Unchanged places are not touched. */
@@ -241,10 +289,11 @@ async function main() {
     }
   }
 
-  if (refresh) {
+  const stale = file.places.filter((entry) => existing.has(entry.slug) && (refresh || entry.refresh));
+  if (stale.length > 0) {
     console.log("\nRefreshing places that were already on the site:");
     let changed = 0;
-    for (const place of file.places.filter((entry) => existing.has(entry.slug))) {
+    for (const place of stale) {
       try {
         if (await refreshPlace(place, existing.get(place.slug), { token, ids })) changed++;
       } catch (error) {
@@ -256,22 +305,18 @@ async function main() {
   }
 
   existing = await allPlacesForAdmin(token);
-  console.log("\nPhotos for places that have none:");
-  const bare = [];
-  for (const entry of file.photos) {
-    const page = await call("GET", `/api/v1/places/${entry.slug}`);
-    if (page.status === 200 && page.data.images.length === 0) bare.push(entry);
-  }
-  const bareFacts = await askCommons(bare.map((entry) => entry.file));
-  for (const entry of bare) {
+  console.log("\nPhotos:");
+  const missing = await photosToAdd(file.photos);
+  const missingFacts = await askCommons(missing.map((entry) => entry.file));
+  for (const entry of missing) {
     try {
-      console.log(`  ${entry.slug}: ${await addPhoto(entry, { token, existing, photoFacts: bareFacts })}`);
+      console.log(`  ${entry.slug}: ${await addPhoto(entry, { token, existing, photoFacts: missingFacts })}`);
     } catch (error) {
       failures++;
       console.log(`  ${entry.slug}: NO PHOTO: ${error.message}`);
     }
   }
-  if (bare.length === 0) console.log("  nothing to add");
+  if (missing.length === 0) console.log("  nothing to add");
 
   console.log("\nOlder places:");
   for (const update of file.updates) {

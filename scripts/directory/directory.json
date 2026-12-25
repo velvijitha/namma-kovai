@@ -38,11 +38,13 @@
     "bakery-desserts"
    ],
    "vegType": "PURE_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from shreeanandhaas.com, read on 23 December 2026",
    "slug": "shree-anandhaas",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "A vegetarian family restaurant that started in 1998 with one 50-seat place in Gandhipuram. R.S. Puram and Sundarapuram came next, then more branches across the city, some of them with banquet halls for family functions.\n\nIt is known for a special menu that changes every day, an idea that began at the Lakshmi Mills branch. It also caters for weddings and company events.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, timings and branches.",
+   "websiteUrl": "https://shreeanandhaas.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -55,11 +57,13 @@
     "bakery-desserts"
    ],
    "vegType": "PURE_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from aabsweets.com, read on 23 December 2026",
    "slug": "a2b-adyar-ananda-bhavan",
    "areaSlug": "gandhipuram",
    "scope": "CITY",
-   "description": null
+   "description": "The story starts with K.S. Thirupathi Raja, who began as a table cleaner and later opened a small sweet shop in Rajapalayam. After a dust storm ruined his farm he moved on to Chennai, where he and his sons opened Sri Ananda Bhavan in Washermanpet.\n\nThe second shop, in Adyar, did so well that the brand took the area's name. The vegetarian A2B restaurants came later, next to the sweets and snacks.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://www.aabsweets.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -135,11 +139,13 @@
     "south-indian"
    ],
    "vegType": "PURE_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from annalakshmi.in, read on 23 December 2026",
    "slug": "annalakshmi-restaurant",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Named after the goddess of food. The Annalakshmi restaurants were inspired by Swami Shantanand Saraswathi and are run as a form of service: much of the staff are volunteers, and guests are treated the way you would treat a guest at home.\n\nThe food is vegetarian and home style, with North and South Indian set menus and thalis that change from day to day. Swami Shantanand also inspired the Temple of Fine Arts, an organisation for the performing arts with a centre in Coimbatore.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://www.annalakshmi.in/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -358,11 +364,12 @@
     "continental"
    ],
    "vegType": "PURE_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from https://www.inkl.com/news/coimbatore-s-sree-annapoorna-enters-fine-dining-with-kove-restaurant, read on 23 December 2026",
    "slug": "kove",
    "areaSlug": "rs-puram",
    "scope": "CITY",
-   "description": null
+   "description": "The first fine-dining restaurant of the Sree Annapoorna group, best known in Coimbatore for its vegetarian tiffin places. The founder, Damodaraswamy Naidu, opened his first restaurant in 1968.\n\nThe kitchen turns familiar dishes into something new, for example galouti kebabs without meat, and kola urundai made with banana flower and paneer.\n\nDetails from a story in The Hindu, read on 23 December 2026. Check with the restaurant for the menu, prices and timings.",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -407,11 +414,13 @@
     "barbecue"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from haribhavanam.com, read on 23 December 2026",
    "slug": "haribhavanam",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "It began as Raju Mess, a small eating place, and has been cooking in Coimbatore for more than fifty years. The next generation, led by Balachandar Raju, turned it into today's Haribhavanam restaurants. The company runs its branches itself instead of giving out franchises.\n\nBranches named on its website: Gopalapuram, Peelamedu, Goldwins, near KMCH on Avinashi Road, Prozone Mall, Brookefields Mall and one in Avinashi town.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, timings and branches.",
+   "websiteUrl": "https://haribhavanam.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -446,11 +455,13 @@
     "biryani"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from kuppanna.com, read on 23 December 2026",
    "slug": "hotel-junior-kuppanna",
    "areaSlug": "gandhipuram",
    "scope": "CITY",
-   "description": null
+   "description": "A Kongu non-veg restaurant family from Erode. Kuppusamy, who had left Coimbatore for Erode as a boy, opened a 12-seat eating place there in 1958 with Rukmini Amma, whose Kongu cooking made its name. The company counts 1960 as the year it was founded, and it now has restaurants in many towns.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, timings and branches.",
+   "websiteUrl": "https://kuppanna.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -479,11 +490,13 @@
     "biryani"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from thalappakatti.com, read on 23 December 2026",
    "slug": "dindigul-thalappakatti",
    "areaSlug": "gandhipuram",
    "scope": "CITY",
-   "description": null
+   "description": "The biryani chain started in the town of Dindigul in 1957, when Nagasamy Naidu opened a small eating place called Anandha Vilas Biriyani Hotel.\n\nThe biryani is made with seeraga samba, a short and fragrant rice, with spices ground in its own kitchens, and it is cooked slowly in the dum style.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, timings and branches.",
+   "websiteUrl": "https://thalappakatti.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -661,11 +674,13 @@
     "biryani"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from shariefbhai.com, read on 23 December 2026",
    "slug": "sharief-bhai-biriyani",
    "areaSlug": "rs-puram",
    "scope": "CITY",
-   "description": null
+   "description": "Dakhni Muslim home cooking, the kind made for a family feast. The brand began with a single kitchen in Bengaluru.\n\nThe biryani uses seeraga samba rice and is cooked slowly in a sealed pot. Alongside it come kebabs grilled over an open flame, haleem, and paya that simmers through the night.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://shariefbhai.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -678,11 +693,12 @@
     "hyderabadi"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from https://trak.in/stories/how-chennai-chicken-pakoda-seller-built-ss-hyderabad-biryani/, read on 23 December 2026",
    "slug": "ss-hyderabad-biryani",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "A Chennai biryani chain with a small beginning. In 1995 S. Abdul Samad set up a roadside cart on Broadway to sell chicken pakoda, using family recipes, after a fire at his father's poultry factory. Three years later he added homemade biryani and chicken 65, and carried the parcels across the city himself.\n\nThe chain is also known for its bucket biryani, made for groups.\n\nDetails from a story on trak.in, read on 23 December 2026. Check with the restaurant for the menu, prices and timings.",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -727,11 +743,12 @@
    "area": "Race Course",
    "cuisines": [],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from https://www.mpositive.in/food-from-the-courtallam-border-rahmath-kadai/, read on 23 December 2026",
    "slug": "border-rahmath",
    "areaSlug": "race-course",
    "scope": "CITY",
-   "description": null
+   "description": "The name comes from the first shop, a small eating place for lorry drivers near Courtallam, on the border between Tamil Nadu and Kerala. It served only tea, parotta and chicken gravy, and tourists soon came for the border parotta.\n\nThe Race Course branch had just opened when The Hindu wrote about it in 2018. The food is served on banana leaves and cooked in coconut oil: border parotta, fried country chicken, kothu parotta, quail and seafood.\n\nDetails from a story in The Hindu from 2018, read on 23 December 2026. Check with the restaurant for the menu, prices and timings.",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -1223,11 +1240,13 @@
     "north-indian"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from theresidency.com, read on 23 December 2026",
    "slug": "the-afghan-grill-the-residency-hotel",
    "areaSlug": "race-course",
    "scope": "CITY",
-   "description": null
+   "description": "An open-air barbecue restaurant beside the pool at The Residency Towers on Avinashi Road. The cooking comes from the north-west frontier: smoked kebabs, tikkas and other grilled dishes with plenty of spice.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, prices and timings.",
+   "websiteUrl": "https://www.theresidency.com/towers-coimbatore/dining.html",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -1357,11 +1376,13 @@
     "japanese"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from theresidency.com, read on 23 December 2026",
    "slug": "chin-chin-the-residency-towers",
    "areaSlug": "race-course",
    "scope": "CITY",
-   "description": null
+   "description": "The Chinese and Asian fine-dining restaurant of The Residency Towers. Food is ordered from the menu, not from a buffet, and sushi platters are one of its specialities. The room is done up in an East Asian style, and there are chopsticks if you want to try.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, prices and timings.",
+   "websiteUrl": "https://www.theresidency.com/towers-coimbatore/dining.html",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -1375,11 +1396,13 @@
     "japanese"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from marriott.com, read on 23 December 2026",
    "slug": "ponzu-le-meridien",
    "areaSlug": "neelambur",
    "scope": "CITY",
-   "description": null
+   "description": "The Asian restaurant of Le Méridien. The menu moves between Mongolian, Japanese, Chinese and Thai cooking.\n\nThe hotel's other restaurants are Peacock (Indian), Favola (Italian) and Latest Recipe (all day).\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, prices and timings.",
+   "websiteUrl": "https://www.marriott.com/en-us/hotels/cjbmd-le-meridien-coimbatore/dining/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -1460,11 +1483,13 @@
     "thai"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from mamagoto.in, read on 23 December 2026",
    "slug": "mamagoto",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "A relaxed pan-Asian restaurant built on the idea that food should be fun. The cooking borrows from street stalls across Asia: bowls, sushi and plates made for sharing, with cocktails.\n\nThe Coimbatore restaurant is in ATT Colony, Gopalapuram.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://mamagoto.in/locations/coimbatore/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -1529,11 +1554,13 @@
     "north-indian"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from merlishotels.com, read on 23 December 2026",
    "slug": "mercano",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "The main restaurant of the Merlis Hotel on Avinashi Road. It has a buffet with live counters and food from many countries, and you can also order from the menu. You can sit indoors or outside.\n\nThe hotel also has MerCafe, a garden cafe, and Origyn, a cocktail bar.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, prices and timings.",
+   "websiteUrl": "https://www.merlishotels.com/dining.html",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -1715,11 +1742,13 @@
     "continental"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from cafetotaram.com, read on 23 December 2026",
    "slug": "cafe-totaram",
    "areaSlug": "race-course",
    "scope": "CITY",
-   "description": null
+   "description": "A small Race Course cafe that opened in September 2014 and mixes Indian tikkas with ideas from other countries. It also bakes its own cookies and crackers.\n\nIt is named after the owners' grandfather, Totaram Murada, who followed Gandhi's ideas. In his memory the cafe covers its trays with old newspapers and asks you to bring your own bag for takeaways.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, prices and timings.",
+   "websiteUrl": "https://cafetotaram.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -1766,11 +1795,13 @@
     "bakery-desserts"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from thechocolateroomindia.com, read on 23 December 2026",
    "slug": "the-chocolate-room",
    "areaSlug": "rs-puram",
    "scope": "CITY",
-   "description": null
+   "description": "A chocolate cafe chain that began with a single cafe in Ahmedabad in 2007 and has since spread across India and to other countries. Its cafes cook in a live kitchen, so there is fresh food as well as chocolate drinks and desserts.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://www.thechocolateroomindia.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -1916,11 +1947,13 @@
     "beverages"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from chaisuttabarindia.com, read on 23 December 2026",
    "slug": "chai-sutta-bar",
    "areaSlug": "rs-puram",
    "scope": "CITY",
-   "description": null
+   "description": "A tea chain started in Indore in 2016 by two friends, Anubhav Dubey and Anand Nayak. The chai is served in a kulhad, a small clay cup, which is what the brand is known for. It has since spread across India and to a few other countries.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://www.chaisuttabarindia.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -1998,11 +2031,13 @@
     "bakery-desserts"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from thebelgianwaffle.co, read on 23 December 2026",
    "slug": "the-belgian-waffle-co",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "The chain that made waffles something to eat while walking. Its best-known item is the Waff-wich, a folded waffle that is crisp outside and filled inside. There are also waffle cakes, sundaes, shakes and coffee.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://thebelgianwaffle.co/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2014,11 +2049,13 @@
     "bakery-desserts"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from cakebee.in, read on 23 December 2026",
    "slug": "cakebee",
    "areaSlug": "saibaba-colony",
    "scope": "CITY",
-   "description": null
+   "description": "A Tamil Nadu bakery chain with cakes, pastries, savouries and cookies. It opened in Trichy in 2012. A visit to Coimbatore in 2015, when ordering a good cake online turned out to be hard, gave the owners the idea to start selling online.\n\nIt now has shops in Chennai, Coimbatore, Trichy and Madurai.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://cakebee.in/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2112,11 +2149,13 @@
     "bakery-desserts"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from creamstoneconcepts.com, read on 23 December 2026",
    "slug": "cream-stone",
    "areaSlug": "peelamedu",
    "scope": "CITY",
-   "description": null
+   "description": "An ice cream chain that began in Hyderabad in 2009. The ice cream is mixed with toppings on a cold stone in front of you. You can pick one of its own mixes or make up your own, in a homemade waffle bowl or cone.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://www.creamstoneconcepts.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2144,11 +2183,13 @@
     "bakery-desserts"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from baskinrobbinsindia.com, read on 23 December 2026",
    "slug": "baskin-robbins",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "An ice cream chain from North America that has been around since 1945 and came to India in 1993. The Indian parlours are run with the Graviss Group.\n\nThere are 31 flavours, from Mississippi Mud and Mint Milk Chocolate to Indian favourites such as Alphonso Mango. The company says its flavours in India are 100% vegetarian.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://baskinrobbinsindia.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2161,11 +2202,13 @@
     "north-indian"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from marriott.com, read on 23 December 2026",
    "slug": "kovai-kitchen-fairfield-by-marriott",
    "areaSlug": "peelamedu",
    "scope": "CITY",
-   "description": null
+   "description": "The restaurant of the Fairfield by Marriott, close to the airport, so it is handy before or after a flight. It has a family buffet with familiar dishes from around the world and a special focus on local flavours. The hotel also has a bar.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, prices and timings.",
+   "websiteUrl": "https://www.marriott.com/en-us/hotels/cjbfi-fairfield-coimbatore/dining/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2192,11 +2235,13 @@
     "continental"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from marriott.com, read on 23 December 2026",
    "slug": "latest-recipe-le-meridien",
    "areaSlug": "neelambur",
    "scope": "CITY",
-   "description": null
+   "description": "The all-day restaurant of Le Méridien. There are buffets at breakfast, lunch and dinner, and you can also order from the menu.\n\nThe hotel's other restaurants are Peacock (Indian), Favola (Italian) and Ponzu (Asian).\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, prices and timings.",
+   "websiteUrl": "https://www.marriott.com/en-us/hotels/cjbmd-le-meridien-coimbatore/dining/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2223,11 +2268,13 @@
    "area": "Kalapatti",
    "cuisines": [],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from lemontreehotels.com, read on 23 December 2026",
    "slug": "slounge-lemon-tree-hotel",
    "areaSlug": "kalapatti",
    "scope": "CITY",
-   "description": null
+   "description": "The recreation bar of the Lemon Tree Hotel near the airport. The hotel is a small one with 61 rooms, and it also has Citrus Café, a coffee shop with food from several cuisines.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, prices and timings.",
+   "websiteUrl": "https://www.lemontreehotels.com/lemon-tree-hotel/coimbatore/hotel-coimbatore",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2240,11 +2287,13 @@
     "north-indian"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from 10ds.in, read on 23 December 2026",
    "slug": "10-downing-street",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "An English-style pub chain, named after the home of Britain's prime minister. It began in Secunderabad, after three friends just out of college talked in 1992 about opening an English pub.\n\nExpect wood and leather, a classic bar with high stools, theme nights with music, and a menu of Indian, continental and Chinese dishes.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://10ds.in/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2274,11 +2323,13 @@
     "north-indian"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from merlishotels.com, read on 23 December 2026",
    "slug": "origyn-bar",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "The cocktail bar of the Merlis Hotel on Avinashi Road, with music and Asian food to go with the drinks.\n\nThe hotel's restaurant, Mercano, and its garden cafe, MerCafe, are in the same building.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, prices and timings.",
+   "websiteUrl": "https://www.merlishotels.com/dining.html",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2291,11 +2342,13 @@
     "pan-asian"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from theresidency.com, read on 23 December 2026",
    "slug": "the-edition-library-bar-the-residency-hotel",
    "areaSlug": "race-course",
    "scope": "CITY",
-   "description": null
+   "description": "A quiet bar at The Residency Towers made to look like a library, with leather seats, brick walls and books to read. It serves cocktails, wines and spirits with small plates.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, prices and timings.",
+   "websiteUrl": "https://www.theresidency.com/towers-coimbatore/dining.html",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2404,11 +2457,13 @@
     "barbecue"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from absolutebarbecues.com, read on 23 December 2026",
    "slug": "abs-absolute-barbecue",
    "areaSlug": "peelamedu",
    "scope": "CITY",
-   "description": null
+   "description": "An unlimited buffet with a live grill at the table, for vegetarians and non-vegetarians: grilled starters, seafood, chicken, mutton, paneer and vegetables, then desserts.\n\nIts own idea is the Wish Grill, a counter where you pick the vegetables, seafood, meat and sauce, and the cooks make the dish for you. Tables can be booked on its website.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://www.absolutebarbecues.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2420,11 +2475,13 @@
     "barbecue"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from barbequenation.com, read on 23 December 2026",
    "slug": "barbeque-nation",
    "areaSlug": "town-hall",
    "scope": "CITY",
-   "description": null
+   "description": "A casual dining chain, started in 2006, that made grilling at your own table popular in India. Each table has a live grill built in, and the meal is a fixed-price, all-you-can-eat one.\n\nYou usually get at least five vegetarian and five non-vegetarian starters to finish on the grill, then a main course buffet and desserts. The restaurants also hold food festivals through the year.\n\nDetails about the chain from its own website, read on 23 December 2026. Check there for the menu, prices and branches.",
+   "websiteUrl": "https://www.barbequenation.com/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2498,11 +2555,13 @@
     "north-indian"
    ],
    "vegType": null,
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made; details from obytamara.com, read on 23 December 2026",
    "slug": "high-dive-bar-o-by-tamara",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "The sports bar of the O by Tamara hotel on Kamarajar Road. The hotel also has O Café, which is open all day, and La Bella Vita, a pastry shop with teas and ice cream.\n\nDetails from its own website, read on 23 December 2026. Check there for the menu, prices and timings.",
+   "websiteUrl": "https://www.obytamara.com/hotel-coimbatore/",
+   "refresh": true
   },
   {
    "kind": "RESTAURANT",
@@ -2524,81 +2583,306 @@
    "kind": "RESTAURANT",
    "category": "quick-service",
    "name": "KFC",
-   "shortDescription": "Fried chicken, in the malls and on D.B. Road among others.",
-   "area": null,
+   "shortDescription": "Fried chicken, burgers and rice bowls. In Brookefields Mall on Krishnasamy Road.",
+   "area": "Brookefields Mall, R.S. Puram",
+   "areaSlug": "rs-puram",
+   "address": "Dr Krishnasamy Mudaliyar Road, Puthiyavan Nagar, Coimbatore 641001",
    "cuisines": [
     "fast-food"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
+   "scope": "CITY",
+   "slug": "kfc-brookefields",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-brookefields-restaurants-rs-puram-coimbatore-35075/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. On Big Bazaar Street in the old town.",
+   "area": "Big Bazaar Street, Town Hall",
+   "areaSlug": "town-hall",
+   "address": "No 1245 & 1246, Big Bazaar Street, Coimbatore 641001",
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "scope": "CITY",
+   "slug": "kfc-town-hall",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-town-hall-restaurants-town-hall-coimbatore-178956/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. On D.B. Road, R.S. Puram's main shopping street.",
+   "area": "D.B. Road, R.S. Puram",
+   "areaSlug": "rs-puram",
+   "address": "No 357, Silver Mont Building, Diwan Bahadur Road, R.S. Puram, Coimbatore 641002",
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "scope": "CITY",
    "slug": "kfc",
-   "areaSlug": null,
-   "scope": "CITY",
-   "description": null
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-db-road-restaurants-rs-puram-coimbatore-178954/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "refresh": true,
+   "verifiedOn": "2026-12-21"
   },
   {
    "kind": "RESTAURANT",
    "category": "quick-service",
-   "name": "McDonald’s",
-   "shortDescription": "Burgers and fries, at several branches.",
-   "area": null,
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. On Avinashi Road in Peelamedu.",
+   "area": "Avinashi Road, Peelamedu",
+   "areaSlug": "peelamedu",
+   "address": "No 1258–1260, Avinashi Road, Peelamedu, Coimbatore 641004",
    "cuisines": [
     "fast-food"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
-   "slug": "mcdonalds",
-   "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "slug": "kfc-avinashi-road-peelamedu",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-avinashi-road-restaurants-peelamedu-coimbatore-35081/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
   },
   {
    "kind": "RESTAURANT",
    "category": "quick-service",
-   "name": "Subway",
-   "shortDescription": "Sandwiches and salads made to order, at several branches.",
-   "area": null,
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. Inside Fun Republic Mall on Avinashi Road.",
+   "area": "Fun Republic Mall, Peelamedu",
+   "areaSlug": "peelamedu",
+   "address": "Fun Republic Mall, No 474, Avinashi Road, Peelamedu, Coimbatore 641004",
    "cuisines": [
     "fast-food"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
-   "slug": "subway",
-   "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "slug": "kfc-fun-republic-mall",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-fun-republic-mall-restaurants-peelamedu-coimbatore-35090/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
   },
   {
    "kind": "RESTAURANT",
    "category": "quick-service",
-   "name": "Domino’s Pizza",
-   "shortDescription": "Pizza, mostly for delivery, at several branches.",
-   "area": null,
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. On Trichy Road near the Singanallur bus stand.",
+   "area": "Trichy Road, Singanallur",
+   "areaSlug": "singanallur",
+   "address": "R D Rajabhagathur Towers, Plot 2187, Trichy Road, Singanallur, Coimbatore 641005",
    "cuisines": [
-    "italian-pizza"
+    "fast-food"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
-   "slug": "dominos-pizza",
-   "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "slug": "kfc-singanallur",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-singanallur-restaurants-singanallur-coimbatore-281085/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
   },
   {
    "kind": "RESTAURANT",
    "category": "quick-service",
-   "name": "Pizza Hut",
-   "shortDescription": "Pizza to eat in or take home, at several branches.",
-   "area": null,
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. On the Palakkad main road in Kuniyamuthur.",
+   "area": "Palakkad Road, Kuniyamuthur",
+   "areaSlug": "kuniyamuthur-sundarapuram",
+   "address": "No 270, Palakkad Main Road, Thirunavukarsu Nagar, Kuniyamuthur, Coimbatore 641008",
    "cuisines": [
-    "italian-pizza"
+    "fast-food"
    ],
    "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
-   "slug": "pizza-hut",
-   "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "slug": "kfc-kuniyamuthur",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-kuniyamuthur-restaurants-kuniyamuthur-coimbatore-178951/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. On Cross Cut Road, Gandhipuram's shopping street.",
+   "area": "Cross Cut Road, Gandhipuram",
+   "areaSlug": "gandhipuram",
+   "address": "Door No 112 to 115, Unit No 1, Cross Cut Road, Gandhipuram, Coimbatore 641012",
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "scope": "CITY",
+   "slug": "kfc-cross-cut-road",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-cross-cut-road-restaurants-gandhipuram-coimbatore-281089/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. On Avinashi Road at Sitra, close to the airport.",
+   "area": "Avinashi Road, near the airport",
+   "areaSlug": null,
+   "address": "Sri NA Residency, No 175 B, Avinashi Road, Sitra, Coimbatore 641014",
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "scope": "CITY",
+   "slug": "kfc-civil-aerodrome",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-civil-aerodrome-restaurants-sitra-coimbatore-178955/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. On Trichy Road at Ondipudur, east of Singanallur.",
+   "area": "Trichy Road, Ondipudur",
+   "areaSlug": null,
+   "address": "SF 6/4, Unit No 1, Ground Floor, Trichy Road, Odderpalayam, Ondipudur, Coimbatore 641016",
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "scope": "CITY",
+   "slug": "kfc-ondipudur",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-ondipudur-restaurants-ondipudur-coimbatore-481156/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. On Mettupalayam Road at Koundampalayam.",
+   "area": "Mettupalayam Road, Thudiyalur",
+   "areaSlug": "thudiyalur",
+   "address": "No 33/3, Mettupalayam Road, VKL Nagar, Koundampalayam, Coimbatore 641034",
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "scope": "CITY",
+   "slug": "kfc-thudiyalur",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-thudiyalur-restaurants-thudiyalur-coimbatore-106302/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. In the Prozone Mall food court.",
+   "area": "Prozone Mall, Saravanampatti",
+   "areaSlug": "saravanampatti",
+   "address": "G 24, Food Court, Prozone Mall, Saravanampatti, Coimbatore 641035",
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "scope": "CITY",
+   "slug": "kfc-prozone-mall",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-prozone-mall-restaurants-saravanampatty-coimbatore-35072/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. In the MGPS Shopping Mall in Vadavalli.",
+   "area": "MGPS Shopping Mall, Vadavalli",
+   "areaSlug": "vadavalli",
+   "address": "Unit 1, Ground Floor, No 29, MGPS Shopping Mall, MG Colony, Vadavalli, Coimbatore 641041",
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "scope": "CITY",
+   "slug": "kfc-vadavalli",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-vadavalli-restaurants-vadavalli-coimbatore-178953/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. At Jothipuram on the way to Mettupalayam.",
+   "area": "Periyanayakanpalayam",
+   "areaSlug": null,
+   "address": "No 366/2A2E, Ground Floor, Unit 2, Jothipuram, Periyanayakanpalayam, Coimbatore 641041",
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "scope": "CITY",
+   "slug": "kfc-periyanayakanpalayam",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-palayam-restaurants-periyanayakanpalayam-coimbatore-572272/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. On Bharathi Park Road in Saibaba Colony.",
+   "area": "Bharathi Park Road, Saibaba Colony",
+   "areaSlug": "saibaba-colony",
+   "address": "Unit No 1, Door No 2, Ground Floor, Bharathi Park Road, Saibaba Colony, Coimbatore 641043",
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "scope": "CITY",
+   "slug": "kfc-saibaba-colony",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-sai-baba-colony-restaurants-saibaba-colony-coimbatore-481155/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
+  },
+  {
+   "kind": "RESTAURANT",
+   "category": "quick-service",
+   "name": "KFC",
+   "shortDescription": "Fried chicken, burgers and rice bowls. On the Palakkad highway at Navakarai, near the Kerala border.",
+   "area": "Palakkad Road, Walayar",
+   "areaSlug": null,
+   "address": "CGV Center, No 285, Palakkad Road, Navakarai, Walayar, Coimbatore 641105",
+   "cuisines": [
+    "fast-food"
+   ],
+   "vegType": "VEG_AND_NON_VEG",
+   "scope": "CITY",
+   "slug": "kfc-walayar",
+   "description": null,
+   "source": "https://restaurants.kfc.co.in/kfc-kfc-walayar-restaurants-navakarai-coimbatore-179478/Home",
+   "verification": "PLATFORM_CONFIRMED",
+   "verifiedOn": "2026-12-21"
   },
   {
    "kind": "RESTAURANT",
@@ -2649,32 +2933,19 @@
    "description": null
   },
   {
-   "kind": "RESTAURANT",
-   "category": "quick-service",
-   "name": "Wow! Momo",
-   "shortDescription": "Momos: steamed, fried and in burgers.",
-   "area": null,
-   "cuisines": [
-    "fast-food"
-   ],
-   "vegType": "VEG_AND_NON_VEG",
-   "source": "Coimbatore city guide research (December 2026): food directory leads from District, Swiggy Dineout, restaurants.com.in, IndiaRestros and Maps We Made",
-   "slug": "wow-momo",
-   "areaSlug": null,
-   "scope": "CITY",
-   "description": null
-  },
-  {
    "kind": "LISTING",
    "category": "premium-hotels",
    "name": "Le Méridien Coimbatore",
    "shortDescription": "Five-star hotel on Avinashi Road with restaurants and banquet halls.",
    "area": "Neelambur",
-   "source": "Coimbatore city guide research (December 2026): hotel list",
+   "source": "Coimbatore city guide research (December 2026): hotel list; map pin from OpenStreetMap (https://www.openstreetmap.org/way/155612268)",
    "slug": "le-meridien-coimbatore",
    "areaSlug": "neelambur",
    "scope": "CITY",
-   "description": null
+   "description": null,
+   "latitude": 11.059376,
+   "longitude": 77.074871,
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -2736,11 +3007,14 @@
    "name": "O by Tamara Coimbatore",
    "shortDescription": "Premium hotel with restaurants and a bar.",
    "area": "Srinivasa Garden",
-   "source": "Coimbatore city guide research (December 2026): hotel list",
+   "source": "Coimbatore city guide research (December 2026): hotel list; map pin from OpenStreetMap (https://www.openstreetmap.org/way/196972620)",
    "slug": "o-by-tamara-coimbatore",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": null,
+   "latitude": 11.014742,
+   "longitude": 77.024248,
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -2880,11 +3154,14 @@
    "name": "Merlis Hotel",
    "shortDescription": "Hotel with a restaurant and bar.",
    "area": "Goldwins",
-   "source": "Coimbatore city guide research (December 2026): hotel list",
+   "source": "Coimbatore city guide research (December 2026): hotel list; map pin from OpenStreetMap (https://www.openstreetmap.org/way/1447068231)",
    "slug": "merlis-hotel",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": null,
+   "latitude": 11.045696,
+   "longitude": 77.04857,
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -3139,12 +3416,15 @@
    "name": "V.O.C. Park and Zoo",
    "shortDescription": "Park and small zoo where families go in the evening. We could not confirm which parts of the zoo are open.",
    "area": null,
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/places-of-interest/ and https://www.tamilnadutourism.com/destinations/coimbatore/places-to-visit-in-coimbatore",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/places-of-interest/ and https://www.tamilnadutourism.com/destinations/coimbatore/places-to-visit-in-coimbatore; map pin from OpenStreetMap (https://www.openstreetmap.org/way/66102328)",
    "hiddenGem": false,
    "slug": "v-o-c-park-and-zoo",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": null,
+   "latitude": 11.006963,
+   "longitude": 76.971004,
+   "refresh": true
   },
   {
    "kind": "DESTINATION",
@@ -3637,33 +3917,37 @@
    "category": "universities",
    "name": "Bharathiar University",
    "shortDescription": "The state university for this region, with departments in arts and science and many affiliated colleges.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from https://en.wikipedia.org/wiki/Bharathiar_University",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from https://en.wikipedia.org/wiki/Bharathiar_University; details from https://b-u.ac.in, read on 22 December 2026",
    "slug": "bharathiar-university",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
+   "description": "Bharathiar University was set up by the Tamil Nadu Government in 1982 under a state Act. It runs its own postgraduate departments on campus, offers M.Phil. and PhD research, and affiliates colleges across the region.\n\nOn campus, according to the university: a library, hostels, transport, a swimming pool, a fitness centre, auditoriums and halls, a university hospital, guest houses, a computer and internet centre, a counselling centre, a bank branch with two ATMs, a post office and a canteen.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
    "latitude": 11.03977,
    "longitude": 76.87881,
-   "photo": null
+   "photo": null,
+   "websiteUrl": "https://b-u.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "universities",
    "name": "Tamil Nadu Agricultural University (TNAU)",
    "shortDescription": "Agriculture, horticulture, food technology and allied disciplines",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin and photo from https://en.wikipedia.org/wiki/Tamil_Nadu_Agricultural_University",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin and photo from https://en.wikipedia.org/wiki/Tamil_Nadu_Agricultural_University; details from https://tnau.ac.in, read on 22 December 2026",
    "slug": "tamil-nadu-agricultural-university-tnau",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
+   "description": "Tamil Nadu Agricultural University became a university in 1971. Its roots go back to an agricultural school that opened at Saidapet, Chennai, in 1868. It offers bachelor's degrees (B.Sc., B.Tech. and B.E.), master's degrees and PhDs in agriculture and related subjects.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
    "latitude": 11.01236,
    "longitude": 76.93559,
    "photo": {
     "file": "Tnau CBE.jpg",
     "alt": "Red clock-tower building of Tamil Nadu Agricultural University behind palm trees"
-   }
+   },
+   "websiteUrl": "https://tnau.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -3682,243 +3966,279 @@
    "category": "universities",
    "name": "Amrita Vishwa Vidyapeetham",
    "shortDescription": "Multi-disciplinary deemed university",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin and photo from https://en.wikipedia.org/wiki/Amrita_Vishwa_Vidyapeetham",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin and photo from https://en.wikipedia.org/wiki/Amrita_Vishwa_Vidyapeetham; details from https://www.amrita.edu/campus/coimbatore/, read on 22 December 2026",
    "slug": "amrita-vishwa-vidyapeetham",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
+   "description": "Amrita Vishwa Vidyapeetham is a private deemed-to-be university. Its Coimbatore campus at Ettimadai began as an engineering school in 1994. The campus offers undergraduate, postgraduate, integrated and doctoral programmes.\n\nThe university's website mentions research labs, a library, hostels, a gym, a swimming pool and sports courts on this campus.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
    "latitude": 10.9038,
    "longitude": 76.9003,
    "photo": {
     "file": "Amrita Vishwa Vidyapeetham coimbatore campus.jpg",
     "alt": "Lawns, trees and buildings on the Amrita Vishwa Vidyapeetham campus, with hills behind"
-   }
+   },
+   "websiteUrl": "https://www.amrita.edu/campus/coimbatore/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "universities",
    "name": "Karunya Institute of Technology and Sciences",
    "shortDescription": "Engineering, science and technology",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from https://en.wikipedia.org/wiki/Karunya_Institute_of_Technology_and_Sciences",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from https://en.wikipedia.org/wiki/Karunya_Institute_of_Technology_and_Sciences; details from https://www.karunya.edu, read on 22 December 2026",
    "slug": "karunya-institute-of-technology-and-sciences",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
+   "description": "Karunya started as an engineering college in 1986 and became a deemed-to-be university in 2004. It offers bachelor's, master's and doctoral programmes, including B.Tech, M.Tech, MBA and PhD, in engineering, biotechnology, food processing and agricultural sciences. The campus covers 700 acres.\n\nFacilities listed on its website: a central library, a computer centre, Wi-Fi at all hours, research labs, separate residences for men and women, outdoor grounds for football, hockey, basketball and volleyball, and indoor games.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
    "latitude": 10.93861,
    "longitude": 76.74667,
-   "photo": null
+   "photo": null,
+   "websiteUrl": "https://www.karunya.edu",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "universities",
    "name": "Avinashilingam Institute for Home Science and Higher Education for Women",
    "shortDescription": "University for women, founded around home science.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from https://en.wikipedia.org/wiki/Avinashilingam_Institute_for_Home_Science_%26_Higher_Education_for_Women",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from https://en.wikipedia.org/wiki/Avinashilingam_Institute_for_Home_Science_%26_Higher_Education_for_Women; details from https://avinuty.ac.in, read on 22 December 2026",
    "slug": "avinashilingam-institute-for-home-science-and-higher-education-for-women",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
+   "description": "Avinashilingam began in 1957 as an aided college and is now a deemed-to-be university for women. It offers undergraduate, postgraduate, PG diploma and PhD programmes.\n\nFacilities listed on its website: a library, a computer centre, a health centre, hostels, sports facilities, an auditorium, a canteen, student clubs, facilities for students with disabilities, and its own printing press, Saradalaya Press.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
    "latitude": 11.01984,
    "longitude": 76.94941,
-   "photo": null
+   "photo": null,
+   "websiteUrl": "https://avinuty.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "universities",
    "name": "Karpagam Academy of Higher Education",
    "shortDescription": "Deemed university with courses in several fields.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://kahedu.edu.in, read on 22 December 2026",
    "slug": "karpagam-academy-of-higher-education",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Karpagam Academy of Higher Education is a deemed-to-be university. It offers undergraduate degrees (including B.E., B.Tech., B.Sc., B.Com., B.Pharm., BCA and BBA), postgraduate degrees (including M.Sc., MBA and MCA) and PhD research.\n\nFacilities listed on its website: a media studio, a multipurpose auditorium, a store, a canteen, e-classrooms, buses on 26 routes and campus-wide Wi-Fi.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://kahedu.edu.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "PSG College of Technology",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin and photo from https://en.wikipedia.org/wiki/PSG_College_of_Technology",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin and photo from https://en.wikipedia.org/wiki/PSG_College_of_Technology; details from psgtech.edu, read on 23 December 2026",
    "slug": "psg-college-of-technology",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
+   "description": "A government-aided autonomous college affiliated to Anna University. The PSG & Sons' Charities trust opened it in 1951 on the same campus as its industrial institute, so that teaching and industry could work side by side.\n\nCampus: about 45 acres, with the college, hostels, staff quarters, play fields and gardens. It is about 8 km from the railway station and 5 km from the airport.\n\nWhat it teaches: 15 engineering and technology departments, along with computer applications, management, sciences and humanities. There are bachelor's, master's and research programmes.\n\nLibrary: the Dr. GRD Memorial Library has more than 2.6 lakh books, printed and online journals, and a digital library with 122 computers.\n\nHostels: separate hostels for men and women.\n\nSpecial centres: among them a CAD/CAM centre, a virtual reality centre and a virtual instrumentation centre.\n\nDetails from its own website, read on 23 December 2026. Check there for admissions, fees and anything that may have changed.",
    "latitude": 11.0247,
    "longitude": 77.00298,
    "photo": {
     "file": "PSG Tech Arch.jpg",
     "alt": "White building with two domes and a fountain on the PSG campus"
-   }
+   },
+   "websiteUrl": "https://www.psgtech.edu/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "Coimbatore Institute of Technology (CIT)",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin and photo from https://en.wikipedia.org/wiki/Coimbatore_Institute_of_Technology",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin and photo from https://en.wikipedia.org/wiki/Coimbatore_Institute_of_Technology; details from https://cit.edu.in, read on 22 December 2026",
    "slug": "coimbatore-institute-of-technology-cit",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
+   "description": "Coimbatore Institute of Technology was founded in 1956 by the V. Rangaswamy Naidu Educational Trust. It has been autonomous since 1987 and is affiliated to Anna University, Chennai. It offers B.E. and B.Tech degrees, five-year integrated M.Sc. courses, an M.E., an MBA and an MCA. The campus covers 69 acres.\n\nFacilities listed on its website: hostels, sports facilities, a library and digital library, internet access and a help desk.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
    "latitude": 11.0286,
    "longitude": 77.02723,
    "photo": {
     "file": "CITentrance.jpg",
     "alt": "Curved entrance arch of Coimbatore Institute of Technology"
-   }
+   },
+   "websiteUrl": "https://cit.edu.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "Government College of Technology (GCT)",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from https://en.wikipedia.org/wiki/Government_College_of_Technology%2C_Coimbatore",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from https://en.wikipedia.org/wiki/Government_College_of_Technology%2C_Coimbatore; details from https://gct.ac.in, read on 22 December 2026",
    "slug": "government-college-of-technology-gct",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
+   "description": "Government College of Technology opened in July 1945 as the Arthur Hope College of Technology. It is a government-funded autonomous college affiliated to Anna University, Chennai, with 10 B.E. and B.Tech programmes, 11 M.E. programmes and PhD research.\n\nFacilities listed on its website: a library and digital library, separate hostels for men and women, campus Wi-Fi and an indoor stadium.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
    "latitude": 11.01821,
    "longitude": 76.93601,
-   "photo": null
+   "photo": null,
+   "websiteUrl": "https://gct.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "Kumaraguru College of Technology (KCT)",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; photo from https://en.wikipedia.org/wiki/Kumaraguru_College_of_Technology",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; photo from https://en.wikipedia.org/wiki/Kumaraguru_College_of_Technology; details from https://www.kct.ac.in, read on 22 December 2026; map pin from OpenStreetMap (https://www.openstreetmap.org/node/1469107407)",
    "slug": "kumaraguru-college-of-technology-kct",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
-   "latitude": null,
-   "longitude": null,
+   "description": "Kumaraguru College of Technology was founded in 1984. It is a private autonomous college affiliated to Anna University, with 14 B.E. and B.Tech programmes, 19 postgraduate programmes (M.E., M.Tech, MCA and MBA) and research. The campus covers about 150 acres.\n\nFacilities listed on its website: the Mahatma Gandhi central library, separate hostels for men and women, a medical centre, sports grounds, a gym, an auditorium, cafeterias, college buses, a bank branch, an ATM and Wi-Fi.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "latitude": 11.075597,
+   "longitude": 76.988928,
    "photo": {
     "file": "KCT Banner.jpg",
     "alt": "Domed white buildings of the Kumaraguru College of Technology campus lit up at night"
-   }
+   },
+   "websiteUrl": "https://www.kct.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "KPR Institute of Engineering and Technology",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; photo from https://en.wikipedia.org/wiki/KPR_Institute_of_Engineering_and_Technology",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; photo from https://en.wikipedia.org/wiki/KPR_Institute_of_Engineering_and_Technology; details from https://kpriet.ac.in, read on 22 December 2026",
    "slug": "kpr-institute-of-engineering-and-technology",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
+   "description": "KPR Institute of Engineering and Technology is an autonomous college affiliated to Anna University. It offers 14 B.E. and B.Tech programmes, 6 M.E. and M.Tech programmes, an MBA and research programmes.\n\nFacilities listed on its website: a library, hostels, college buses, sports facilities, an auditorium and seminar halls, and a medical centre.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
    "latitude": null,
    "longitude": null,
    "photo": {
     "file": "KPRIET.jpg",
     "alt": "Modern white campus building of KPR Institute of Engineering and Technology with lawns"
-   }
+   },
+   "websiteUrl": "https://kpriet.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "Sri Krishna College of Engineering and Technology",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://skcet.ac.in, read on 22 December 2026",
    "slug": "sri-krishna-college-of-engineering-and-technology",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Sri Krishna College of Engineering and Technology was founded in 1998. It is an autonomous college affiliated to Anna University, with 11 undergraduate programmes, 4 postgraduate programmes, a five-year integrated M.Tech and research programmes.\n\nFacilities named on its website: a stadium, a gym, hostels, college transport, sports facilities, a health centre, student clubs and a library.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://skcet.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "Sri Ramakrishna Engineering College",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://srec.ac.in, read on 22 December 2026; map pin from OpenStreetMap (https://www.openstreetmap.org/node/244513191)",
    "slug": "sri-ramakrishna-engineering-college",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Sri Ramakrishna Engineering College was founded in 1994 by the SNR Sons Charitable Trust. It is an autonomous college with 12 undergraduate and 7 postgraduate programmes, an MBA and a five-year integrated M.Tech in computer science. The campus covers 49 acres.\n\nFacilities listed on its website: a central library of about 35,000 sq ft, hostels, college transport, health care, an ATM, sports facilities, student clubs, NCC and NSS units, and Wi-Fi.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://srec.ac.in",
+   "refresh": true,
+   "latitude": 11.101632,
+   "longitude": 76.965305
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "Karpagam College of Engineering",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://kce.ac.in, read on 22 December 2026",
    "slug": "karpagam-college-of-engineering",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Karpagam College of Engineering was founded in 2000. It is an autonomous college affiliated to Anna University, offering 9 B.E. and B.Tech programmes, an MBA and an MCA.\n\nFacilities listed on its website: hostels on campus, a cafeteria and food courts, a gym and sports courts, Wi-Fi, college transport, a library, banking services and labs open round the clock.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://kce.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "Hindusthan College of Engineering and Technology",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://hicet.ac.in, read on 22 December 2026",
    "slug": "hindusthan-college-of-engineering-and-technology",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Hindusthan College of Engineering and Technology was founded in 2000 and became autonomous in 2016-17. It is affiliated to Anna University and offers 17 B.E. and B.Tech programmes, 6 postgraduate programmes (M.E., M.Tech, MBA and MCA) and PhD research.\n\nFacilities listed on its website: an auditorium, a canteen, hostels, labs, sports facilities, a library, seminar halls, a video-conference hall and student clubs.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://hicet.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "Sri Eshwar College of Engineering",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://sece.ac.in, read on 22 December 2026",
    "slug": "sri-eshwar-college-of-engineering",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Sri Eshwar College of Engineering was formally opened in 2008. It is affiliated to Anna University and offers B.E., B.Tech, M.E. and PhD programmes.\n\nFacilities listed on its website: a library, hostels, college transport, a medical centre with a full-time doctor, an amenity centre with a gym and indoor sports, sports grounds, an NCC unit and student clubs.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://sece.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "SNS College of Technology",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://snsct.org, read on 22 December 2026",
    "slug": "sns-college-of-technology",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "SNS College of Technology was founded in 2002. It is an autonomous college affiliated to Anna University, with 17 B.E. and B.Tech programmes, an MCA, an MBA and PhD research.\n\nIts website describes an activity centre with a swimming pool, indoor cricket, a gym, a mini-theatre and music and dance studios, along with innovation labs.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://snsct.org",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "Rathinam Technical Campus",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://rtc.ac.in, read on 22 December 2026",
    "slug": "rathinam-technical-campus",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Rathinam Technical Campus was founded in 2011 by the Rathinam Arumugam Research Educational Trust. It is affiliated to Anna University, Chennai, and offers B.E. and B.Tech degrees (including biotechnology and agricultural engineering), an M.E., an MBA, an MCA and PhD research. It shares the 70-acre Rathinam Techzone campus with the rest of the Rathinam group.\n\nFacilities named on its website: a library, hostels, cafeterias, a wellness centre, sports courts and labs.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://rtc.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "Dr. N.G.P. Institute of Technology",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://drngpit.ac.in, read on 22 December 2026",
    "slug": "dr-n-g-p-institute-of-technology",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Dr. N.G.P. Institute of Technology was founded in 2007. It is affiliated to Anna University, Chennai, and offers undergraduate, postgraduate and research programmes in engineering.\n\nFacilities listed on its website: a library, campus-wide Wi-Fi, 15 academic and 5 industry computer labs, a 1,200-seat auditorium and an NCC unit.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://drngpit.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -3940,126 +4260,148 @@
    "category": "engineering-colleges",
    "name": "Nehru Institute of Technology",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://nitcbe.ac.in, read on 22 December 2026",
    "slug": "nehru-institute-of-technology",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Nehru Institute of Technology was founded in 2008. It is a self-financing autonomous college affiliated to Anna University, Chennai, with 10 undergraduate and 2 postgraduate programmes in engineering, technology and management. The campus covers 12 acres.\n\nFacilities listed on its website: a central library with more than 31,000 books, a hostel, Wi-Fi, sports facilities, labs and the Nehru Health Centre at Kaliapuram.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://nitcbe.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "PPG Institute of Technology",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://ppg.edu.in/institution.php?id=4, read on 22 December 2026",
    "slug": "ppg-institute-of-technology",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "PPG Institute of Technology was founded in 2008 by the P. Perichi Gounder Memorial Education and Charitable Trust. It is affiliated to Anna University and offers B.E. degrees (biomedical, computer science, electronics and communication, mechanical, and computer science with AI and machine learning), B.Tech degrees (agricultural engineering, AI and data science, information technology) and M.E. degrees (engineering design and VLSI design).\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://ppg.edu.in/institution.php?id=4",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "RVS College of Engineering and Technology",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://rvscet.ac.in, read on 22 December 2026",
    "slug": "rvs-college-of-engineering-and-technology",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "RVS College of Engineering and Technology was founded in 2007 by the RVS trust. It is an autonomous college affiliated to Anna University, with 8 undergraduate and 9 postgraduate programmes (including an MCA) and PhD research. The campus covers 200 acres.\n\nFacilities listed on its website: a central library with more than 25,000 books and a digital section, separate hostels for men and women, a cafeteria, a health centre, a 7-acre sports ground, an indoor stadium, a gym, a temple, college buses, campus Wi-Fi, seminar halls and an innovation lab.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://rvscet.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "engineering-colleges",
    "name": "Karpagam Institute of Technology",
    "shortDescription": "Engineering and technology college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://karpagamtech.ac.in, read on 22 December 2026",
    "slug": "karpagam-institute-of-technology",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Karpagam Institute of Technology is an autonomous engineering college. It offers B.E. degrees in mechanical, electronics and communication, electrical and electronics, and computer science engineering, and B.Tech degrees in information technology and in artificial intelligence and data science.\n\nFacilities listed on its website: separate hostels for men and women, college buses, a central library, a fitness centre, Wi-Fi, labs, a 1,500-seat open-air theatre, medical facilities and a cafeteria.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://karpagamtech.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "arts-science-colleges",
    "name": "PSG College of Arts & Science",
    "shortDescription": "Arts and science college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from https://en.wikipedia.org/wiki/PSG_College_of_Arts_and_Science",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from https://en.wikipedia.org/wiki/PSG_College_of_Arts_and_Science; details from https://www.psgcas.ac.in, read on 22 December 2026",
    "slug": "psg-college-of-arts-and-science",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
+   "description": "PSG College of Arts and Science was founded in 1947 and is run by PSG & Sons' Charities. It offers undergraduate and postgraduate programmes in arts, science, commerce and management, in both aided and self-financing streams.\n\nIts website lists a library and hostels.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
    "latitude": 11.0326,
    "longitude": 77.03456,
-   "photo": null
+   "photo": null,
+   "websiteUrl": "https://www.psgcas.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "arts-science-colleges",
    "name": "PSGR Krishnammal College for Women",
    "shortDescription": "Arts and science college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://psgrkcw.ac.in, read on 22 December 2026",
    "slug": "psgr-krishnammal-college-for-women",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "PSGR Krishnammal College for Women opened in June 1963. It is an autonomous women's college affiliated to Bharathiar University, offering undergraduate and postgraduate programmes (including an MBA) and research.\n\nFacilities listed on its website: science, language and computer labs, labs for garment design and beauty courses, a central library and 17 department libraries, an open-air auditorium for more than 4,000 people, an indoor sports arena with a gym, seminar halls, a cafeteria and a hostel.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://psgrkcw.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "arts-science-colleges",
    "name": "Sri Krishna Arts and Science College",
    "shortDescription": "Arts and science college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://skasc.ac.in, read on 22 December 2026",
    "slug": "sri-krishna-arts-and-science-college",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Sri Krishna Arts and Science College was set up by the VLB Trust in the late 1990s and became autonomous in 2011. It offers 31 undergraduate, 12 postgraduate and 9 research programmes.\n\nFacilities listed on its website: a library, labs, 161 smart classrooms, an auditorium and an open-air theatre, a hostel, a health centre, a food court, college transport, a gym and sports facilities.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://skasc.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "arts-science-colleges",
    "name": "Government Arts College, Coimbatore",
    "shortDescription": "Arts and science college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from https://en.wikipedia.org/wiki/Government_Arts_College%2C_Coimbatore",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from https://en.wikipedia.org/wiki/Government_Arts_College%2C_Coimbatore; details from https://gacbe.ac.in, read on 22 December 2026",
    "slug": "government-arts-college-coimbatore",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
+   "description": "Government Arts College, Coimbatore dates from 1852, according to its website. It is a government college and has been autonomous since 1987.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
    "latitude": 10.9985,
    "longitude": 76.9719,
-   "photo": null
+   "photo": null,
+   "websiteUrl": "https://gacbe.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "arts-science-colleges",
    "name": "Kongunadu Arts and Science College",
    "shortDescription": "Arts and science college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://kongunaducollege.ac.in, read on 22 December 2026",
    "slug": "kongunadu-arts-and-science-college",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Kongunadu Arts and Science College opened on 12 August 1973. It became autonomous in 2004-05 and is affiliated to Bharathiar University. It offers B.Sc., B.Com., BBA, BCA, B.Voc., M.Sc., M.Com., MA, MCA, M.Phil. and PhD programmes.\n\nFacilities listed on its website: a library with internet and Wi-Fi, an auditorium, a conference hall, labs, a hostel, an indoor sports area, a 24-hour ATM, a canteen, a co-operative store, and medical care through a recognised hospital.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://kongunaducollege.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "arts-science-colleges",
    "name": "Nirmala College for Women",
    "shortDescription": "Arts and science college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://nirmalacollegeonline.ac.in, read on 22 December 2026; map pin from OpenStreetMap (https://www.openstreetmap.org/way/133585585)",
    "slug": "nirmala-college-for-women",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Nirmala College for Women was founded in 1948 and is run by the Franciscan Sisters of the Presentation of Mary. It is a Catholic women's college, autonomous since 2007 and affiliated to Bharathiar University, offering undergraduate and postgraduate arts and science programmes, M.Phil. and PhD, in aided and self-financing streams. The campus covers about 16 acres.\n\nFacilities listed on its website: an automated library, computer labs, science labs, a chapel, a hostel, an auditorium, a canteen, a multi-gym, outdoor courts and a playing field.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://nirmalacollegeonline.ac.in",
+   "refresh": true,
+   "latitude": 11.000042,
+   "longitude": 76.983704
   },
   {
    "kind": "LISTING",
@@ -4078,12 +4420,14 @@
    "category": "arts-science-colleges",
    "name": "Dr. N.G.P. Arts and Science College",
    "shortDescription": "Arts and science college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://drngpasc.ac.in, read on 22 December 2026",
    "slug": "dr-n-g-p-arts-and-science-college",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Dr. N.G.P. Arts and Science College opened in the 1997-98 academic year. It is a self-financing college, autonomous since 2015-16 and affiliated to Bharathiar University, with 30 undergraduate, 17 postgraduate and 12 PhD programmes plus diplomas.\n\nFacilities listed on its website: a central library of 36,400 sq ft, 19 computer labs, Wi-Fi, a hostel, a cafeteria, 30 college buses, 5.7 acres of outdoor sports fields, indoor sports and fitness centres.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://drngpasc.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4105,24 +4449,28 @@
    "category": "arts-science-colleges",
    "name": "Hindusthan College of Arts and Science",
    "shortDescription": "Arts and science college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://hicas.ac.in, read on 22 December 2026",
    "slug": "hindusthan-college-of-arts-and-science",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Hindusthan College of Arts and Science has run since August 1998. It has been autonomous since July 2015 and is affiliated to Bharathiar University, with 32 undergraduate and 15 postgraduate programmes, an MBA, an MCA, M.Phil. and PhD. The campus covers about 17 acres.\n\nFacilities listed on its website: a library of more than 50,000 books, 21 computer labs, Wi-Fi, 50 labs, indoor and outdoor auditoriums, separate hostels for men and women, college transport, a canteen and an ATM.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://hicas.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "arts-science-colleges",
    "name": "Sri Ramakrishna Mission Vidyalaya College of Arts and Science",
    "shortDescription": "Arts and science college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://www.srmvcas.edu.in, read on 22 December 2026",
    "slug": "sri-ramakrishna-mission-vidyalaya-college-of-arts-and-science",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Sri Ramakrishna Mission Vidyalaya College of Arts and Science was founded in 1964. It is an autonomous college with aided and self-financing streams. It offers undergraduate degrees (including B.Sc., BCA, B.Com. and a B.Sc. in physical education), postgraduate degrees (M.Sc. in maths, physics and chemistry, M.Com., MSW and MCA), M.Phil. and PhD.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://www.srmvcas.edu.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4144,24 +4492,29 @@
    "category": "medical-colleges",
    "name": "PSG Institute of Medical Sciences and Research",
    "shortDescription": "Medical and health science college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from OpenStreetMap (https://www.openstreetmap.org/way/501125927)",
    "slug": "psg-institute-of-medical-sciences-and-research",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": null,
+   "latitude": 11.018779,
+   "longitude": 77.008891,
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "medical-colleges",
    "name": "KMCH Institute of Health Sciences",
    "shortDescription": "Medical and health science college",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from kmchihsr.edu.in, read on 23 December 2026",
    "slug": "kmch-institute-of-health-sciences",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "The medical college of Kovai Medical Center and Hospital (KMCH). Its full name is KMCH Institute of Health Sciences and Research.\n\nTeaching rooms: six air-conditioned lecture theatres for 180 students each, seven demonstration rooms and six labs.\n\nLibrary: an air-conditioned library with about 5,300 medical books, a reading section for your own books and 40 computers for e-learning. Each department has a small library as well.\n\nLiving there: separate residential facilities for boys, girls and staff, common rooms, indoor and outdoor recreation, and medical care for students and staff.\n\nDetails from its own website, read on 23 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://www.kmchihsr.edu.in/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4192,12 +4545,15 @@
    "category": "schools",
    "name": "C.S.I. Boys Higher Secondary School",
    "shortDescription": "One of the older boys' schools in the city, run by the Church of South India.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from OpenStreetMap (https://www.openstreetmap.org/way/373410449)",
    "slug": "c-s-i-boys-higher-secondary-school",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": null,
+   "latitude": 10.996898,
+   "longitude": 76.964816,
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4216,12 +4572,14 @@
    "category": "schools",
    "name": "Stanes Anglo Indian Higher Secondary School",
    "shortDescription": "Old Anglo-Indian school named after Robert Stanes.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from stanesschool.org, read on 23 December 2026",
    "slug": "stanes-anglo-indian-higher-secondary-school",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "One of the oldest schools in the city. Robert Stanes started it in November 1862 in a rented house with four pupils and two teachers. The main block on Avinashi Road, where the school is today, was begun in 1927. It teaches the Tamil Nadu State Board syllabus.\n\nClassrooms and labs: smart classrooms, separate physics, chemistry and biology labs, and a computer lab.\n\nLibrary and hall: the Nalanda library and a seminar hall. There is also training in music and fine arts.\n\nSports: a hockey field, a football ground, a cricket ground with nets and a pavilion, basketball and volleyball courts, and an athletics track. The indoor Rajendran Sports Hall is used for badminton, table tennis and gymnastics. The cross-country race is a tradition more than a hundred years old.\n\nThe same trust also runs ICSE, CBSE and nursery schools under the Stanes name.\n\nDetails from its own website, read on 23 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://stanesschool.org/stanes-anglo-indian/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4240,12 +4598,15 @@
    "category": "schools",
    "name": "Sarvajana Higher Secondary School",
    "shortDescription": "Old school of the PSG group in Peelamedu.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; map pin from OpenStreetMap (https://www.openstreetmap.org/way/640205722)",
    "slug": "sarvajana-higher-secondary-school",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": null,
+   "latitude": 11.022721,
+   "longitude": 77.004043,
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4267,12 +4628,14 @@
     "SSVM World School"
    ],
    "shortDescription": "School group with several campuses.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://www.ssvmws.com, read on 22 December 2026",
    "slug": "ssvm-institutions",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": "Also listed as SSVM World School."
+   "description": "SSVM World School, part of SSVM Institutions, is a CBSE day school from kindergarten to senior secondary.\n\nFacilities listed on its website: a large auditorium, a library, science and computer labs, smart boards, air-conditioned buildings, CCTV, facilities for basketball, volleyball, swimming, tennis, hockey and throwball, table tennis, yoga, air-rifle shooting, and dance, music and art studios.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://www.ssvmws.com",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4291,108 +4654,126 @@
    "category": "schools",
    "name": "PSG Public Schools",
    "shortDescription": "School of the PSG group.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://www.psgps.edu.in, read on 22 December 2026",
    "slug": "psg-public-schools",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "PSG Public Schools opened in 2002 and is run by PSG & Sons' Charities. It is a co-educational CBSE day school from Pre-KG to Class 12, on a campus of about 2.9 acres.\n\nFacilities listed on its website: school buses, physics, chemistry, biology and computer labs, a library, sports and indoor games, dance and music rooms, medical check-ups and a canteen.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://www.psgps.edu.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "schools",
    "name": "Yuvabharathi Public School",
    "shortDescription": "Public school known by its bright buildings and long row of buses.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://www.yuvabharathi.in, read on 22 December 2026",
    "slug": "yuvabharathi-public-school",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Yuvabharathi Public School was founded in 2005 and is run by the Bharath Educational Society. It is a CBSE school.\n\nFacilities named on its website: two libraries, multimedia classrooms, labs including an Atal Tinkering Lab, a multi-sport turf, basketball and badminton courts, a skating rink, a swimming pool, a children's park and a media studio.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://www.yuvabharathi.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "schools",
    "name": "CS Academy",
    "shortDescription": "School with more than one campus.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from csacoimbatore.com, read on 23 December 2026",
    "slug": "cs-academy",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "A school with two streams: the Indian CBSE syllabus and the international Cambridge syllabus, from the early years up to the senior classes. It is part of the International Schools Partnership group.\n\nBoarding: students can live at the school.\n\nCampus: classrooms with digital equipment, labs and shared project spaces.\n\nSports: a football turf, a swimming pool, and tennis and volleyball courts. Yoga and mindfulness are part of the week.\n\nLanguages: English, Tamil, Hindi and French.\n\nOther activities: clubs, house events, a student council, and career guidance from Grade 6.\n\nDetails from its own website, read on 23 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://www.csacoimbatore.com/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "schools",
    "name": "Chinmaya International Residential School",
    "shortDescription": "Boarding school of the Chinmaya Mission, near the hills at Siruvani Road.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://www.cirschool.org, read on 22 December 2026",
    "slug": "chinmaya-international-residential-school",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Chinmaya International Residential School was founded in 1996 and is run by the Central Chinmaya Mission Trust. It is a co-educational boarding school for Classes 5 to 12 that follows the CBSE syllabus and also offers the IB Diploma. The campus near Siruvani covers 100 acres.\n\nFacilities named on its website: labs, a library, sports facilities and an athletics field, an amphitheatre, dormitories organised into four houses, a dining hall and a solar power array.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://www.cirschool.org",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "schools",
    "name": "Delhi Public School, Coimbatore",
    "shortDescription": "The Coimbatore school of the Delhi Public School network.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://www.dpscoimbatore.com, read on 22 December 2026",
    "slug": "delhi-public-school-coimbatore",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Delhi Public School Coimbatore opened in 2012. It is run by the Takshila Educational Society with the DPS Society and follows the CBSE syllabus from Pre-Nursery to Class 12.\n\nFacilities listed on its website: science, computer and tinkering labs, a library, a swimming pool, grounds and courts for football, hockey, tennis, basketball and volleyball, indoor games, a gym, dance and music studios, classrooms with interactive panels, an amphitheatre, GPS-tracked school buses and a school forest.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://www.dpscoimbatore.com",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "schools",
    "name": "The NGP School",
    "shortDescription": "School of the Dr. N.G.P. group.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://www.thengpschool.ac.in, read on 22 December 2026",
    "slug": "the-ngp-school",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "The NGP School is run by the Dr. N.G.P. Research and Educational Trust and follows the CBSE syllabus from kindergarten to Class 12.\n\nFacilities listed on its website: sports facilities, an observatory, a STEM lab, computer, physics, chemistry, maths and language labs, an art and craft room, AR and VR labs and more than 15 student clubs.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://www.thengpschool.ac.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "schools",
    "name": "Amrita Vidyalayam",
    "shortDescription": "School group of the Amrita trust, with several campuses.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from amritaschool.edu.in, read on 23 December 2026",
    "slug": "amrita-vidyalayam",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "A group of CBSE schools inspired by the teachings of Mata Amritanandamayi. These three campuses are in and around Coimbatore.\n\nNallampalayam: opened in 2000 on about 7 acres, from kindergarten to Class 12. It has physics, chemistry and computer labs, a library, an activity room and indoor play areas for the small children, auditoriums and school vans.\n\nEttimadai: opened in 2000 on about 5 acres. It has science, maths and computer labs, an Atal Tinkering Lab, an English language lab, a library, an auditorium, playgrounds and school buses.\n\nKalapatti: opened in 2020 on 5.25 acres. It also offers foundation courses for the JEE and NEET entrance exams.\n\nDetails from its own website, read on 23 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://amritaschool.edu.in/nallampalayam",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "schools",
    "name": "Suguna PIP School",
    "shortDescription": "School of the Suguna group.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://www.sugunapips.in, read on 22 December 2026",
    "slug": "suguna-pip-school",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Suguna PIP School opened in 2003 and is run by the Suguna Charitable Trust. It is a CBSE senior secondary school.\n\nFacilities named on its website: a library, an auditorium, physics, chemistry, biology, computer, maths and iPad labs, sports facilities, an arts studio, dance studios and a multimedia studio.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://www.sugunapips.in",
+   "refresh": true
   },
   {
    "kind": "LISTING",
    "category": "schools",
    "name": "Kendriya Vidyalaya, Coimbatore",
    "shortDescription": "Central government schools, mainly for children of central government staff.",
-   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/",
+   "source": "Coimbatore city guide research (December 2026): https://coimbatore.nic.in/education/; details from https://coimbatore.kvs.ac.in/en/, read on 22 December 2026",
    "slug": "kendriya-vidyalaya-coimbatore",
    "area": null,
    "areaSlug": null,
    "scope": "CITY",
-   "description": "The research lists campuses in Coimbatore and the Sulur region."
+   "description": "Kendriya Vidyalayas are central government schools run by the Kendriya Vidyalaya Sangathan, an autonomous body under the Union Ministry of Education, and they follow the CBSE syllabus. The research lists campuses in Coimbatore and the Sulur area.\n\nPM SHRI Kendriya Vidyalaya Coimbatore traces its start to 1966. Its website lists ICT classrooms and labs, a library, physics, chemistry and biology labs, and playing fields.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
+   "websiteUrl": "https://coimbatore.kvs.ac.in/en/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4682,11 +5063,13 @@
    "name": "Broadway Cinemas",
    "shortDescription": "Multiplex at Broadway Square.",
    "area": "Avinashi Road",
-   "source": "Coimbatore city guide research (December 2026): cinema list (check shows on https://in.bookmyshow.com/)",
+   "source": "Coimbatore city guide research (December 2026): cinema list (check shows on https://in.bookmyshow.com/); details from bmplco.in, read on 23 December 2026",
    "slug": "broadway-cinemas",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "The multiplex inside Broadway, just off Avinashi Road and close to the airport. It has two giant-screen formats under one roof: IMAX with Laser, which the owners call the first in South India, and EPIQ.\n\nThe same building has shops, a food court, open-air dining and a hotel.\n\nDetails from its own website, read on 23 December 2026. Use the booking links for shows and prices.",
+   "websiteUrl": "https://bmplco.in/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4694,11 +5077,13 @@
    "name": "PVR Brookefields",
    "shortDescription": "Multiplex on top of Brookefields Mall.",
    "area": "Brookefields Mall",
-   "source": "Coimbatore city guide research (December 2026): cinema list (check shows on https://in.bookmyshow.com/)",
+   "source": "Coimbatore city guide research (December 2026): cinema list (check shows on https://in.bookmyshow.com/); details from pvrinox.com, read on 23 December 2026",
    "slug": "pvr-brookefields",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "The cinema inside Brookefields Mall, so shops, food and games are under the same roof.\n\nPVR INOX was formed in 2023, when the PVR and INOX chains became one company. It is one of the largest cinema chains in India, and it also runs other cinemas in Coimbatore.\n\nDetails about the chain from its own website, read on 23 December 2026. Use the booking links for shows and prices.",
+   "websiteUrl": "https://www.pvrinox.com/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4706,11 +5091,13 @@
    "name": "PVR Fun Savvy",
    "shortDescription": "Multiplex near Fun Republic Mall. The name on the board may have changed.",
    "area": "Peelamedu",
-   "source": "Coimbatore city guide research (December 2026): cinema list (check shows on https://in.bookmyshow.com/)",
+   "source": "Coimbatore city guide research (December 2026): cinema list (check shows on https://in.bookmyshow.com/); details from pvrinox.com, read on 23 December 2026",
    "slug": "pvr-fun-savvy",
    "areaSlug": "peelamedu",
    "scope": "CITY",
-   "description": null
+   "description": "PVR INOX was formed in 2023, when the PVR and INOX chains became one company. It is one of the largest cinema chains in India, and it also runs other cinemas in Coimbatore.\n\nDetails about the chain from its own website, read on 23 December 2026. Use the booking links for shows and prices.",
+   "websiteUrl": "https://www.pvrinox.com/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4718,11 +5105,13 @@
    "name": "Cinépolis Fun Republic",
    "shortDescription": "Multiplex inside Fun Republic Mall.",
    "area": "Fun Republic Mall",
-   "source": "Coimbatore city guide research (December 2026): cinema list (check shows on https://in.bookmyshow.com/)",
+   "source": "Coimbatore city guide research (December 2026): cinema list (check shows on https://in.bookmyshow.com/); details from cinepolisindia.com, read on 23 December 2026",
    "slug": "cinepolis-fun-republic",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "Part of Cinépolis, a cinema company that started in Morelia, Mexico, in 1971 and was the first international cinema chain to open in India. It also runs the FUN Cinemas brand.\n\nDetails about the chain from its own website, read on 23 December 2026. Use the booking links for shows and prices.",
+   "websiteUrl": "https://cinepolisindia.com/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4730,11 +5119,13 @@
    "name": "INOX Prozone",
    "shortDescription": "Multiplex inside Prozone Mall.",
    "area": "Prozone Mall",
-   "source": "Coimbatore city guide research (December 2026): cinema list (check shows on https://in.bookmyshow.com/)",
+   "source": "Coimbatore city guide research (December 2026): cinema list (check shows on https://in.bookmyshow.com/); details from pvrinox.com, read on 23 December 2026",
    "slug": "inox-prozone",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": "The cinema inside Prozone Mall on Sathy Road.\n\nPVR INOX was formed in 2023, when the PVR and INOX chains became one company. It is one of the largest cinema chains in India, and it also runs other cinemas in Coimbatore.\n\nDetails about the chain from its own website, read on 23 December 2026. Use the booking links for shows and prices.",
+   "websiteUrl": "https://www.pvrinox.com/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4754,11 +5145,13 @@
    "name": "KG Cinemas",
    "shortDescription": "Long-running cinema near the Race Course.",
    "area": "Race Course",
-   "source": "Coimbatore city guide research (December 2026): cinema list (check shows on https://in.bookmyshow.com/)",
+   "source": "Coimbatore city guide research (December 2026): cinema list (check shows on https://in.bookmyshow.com/); details from kgcinemas.com, read on 23 December 2026",
    "slug": "kg-cinemas",
    "areaSlug": "race-course",
    "scope": "CITY",
-   "description": null
+   "description": "A city cinema that has been showing films for about four decades, from old classics to new releases.\n\nDetails from its own website, read on 23 December 2026. Use the booking links for shows and prices.",
+   "websiteUrl": "https://kgcinemas.com/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4889,11 +5282,14 @@
    "name": "KG Hospital",
    "shortDescription": "Multispeciality hospital",
    "area": "Gopalapuram",
-   "source": "Coimbatore city guide research (December 2026): hospital list",
+   "source": "Coimbatore city guide research (December 2026): hospital list; map pin from OpenStreetMap (https://www.openstreetmap.org/node/337604253)",
    "slug": "kg-hospital",
    "areaSlug": "gopalapuram",
    "scope": "CITY",
-   "description": null
+   "description": null,
+   "latitude": 11.000423,
+   "longitude": 76.971502,
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4901,11 +5297,14 @@
    "name": "Kovai Medical Center and Hospital (KMCH)",
    "shortDescription": "Large multispeciality and teaching hospital near SITRA.",
    "area": "Avinashi Road",
-   "source": "Coimbatore city guide research (December 2026): hospital list",
+   "source": "Coimbatore city guide research (December 2026): hospital list; map pin from OpenStreetMap (https://www.openstreetmap.org/way/356877719)",
    "slug": "kovai-medical-center-and-hospital-kmch",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null
+   "description": null,
+   "latitude": 11.042608,
+   "longitude": 77.040607,
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4937,11 +5336,14 @@
    "name": "GEM Hospital",
    "shortDescription": "Gastroenterology and related specialties",
    "area": "Ramanathapuram area",
-   "source": "Coimbatore city guide research (December 2026): hospital list",
+   "source": "Coimbatore city guide research (December 2026): hospital list; map pin from OpenStreetMap (https://www.openstreetmap.org/way/193354097)",
    "slug": "gem-hospital",
    "areaSlug": "ramanathapuram",
    "scope": "CITY",
-   "description": null
+   "description": null,
+   "latitude": 10.999663,
+   "longitude": 76.995393,
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4949,11 +5351,14 @@
    "name": "Sankara Eye Hospital",
    "shortDescription": "Eye care hospital",
    "area": "Sivananda Colony",
-   "source": "Coimbatore city guide research (December 2026): hospital list",
+   "source": "Coimbatore city guide research (December 2026): hospital list; map pin from OpenStreetMap (https://www.openstreetmap.org/node/6936443894)",
    "slug": "sankara-eye-hospital",
    "areaSlug": "sivananda-colony",
    "scope": "CITY",
-   "description": null
+   "description": null,
+   "latitude": 11.013367,
+   "longitude": 76.955373,
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -4985,17 +5390,18 @@
    "name": "Coimbatore Medical College Hospital",
    "shortDescription": "Government teaching hospital",
    "area": "Gopalapuram",
-   "source": "Coimbatore city guide research (December 2026): hospital list; photo from https://en.wikipedia.org/wiki/Coimbatore_Medical_College",
+   "source": "Coimbatore city guide research (December 2026): hospital list; photo from https://en.wikipedia.org/wiki/Coimbatore_Medical_College; map pin from OpenStreetMap (https://www.openstreetmap.org/way/377993519)",
    "slug": "coimbatore-medical-college-hospital",
    "areaSlug": "gopalapuram",
    "scope": "CITY",
    "description": null,
-   "latitude": null,
-   "longitude": null,
+   "latitude": 10.996413,
+   "longitude": 76.970237,
    "photo": {
     "file": "Coimbatore Medical College Hospital India 201.jpg",
     "alt": "Arched white heritage building with a tower at Coimbatore Medical College Hospital"
-   }
+   },
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -5465,15 +5871,19 @@
    "name": "PSG Institute of Technology and Applied Research (PSG iTech)",
    "shortDescription": "Engineering college of the PSG group on the Neelambur side.",
    "area": "Neelambur",
-   "source": "https://commons.wikimedia.org/wiki/File:PSG_Itech.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:PSG_Itech.jpg; details from https://psgitech.ac.in, read on 22 December 2026; map pin from OpenStreetMap (https://www.openstreetmap.org/way/699905435)",
    "slug": "psg-institute-of-technology-and-applied-research",
    "areaSlug": "neelambur",
    "scope": "CITY",
-   "description": null,
+   "description": "PSG Institute of Technology and Applied Research is run by PSG & Sons' Charities. It has departments of computer science, electronics and communication, electrical and electronics, mechanical, civil, artificial intelligence and data science, and robotics engineering.\n\nIts website lists a library, sports and fitness facilities, a wellness centre, college transport, a canteen, hostels, a medical centre and a convention centre.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
    "photo": {
     "file": "PSG Itech.jpg",
     "alt": "College blocks of PSG iTech among trees"
-   }
+   },
+   "websiteUrl": "https://psgitech.ac.in",
+   "refresh": true,
+   "latitude": 11.067712,
+   "longitude": 77.094574
   },
   {
    "kind": "LISTING",
@@ -5481,15 +5891,17 @@
    "name": "Dr. G.R. Damodaran College of Science",
    "shortDescription": "Science and commerce college, home of the GRD School of Commerce and International Business.",
    "area": "Avinashi Road",
-   "source": "https://commons.wikimedia.org/wiki/File:GRD_School_of_Commerce_and_Internatioanal_Business_IMG_20250918_083512655.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:GRD_School_of_Commerce_and_Internatioanal_Business_IMG_20250918_083512655.jpg; details from https://www.grd.org/grdcs/, read on 22 December 2026",
    "slug": "dr-gr-damodaran-college-of-science",
    "areaSlug": null,
    "scope": "CITY",
-   "description": null,
+   "description": "Dr. G.R. Damodaran College of Science was founded in 1988. It has been autonomous since 2004-05 and is affiliated to Bharathiar University, offering undergraduate, postgraduate, M.Phil. and PhD programmes.\n\nIts website lists a library, separate hostels for men and women with a common mess, and a medical centre.\n\nDetails from its own website, read on 22 December 2026. Check there for admissions, fees and anything that may have changed.",
    "photo": {
     "file": "GRD School of Commerce and Internatioanal Business IMG 20250918 083512655.jpg",
     "alt": "Entrance of the GRD School of Commerce and International Business"
-   }
+   },
+   "websiteUrl": "https://www.grd.org/grdcs/",
+   "refresh": true
   },
   {
    "kind": "LISTING",
@@ -5779,6 +6191,436 @@
    "slug": "boat-house-park",
    "file": "Boot house Valankulam in Coimbatore.jpg",
    "alt": "Boat house sign beside Valankulam lake"
+  },
+  {
+   "slug": "bharathiar-university",
+   "file": "Bharathiar university admin block.jpg",
+   "alt": "The administrative block of Bharathiar University, with its clock tower"
+  },
+  {
+   "slug": "coimbatore-institute-of-engineering-and-technology",
+   "file": "CIET.jpg",
+   "alt": "Coimbatore Institute of Engineering and Technology seen across its open grounds"
+  },
+  {
+   "slug": "miraj-cinemas",
+   "file": "\"Miraj Cinemas Coimbatore\".jpg",
+   "alt": "The Miraj Cinemas sign on the front of the building in Coimbatore"
+  },
+  {
+   "slug": "karpagam-college-of-engineering",
+   "file": "Kce entrance.jpg",
+   "alt": "The entrance drive of Karpagam College of Engineering"
+  },
+  {
+   "slug": "sri-ramakrishna-engineering-college",
+   "file": "Srec.jpg",
+   "alt": "A two-storey block of Sri Ramakrishna Engineering College"
+  },
+  {
+   "slug": "cbm-college",
+   "file": "CBM College.jpg",
+   "alt": "The front of CBM College behind its gate"
+  },
+  {
+   "slug": "shri-nehru-maha-vidyalaya-college-of-arts-and-science",
+   "file": "Shri Nehru Maha Vidyalaya.jpg",
+   "alt": "The gate and name board of Shri Nehru Maha Vidyalaya College"
+  },
+  {
+   "slug": "government-law-college-coimbatore",
+   "file": "Government Law College, Coimbatore Main Gate.jpg",
+   "alt": "The main gate of Government Law College, Coimbatore"
+  },
+  {
+   "slug": "psg-college-of-arts-and-science",
+   "file": "Fountain in psgcas.jpg",
+   "alt": "The garden fountain at PSG College of Arts & Science"
+  },
+  {
+   "slug": "fairfield-by-marriott-coimbatore",
+   "file": "Fairfield by Marriott Coimbatore.jpg",
+   "alt": "Fairfield by Marriott seen from Avinashi Road"
+  },
+  {
+   "slug": "coimbatore-north-junction",
+   "file": "CBF Station.jpg",
+   "alt": "A platform at Coimbatore North with its yellow name board"
+  },
+  {
+   "slug": "coimbatore-north-junction",
+   "file": "North coimbatore railway yard.jpg",
+   "alt": "The railway yard at Coimbatore North, seen from the flyover",
+   "extra": true
+  },
+  {
+   "slug": "podanur-junction",
+   "file": "Podanur Junction railway station.jpg",
+   "alt": "A platform at Podanur Junction, seen from a train"
+  },
+  {
+   "slug": "peelamedu-railway-station",
+   "file": "Peelamedu rail station.jpg",
+   "alt": "The platform at Peelamedu station in the evening"
+  },
+  {
+   "slug": "periyanaikanpalaiyam",
+   "file": "Periyanaikanpalayam rail.jpg",
+   "alt": "A train arriving at Periyanaickenpalayam station"
+  },
+  {
+   "slug": "lisieux-matriculation-higher-secondary-school",
+   "file": "View from entrance of Lisieux main block.jpg",
+   "alt": "The courtyard in front of the main block of Lisieux school"
+  },
+  {
+   "slug": "lisieux-matriculation-higher-secondary-school",
+   "file": "Lisieux School.jpg",
+   "alt": "The basketball court and playground of Lisieux school",
+   "extra": true
+  },
+  {
+   "slug": "lisieux-matriculation-higher-secondary-school",
+   "file": "Classroom in Lisieux school.jpg",
+   "alt": "A classroom at Lisieux school",
+   "extra": true
+  },
+  {
+   "slug": "lisieux-matriculation-higher-secondary-school",
+   "file": "Pathway to computer lab in Lisieux school.jpg",
+   "alt": "The corridor to the computer lab at Lisieux school",
+   "extra": true
+  },
+  {
+   "slug": "athar-jamaath-masjid",
+   "file": "Athar Jamaath Masjid2.JPG",
+   "alt": "The arches and minarets of Athar Jamaath Masjid"
+  },
+  {
+   "slug": "clock-tower",
+   "file": "Coimbatore clocktower.jpg",
+   "alt": "The red and white clock tower near Town Hall"
+  },
+  {
+   "slug": "st-antonys-church-2",
+   "file": "St. Anthony coimbatore2.jpg",
+   "alt": "The front of St. Antony's Church, Puliakulam"
+  },
+  {
+   "slug": "st-antonys-church-2",
+   "file": "Interior of St. Antony's Church, Pukkiakulam, Coimbatore.jpg",
+   "alt": "Inside St. Antony's Church, Puliakulam",
+   "extra": true
+  },
+  {
+   "slug": "tipu-masjid",
+   "file": "Tipu Sultan mosque, Coimbatore1.JPG",
+   "alt": "The two minarets and dome of the Tipu Sultan mosque"
+  },
+  {
+   "slug": "grd-public-school",
+   "file": "Dr. GRD public school coimbathore.jpg",
+   "alt": "GRD Public School across its playing field"
+  },
+  {
+   "slug": "grd-public-school",
+   "file": "GRD Public School Reflection Coimbatore Dec23 R16 07634.jpg",
+   "alt": "GRD Public School reflected in its flooded playing field",
+   "extra": true,
+   "credit": "Timothy A. Gonsalves"
+  },
+  {
+   "slug": "ssvm-world-school",
+   "file": "Building of ssvm world school.jpg",
+   "alt": "The entrance of SSVM World School"
+  },
+  {
+   "slug": "ssvm-world-school",
+   "file": "Ssvm world school.jpg",
+   "alt": "The main building and garden of SSVM World School",
+   "extra": true
+  },
+  {
+   "slug": "suguna-pip-school",
+   "file": "सुगुना पिप् स्कूल 2.jpg",
+   "alt": "Suguna PIP School with its buses parked in front"
+  },
+  {
+   "slug": "nehru-institute-of-technology",
+   "file": "Entrance Plaque Nehru Institute Technology Coimbatore Oct23 R16 07560.jpg",
+   "alt": "The entrance sign of Nehru Institute of Technology",
+   "credit": "Timothy A. Gonsalves"
+  },
+  {
+   "slug": "cinepolis-fun-republic",
+   "file": "Fun CBE.JPG",
+   "alt": "Fun Republic Mall at night, the mall this cinema is in"
+  },
+  {
+   "slug": "kerpagam-complex",
+   "file": "Karpagam complex, coimbatore.jpg",
+   "alt": "The Karpagam complex building"
+  },
+  {
+   "slug": "ganga-hospital",
+   "file": "Ganga hospital coimbatore.jpg",
+   "alt": "Ganga Hospital above the shops on the main road"
+  },
+  {
+   "slug": "gp-hospital",
+   "file": "GP Hospital and Theatre Coimbatore.jpg",
+   "alt": "GP Hospital and the former GP Theatre"
+  },
+  {
+   "slug": "aravind-eye-hospital",
+   "file": "Aravind Eye Hospital, Coimbatore 2.jpg",
+   "alt": "The front of Aravind Eye Hospital on Avinashi Road"
+  },
+  {
+   "slug": "aravind-eye-hospital",
+   "file": "Aravind Eye Hospital, Coimbatore.jpg",
+   "alt": "The covered entrance of Aravind Eye Hospital",
+   "extra": true
+  },
+  {
+   "slug": "singanallur-bus-stand",
+   "file": "Singanallur bus stand.jpg",
+   "alt": "The entrance arch of Singanallur bus stand"
+  },
+  {
+   "slug": "dharmalingeswara-temple",
+   "file": "View from Dharmalinga malai.jpg",
+   "alt": "The rocky hill of Dharmalinga Malai"
+  },
+  {
+   "slug": "dr-gr-damodaran-college-of-science",
+   "file": "GRD CS Main Building IMG 20250918 081710633.jpg",
+   "alt": "The main building of GRD College of Science",
+   "extra": true
+  },
+  {
+   "slug": "dr-gr-damodaran-college-of-science",
+   "file": "GRD CS Library IMG 20250918 083137085.jpg",
+   "alt": "The library building of GRD College of Science",
+   "extra": true
+  },
+  {
+   "slug": "dr-gr-damodaran-college-of-science",
+   "file": "GRD CS Library Inside IMG 20250918 083041501.jpg",
+   "alt": "A hall inside the library building of GRD College of Science",
+   "extra": true
+  },
+  {
+   "slug": "dr-gr-damodaran-college-of-science",
+   "file": "Dept Computer Science Block GRD CS Coimbatore Dec23 R16 07586.jpg",
+   "alt": "The School of Information Technology and Science at GRD College of Science",
+   "extra": true,
+   "credit": "Timothy A. Gonsalves"
+  },
+  {
+   "slug": "dr-gr-damodaran-college-of-science",
+   "file": "GRD Institute of Management IMG 20250918 081533864.jpg",
+   "alt": "The GRD Institute of Management on the same campus",
+   "extra": true
+  },
+  {
+   "slug": "dr-gr-damodaran-college-of-science",
+   "file": "Avenue GRD CS Coimbatore Dec23 R16 07585.jpg",
+   "alt": "The tree-lined avenue on the GRD campus",
+   "extra": true,
+   "credit": "Timothy A. Gonsalves"
+  },
+  {
+   "slug": "tamil-nadu-agricultural-university-tnau",
+   "file": "University library, TNAU.jpg",
+   "alt": "The university library of TNAU",
+   "extra": true
+  },
+  {
+   "slug": "tamil-nadu-agricultural-university-tnau",
+   "file": "Convocation hall of TNAU.jpg",
+   "alt": "The convocation hall of TNAU",
+   "extra": true
+  },
+  {
+   "slug": "tamil-nadu-agricultural-university-tnau",
+   "file": "Cafeteria of TNAU.jpg",
+   "alt": "The students' cafeteria at TNAU",
+   "extra": true
+  },
+  {
+   "slug": "tamil-nadu-agricultural-university-tnau",
+   "file": "TNAU-Centenary-Block.JPG",
+   "alt": "The centenary block of TNAU",
+   "extra": true
+  },
+  {
+   "slug": "tnau-insect-museum",
+   "file": "Tnau mus.jpg",
+   "alt": "The entrance of the TNAU Insect Museum"
+  },
+  {
+   "slug": "coimbatore-medical-college",
+   "file": "Coimbatore medical college 2nd entrance.jpg",
+   "alt": "The entrance to the office and dean's room at Coimbatore Medical College",
+   "extra": true
+  },
+  {
+   "slug": "government-college-of-technology-gct",
+   "file": "GCT ECE.JPG",
+   "alt": "The electronics and communication building of GCT",
+   "extra": true
+  },
+  {
+   "slug": "government-college-of-technology-gct",
+   "file": "GCT EIE.JPG",
+   "alt": "The electrical and instrumentation building of GCT",
+   "extra": true
+  },
+  {
+   "slug": "government-college-of-technology-gct",
+   "file": "GCT Sports.jpg",
+   "alt": "Students playing basketball on the GCT ground",
+   "extra": true
+  },
+  {
+   "slug": "government-college-of-technology-gct",
+   "file": "Gct path.jpg",
+   "alt": "A road under the trees on the GCT campus",
+   "extra": true
+  },
+  {
+   "slug": "bharathiar-university",
+   "file": "Knowledge Under the Hills.jpg",
+   "alt": "The lawn and main block of Bharathiar University below the hills",
+   "extra": true
+  },
+  {
+   "slug": "bharathiar-university",
+   "file": "Main Entrance of Bharathiar University.jpg",
+   "alt": "The main entrance of Bharathiar University",
+   "extra": true
+  },
+  {
+   "slug": "amrita-vishwa-vidyapeetham",
+   "file": "Amrita School of Engineering, Coimbatore.jpg",
+   "alt": "Amrita's Coimbatore campus lit up at night",
+   "extra": true
+  },
+  {
+   "slug": "amrita-vishwa-vidyapeetham",
+   "file": "Amrita university coimbatore.jpg",
+   "alt": "The lawns of Amrita's Coimbatore campus",
+   "extra": true
+  },
+  {
+   "slug": "carmel-garden-matriculation-higher-secondary-school",
+   "file": "Carmel Garden MHSS.jpg",
+   "alt": "Carmel Garden school seen across its lawn",
+   "extra": true
+  },
+  {
+   "slug": "kit-kalaignarkarunanidhi-institute-of-technology",
+   "file": "KIT BUILDING.jpg",
+   "alt": "The main building of KIT",
+   "extra": true
+  },
+  {
+   "slug": "coimbatore-institute-of-technology-cit",
+   "file": "CIT Main Building.jpg",
+   "alt": "The main building and lawn of CIT",
+   "extra": true
+  },
+  {
+   "slug": "coimbatore-institute-of-technology-cit",
+   "file": "Cit env.jpg",
+   "alt": "A road under the trees on the CIT campus",
+   "extra": true
+  },
+  {
+   "slug": "coimbatore-institute-of-engineering-and-technology",
+   "file": "CIET ground.jpg",
+   "alt": "The sports ground of CIET with the hills behind",
+   "extra": true
+  },
+  {
+   "slug": "v-o-c-park-and-zoo",
+   "file": "Voc park Play Train.jpg",
+   "alt": "The toy train in V.O.C. Park",
+   "extra": true
+  },
+  {
+   "slug": "v-o-c-park-and-zoo",
+   "file": "VOCFountain.jpg",
+   "alt": "The fountain in V.O.C. Park",
+   "extra": true
+  },
+  {
+   "slug": "gd-naidu-museum",
+   "file": "GD Naidu museum.jpg",
+   "alt": "The Experimenta science centre of G.D. Naidu Museum",
+   "extra": true
+  },
+  {
+   "slug": "nehru-stadium",
+   "file": "Nehru stadium basketball court.jpg",
+   "alt": "The basketball court at Nehru Stadium",
+   "extra": true
+  },
+  {
+   "slug": "koniamman-temple",
+   "file": "Arulmigu Koniamman Temple car festival.jpg",
+   "alt": "The temple car of Koniamman Temple during the car festival",
+   "extra": true
+  },
+  {
+   "slug": "koniamman-temple",
+   "file": "Rajagopuram1-Koniamman temple-Coimbatore.jpg",
+   "alt": "The gopuram of Koniamman Temple",
+   "extra": true
+  },
+  {
+   "slug": "marudhamalai-temple",
+   "file": "Maruthamalai Rajagopuram.jpg",
+   "alt": "The gopuram and steps of Marudhamalai Temple",
+   "extra": true
+  },
+  {
+   "slug": "starbucks-lakshmi-mills",
+   "file": "Starbucks Coffee shop at Lakshmi Mills, Coimbatore ,Tamil Nadu ,India.jpg",
+   "alt": "The Starbucks at Lakshmi Mills at night"
+  },
+  {
+   "slug": "the-orbis-hotel",
+   "file": "The Orbis Front View.jpg",
+   "alt": "The Orbis Hotel lit up at night"
+  },
+  {
+   "slug": "mettupalayam-road-bus-stand",
+   "file": "Mettupalayam busstand coimbatore.jpg",
+   "alt": "The Mettupalayam Road bus stand building"
+  },
+  {
+   "slug": "coimbatore-international-airport",
+   "file": "Inside view of Coimbatore Airport.jpg",
+   "alt": "Inside the terminal of Coimbatore International Airport",
+   "extra": true
+  },
+  {
+   "slug": "coimbatore-junction",
+   "file": "Coimbatore Railway junction platform 1.jpg",
+   "alt": "Platform 1 of Coimbatore Junction",
+   "extra": true
+  },
+  {
+   "slug": "cross-cut-road",
+   "file": "Cross Cut Road, Coimbatore, December 2009.JPG",
+   "alt": "Shops along Cross Cut Road in the evening, December 2009"
+  },
+  {
+   "slug": "annapoorna-2",
+   "file": "Annapoorna north coimbatore.jpg",
+   "alt": "The front of Annapoorna in North Coimbatore, December 2011"
   }
  ],
  "events": [
