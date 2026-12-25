@@ -1,20 +1,25 @@
-import { useQuery } from "@tanstack/react-query";
-import { Clock, ExternalLink as ExternalIcon, Gem, Map, MapPin, Navigation, PencilLine, Phone, Search, ShieldCheck, Ticket } from "lucide-react";
-import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowRight, BookOpen, Clock, ExternalLink as ExternalIcon, Gem, Map, MapPin, Navigation, PencilLine, Phone, Search, ShieldCheck, Ticket } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { toProblem } from "../api/client";
-import { getPlace } from "../api/endpoints";
+import { getPlace, listPlaces, MAX_PAGE_SIZE, recordView } from "../api/endpoints";
 import type { Image, PlacePage as Place } from "../api/types";
+import { useAuth } from "../auth/AuthContext";
 import { Photo, PhotoCredit } from "../components/Photo";
 import { Reviews } from "../components/Reviews";
+import { Row } from "../components/Row";
+import { SaveButton } from "../components/SaveButton";
 import { VegMark } from "../components/VegMark";
 import { ButtonLink, Notice, RatingBadge, Spinner, TrustBadge } from "../components/ui";
+import { chainNote, CHAINS } from "../content/chains";
 import { placeExample } from "../content/pictures";
 import { sectionInfo } from "../content/sections";
 import {
-  bookingSearchUrl, closureLabel, date, dayName, directionsUrl, hoursOn, isWebAddress, mapQuery, mapSearchUrl, mapUrl,
-  price, siteSearchUrl, todayInCoimbatore, verificationLabel, WEEK,
+  bookingSearchUrl, closureLabel, date, dayName, directionsUrl, googleSearchUrl, hoursOn, isWebAddress, mapQuery, mapSearchUrl, mapUrl,
+  price, siteSearchUrl, todayInCoimbatore, verificationLabel, WEEK, whereText,
 } from "../lib/format";
+import { distanceKm, distanceText } from "../lib/location";
 import { NotFoundPage } from "./NotFoundPage";
 
 /**
@@ -39,34 +44,36 @@ function ExampleGallery({ place, className }: { place: Place; className: string 
   );
 }
 
-function Gallery({ place }: { place: Place }) {
+export function Gallery({ place }: { place: Place }) {
   const [chosen, setChosen] = useState(0);
   const images = place.images;
   const main: Image | undefined = images[chosen];
   if (!main) {
     return null;
   }
-  // Up to two other photos go in a column on the right (desktop only).
-  const others = images.filter((_, index) => index !== chosen).slice(0, 2);
+  // The next one or two photos go in a column on the right (desktop only), starting again after the last.
+  const numbered = images.map((image, index) => ({ image, index }));
+  const others = [...numbered.slice(chosen + 1), ...numbered.slice(0, chosen)].slice(0, 2);
   return (
     <div>
-      <div className={`grid gap-2 ${others.length > 0 ? "sm:grid-cols-[2fr_1fr] sm:grid-rows-2" : ""}`}>
-        <div className="aspect-[16/9] overflow-hidden rounded-3xl bg-surface sm:row-span-2 sm:aspect-auto sm:h-[440px]">
+      <div className={`grid gap-2 sm:h-[440px] ${others.length > 0 ? "sm:grid-cols-[2fr_1fr] sm:grid-rows-2" : ""}`}>
+        <div className="aspect-[16/9] overflow-hidden rounded-3xl bg-surface sm:row-span-2 sm:aspect-auto sm:min-h-0">
           <img src={main.url} alt={main.altText} className="size-full object-cover object-[center_35%]" />
         </div>
-        {others.map((image) => (
-          <button key={image.id} type="button" onClick={() => setChosen(images.indexOf(image))}
-            className={`hidden overflow-hidden rounded-2xl sm:block ${others.length === 1 ? "sm:row-span-2" : ""}`}
+        {others.map(({ image, index }) => (
+          <button key={image.id} type="button" onClick={() => setChosen(index)}
+            className={`hidden min-h-0 overflow-hidden rounded-2xl sm:block ${others.length === 1 ? "sm:row-span-2" : ""}`}
             aria-label={`Show photo: ${image.altText}`}>
             <img src={image.thumbnailUrl} alt="" className="size-full object-cover transition-transform hover:scale-105" />
           </button>
         ))}
       </div>
+      {/* All photos in a row: always on a phone, on a laptop only when the three above are not all of them. */}
       {images.length > 1 && (
-        <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto sm:hidden">
+        <div className={`no-scrollbar -mx-1 mt-1 flex gap-2 overflow-x-auto p-1 ${images.length > 3 ? "" : "sm:hidden"}`}>
           {images.map((image, index) => (
-            <button key={image.id} type="button" onClick={() => setChosen(index)} aria-label={`Show photo ${index + 1}`}
-              className={`size-16 shrink-0 overflow-hidden rounded-lg ring-2 ${index === chosen ? "ring-link" : "ring-transparent"}`}>
+            <button key={image.id} type="button" onClick={() => setChosen(index)} aria-label={`Show photo ${index + 1}: ${image.altText}`} aria-current={index === chosen}
+              className={`size-16 shrink-0 sm:h-20 sm:w-28 overflow-hidden rounded-lg ring-2 ${index === chosen ? "ring-link" : "ring-transparent"}`}>
               <img src={image.thumbnailUrl} alt="" className="size-full object-cover" />
             </button>
           ))}
@@ -103,7 +110,7 @@ function Hours({ place }: { place: Place }) {
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs text-muted">Checked on {date(hours.verifiedOn)}. Source: {hours.source}</p>
+      <p className="mt-3 text-xs wrap-anywhere text-muted">Checked on {date(hours.verifiedOn)}. Source: {hours.source}</p>
     </div>
   );
 }
@@ -148,10 +155,20 @@ function Actions({ place }: { place: Place }) {
         </div>
       ) : (
         <div className="space-y-1.5">
-          <ButtonLink href={mapSearchUrl(mapQuery(place))} variant="dark" className="w-full">
+          <ButtonLink href={mapSearchUrl(place.address ? `${place.name}, ${place.address}` : mapQuery(place))} variant="dark" className="w-full">
             <Search aria-hidden className="size-4" /> Find on Google Maps
           </ButtonLink>
-          <p className="text-xs text-muted">No checked map pin yet, so this searches by name and area. Make sure the result is the right branch.</p>
+          <p className="text-xs text-muted">
+            No checked map pin yet, so this searches by {place.address ? "name and address" : "name and area"}. Make sure the result is the right branch.
+          </p>
+        </div>
+      )}
+      {place.category.section === "FOOD" && (
+        <div className="space-y-1.5">
+          <ButtonLink href={googleSearchUrl(`${mapQuery(place).replaceAll(",", "")} menu`)} className="w-full">
+            <BookOpen aria-hidden className="size-4" /> See the menu on Google
+          </ButtonLink>
+          <p className="text-xs text-muted">Menus and prices change often and belong to the restaurant, so we link to the menu instead of copying it.</p>
         </div>
       )}
       {links.length > 0 && (
@@ -186,7 +203,8 @@ function Trust({ place }: { place: Place }) {
       </h2>
       <p className="text-muted">{label.explanation}</p>
       {closed && <p className="font-semibold text-danger">{closed}, according to our last check.</p>}
-      <p className="text-muted">
+      {/* A source can hold a long web address, which must wrap or it makes the page wider than a phone. */}
+      <p className="wrap-anywhere text-muted">
         {place.verifiedOn && <>Checked on {date(place.verifiedOn)}. </>}
         Source: {isWebAddress(place.source)
           ? <a href={place.source} target="_blank" rel="noreferrer" className="text-link underline underline-offset-2">{new URL(place.source).hostname}</a>
@@ -196,6 +214,61 @@ function Trust({ place }: { place: Place }) {
         <PencilLine aria-hidden className="size-4" /> Suggest an edit
       </Link>
     </div>
+  );
+}
+
+/** The other branches of a chain: places on the site with exactly the same name. */
+function Branches({ place }: { place: Place }) {
+  const branches = useQuery({
+    queryKey: ["branches", place.name],
+    queryFn: () => listPlaces({ q: place.name.slice(0, 60), section: place.category.section, size: MAX_PAGE_SIZE }),
+  });
+  const others = (branches.data?.items ?? []).filter((other) => other.name === place.name && other.id !== place.id);
+  if (others.length === 0) {
+    return null;
+  }
+  const storeList = CHAINS[place.name]?.storeList;
+  return (
+    <section aria-labelledby="branches">
+      <h2 id="branches" className="font-board text-[28px] leading-none sm:text-[34px]">Other {place.name} branches</h2>
+      <p className="mt-1.5 text-[15px] text-muted">
+        {chainNote(place.name, others.length + 1)}{" "}
+        {storeList && <a href={storeList} target="_blank" rel="noreferrer" className="text-link underline underline-offset-2">Their store list</a>}
+      </p>
+      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+        {others.map((other) => (
+          <li key={other.id}>
+            <Link to={`/p/${other.slug}`} className="group flex items-center justify-between gap-3 rounded-xl border border-line px-4 py-3 transition-colors hover:border-lime">
+              <span className="min-w-0">
+                <span className="block truncate font-semibold">{other.area ?? other.locality?.name ?? "Coimbatore"}</span>
+                <span className="block truncate text-sm text-muted">{whereText(other)}</span>
+              </span>
+              <ArrowRight aria-hidden className="size-4 shrink-0 text-muted transition-colors group-hover:text-lime" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Something to eat near a temple or a hospital, and something to see near a restaurant. Needs a map pin. */
+function CloseBy({ place }: { place: Place }) {
+  const food = place.category.section === "FOOD";
+  const point = place.latitude !== null && place.longitude !== null ? { lat: place.latitude, lng: place.longitude } : null;
+  const near = useQuery({
+    queryKey: ["close-by", place.id],
+    queryFn: () => listPlaces({ ...point, section: food ? "VISIT" : "FOOD", within: food ? 10 : 6, sort: "NEAREST", size: 12 }),
+    enabled: !!point,
+  });
+  // A cocktail bar is not a good tip beside a temple, a school or a hospital.
+  const places = near.data?.items.filter((other) => other.category.slug !== "restobar").slice(0, 4);
+  if (!point || !places || places.length < 2) {
+    return null;
+  }
+  return (
+    <Row title={food ? "Things to see close by" : "Eat close by"} subtitle="Distances are straight lines. By road it is further."
+      places={places} note={(other) => `${distanceText(distanceKm(point, other) ?? 0)} from here`} loading={false} />
   );
 }
 
@@ -226,9 +299,25 @@ function Facts({ place }: { place: Place }) {
   );
 }
 
+/** Adds the opened place to "Recently viewed", once per visit. Visitors who are not logged in have no such list. */
+function useRecordView(placeId: number | undefined) {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const recorded = useRef<number>(undefined);
+  useEffect(() => {
+    if (!user || placeId === undefined || recorded.current === placeId) {
+      return;
+    }
+    recorded.current = placeId;
+    // If this fails the page still works, so the reader does not need to hear about it.
+    recordView(placeId).then(() => queryClient.invalidateQueries({ queryKey: ["me", "viewed"] }), () => {});
+  }, [user, placeId, queryClient]);
+}
+
 export function PlacePage() {
   const { slug = "" } = useParams();
   const place = useQuery({ queryKey: ["place", slug], queryFn: () => getPlace(slug) });
+  useRecordView(place.data?.id);
 
   if (place.isPending) {
     return <div className="page-width py-10"><Spinner /></div>;
@@ -264,7 +353,10 @@ export function PlacePage() {
           <header>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <h1 className="font-board text-[40px] leading-[0.95] sm:text-6xl">{data.name}</h1>
-              <RatingBadge rating={data.averageRating} count={data.reviewCount} large />
+              <div className="flex items-center gap-4">
+                <RatingBadge rating={data.averageRating} count={data.reviewCount} large />
+                <SaveButton place={data} />
+              </div>
             </div>
             <p className="mt-3 flex flex-wrap items-center gap-x-1.5 text-muted">
               <VegMark type={vegType} className="size-4" />
@@ -290,6 +382,7 @@ export function PlacePage() {
             {data.description && <p className="mt-4 whitespace-pre-line leading-relaxed text-ink/85">{data.description}</p>}
           </section>
           <div className="lg:hidden"><Facts place={data} /></div>
+          <Branches place={data} />
           <Reviews placeId={data.id} count={data.reviewCount} />
         </div>
         <div className="hidden space-y-8 lg:block">
@@ -297,6 +390,7 @@ export function PlacePage() {
           <Facts place={data} />
         </div>
       </div>
+      <CloseBy place={data} />
     </article>
   );
 }

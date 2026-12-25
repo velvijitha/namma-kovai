@@ -23,6 +23,7 @@ export function EventsPage() {
   const categories = useQuery({ queryKey: ["categories", "EVENTS"], queryFn: () => listCategories({ section: "EVENTS" }) });
   const events = useInfiniteQuery({
     queryKey: ["events", { past, category }],
+    refetchInterval: 5 * 60_000,
     queryFn: ({ pageParam }) => listEvents({ when: past ? "PAST" : "UPCOMING", category, page: pageParam, size: PAGE_SIZE }),
     initialPageParam: 0,
     getNextPageParam: (last) => (last.page + 1 < last.totalPages ? last.page + 1 : undefined),
@@ -64,7 +65,7 @@ export function EventsPage() {
           </div>
         )}
       </div>
-      {events.isError && <Notice tone="error">Could not load the events. Is the backend running?</Notice>}
+      {events.isError && <Notice tone="error">Could not load the events. Please try again in a minute.</Notice>}
       {!events.isPending && !events.isError && items.length === 0 && (
         <Notice>{past ? "No past events here yet." : "No upcoming events of this kind yet."}</Notice>
       )}

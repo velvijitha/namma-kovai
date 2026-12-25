@@ -28,7 +28,7 @@ export function AreasPage() {
         subtitle="Coimbatore neighbourhood by neighbourhood. Places outside the city, like Valparai or Anaikatti, are under District trips on Places to Visit."
         photos={["area-town-hall", "area-ukkadam", "area-rs-puram"]} />
       {areas.isPending && <Spinner />}
-      {areas.isError && <Notice tone="error">The areas could not be loaded. Is the backend running?</Notice>}
+      {areas.isError && <Notice tone="error">The areas could not be loaded. Please try again in a minute.</Notice>}
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
         {pictured.map((area) => {
           const picture = areaPicture(area);

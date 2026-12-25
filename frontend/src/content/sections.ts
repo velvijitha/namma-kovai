@@ -29,7 +29,7 @@ export const SECTIONS: SectionInfo[] = [
     intro: "Malls and the old shopping streets for textiles, jewellery and everyday buys.",
   },
   {
-    section: "EDUCATION", path: "/education", label: "Education", title: "Education",
+    section: "EDUCATION", path: "/education", label: "Colleges & Schools", title: "Colleges & Schools",
     intro: "Universities, engineering, arts and science, medical and law colleges, and schools.",
   },
   {
@@ -93,5 +93,16 @@ export const SITEMAP: NavItem[] = [
   { to: "/suggest", label: "Suggest", title: "Suggest an Edit / Add a Listing" },
 ];
 
-/** The tab row under the header: the sections people use most, then everything else in "More". */
-export const MAIN_TABS = ["/", "/food", "/events", "/visit", "/stays", "/entertainment", "/areas"];
+/**
+ * The tab row in the header: every section, the most used first (the logo is the way home). It
+ * scrolls sideways where it does not fit; "More" also lists every kind of place in each section.
+ */
+export const MAIN_TABS = [
+  "/food", "/events", "/education", "/visit", "/stays", "/entertainment", "/shopping",
+  "/health", "/training", "/sports", "/services", "/transport", "/areas",
+];
+
+/** The section behind a page of the sitemap, if it lists places or events. */
+export function sectionOfPath(path: string): Section | undefined {
+  return path === "/events" ? "EVENTS" : SECTIONS.find((info) => info.path === path)?.section;
+}

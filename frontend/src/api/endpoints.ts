@@ -1,7 +1,7 @@
 import { api } from "./client";
 import type {
-  Area, AuthResponse, CategoryCount, Cuisine, EventCard, EventPage, OwnReview, Page, PlaceCard, PlacePage, Review,
-  Scope, Section, Submission, SubmissionType, User, VegType,
+  Area, AuthResponse, CategoryCount, Cuisine, EventCard, EventPage, FilterOptions, OwnReview, Page, PlaceCard, PlacePage,
+  PlaceSort, Recommendation, Review, Scope, Section, Submission, SubmissionType, User, VegType,
 } from "./types";
 
 /** Every filter of GET /places is optional. Empty values are left out of the address. */
@@ -13,6 +13,14 @@ export interface PlaceFilter {
   hiddenGem?: boolean;
   veg?: VegType;
   cuisine?: string;
+  /** 1 = budget to 4 = expensive. */
+  maxPrice?: number;
+  minRating?: number;
+  /** A point to measure distances from. "within" is in kilometres. */
+  lat?: number;
+  lng?: number;
+  within?: number;
+  sort?: PlaceSort;
   q?: string;
   page?: number;
   size?: number;
@@ -23,6 +31,15 @@ export const MAX_PAGE_SIZE = 50;
 
 export async function listPlaces(filter: PlaceFilter = {}) {
   return (await api.get<Page<PlaceCard>>("/places", { params: filter })).data;
+}
+
+/** Corrects typing mistakes: "anapoorna" gives "annapoorna". Null when there is no better idea. */
+export async function didYouMean(q: string) {
+  return (await api.get<{ text: string | null }>("/places/did-you-mean", { params: { q } })).data.text;
+}
+
+export async function getFilterOptions(section: Section) {
+  return (await api.get<FilterOptions>("/places/filter-options", { params: { section } })).data;
 }
 
 export async function getPlace(slug: string) {
@@ -106,6 +123,55 @@ export async function sendSuggestion(suggestion: SuggestionInput) {
 
 export async function listMySuggestions() {
   return (await api.get<Submission[]>("/submissions/mine")).data;
+}
+
+/** Saved places, last saved first. */
+export async function listFavourites(page = 0) {
+  return (await api.get<Page<PlaceCard>>("/users/me/favourites", { params: { page, size: 12 } })).data;
+}
+
+/** Only the IDs, to fill the bookmarks in any list. */
+export async function listFavouriteIds() {
+  return (await api.get<number[]>("/users/me/favourites/ids")).data;
+}
+
+export async function addFavourite(placeId: number) {
+  await api.put(`/users/me/favourites/${placeId}`);
+}
+
+export async function removeFavourite(placeId: number) {
+  await api.delete(`/users/me/favourites/${placeId}`);
+}
+
+/** The last places this user opened, the newest first. */
+export async function listRecentlyViewed() {
+  return (await api.get<Page<PlaceCard>>("/users/me/recently-viewed", { params: { size: 8 } })).data;
+}
+
+export async function recordView(placeId: number) {
+  await api.post(`/users/me/recently-viewed/${placeId}`);
+}
+
+export async function clearRecentlyViewed() {
+  await api.delete("/users/me/recently-viewed");
+}
+
+/** Places this user may like. Empty until they saved or opened three. */
+export async function listRecommendations() {
+  return (await api.get<Recommendation[]>("/users/me/recommendations")).data;
+}
+
+/** The last searches of this user, the newest first. */
+export async function listSearches() {
+  return (await api.get<string[]>("/users/me/searches")).data;
+}
+
+export async function recordSearch(query: string) {
+  await api.post("/users/me/searches", { query });
+}
+
+export async function clearSearches() {
+  await api.delete("/users/me/searches");
 }
 
 export async function register(email: string, password: string, displayName: string) {

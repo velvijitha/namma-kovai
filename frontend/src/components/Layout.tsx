@@ -1,9 +1,47 @@
-import { ChevronDown, Search, X } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Bookmark, ChevronDown, History, Search, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate, useSearchParams } from "react-router";
+import { clearSearches, listCategories, listSearches } from "../api/endpoints";
 import { useAuth } from "../auth/AuthContext";
-import { MAIN_TABS, SITEMAP } from "../content/sections";
+import { MAIN_TABS, sectionOfPath, SITEMAP } from "../content/sections";
 import { Logo } from "./Logo";
+
+/** The last searches of a logged-in reader, under the search box while it is empty. */
+function LastSearches({ onChoose }: { onChoose: () => void }) {
+  const queryClient = useQueryClient();
+  const searches = useQuery({ queryKey: ["me", "searches"], queryFn: listSearches });
+  const clear = useMutation({
+    mutationFn: clearSearches,
+    onSuccess: () => queryClient.setQueryData(["me", "searches"], []),
+  });
+  if (!searches.data || searches.data.length === 0) {
+    return null;
+  }
+  return (
+    // Pressing the mouse here must not take the focus from the box, or the list would close before the click.
+    <div onMouseDown={(event) => event.preventDefault()}
+      className="absolute inset-x-0 top-full z-40 mt-1.5 overflow-hidden rounded-xl border border-line bg-surface py-1.5 shadow-xl">
+      <div className="flex items-center justify-between px-4 py-1.5 text-xs text-muted">
+        <span>Your last searches</span>
+        <button type="button" disabled={clear.isPending} onClick={() => clear.mutate()} className="font-semibold text-link underline-offset-4 hover:underline">
+          Clear
+        </button>
+      </div>
+      <ul>
+        {searches.data.map((search) => (
+          <li key={search}>
+            <Link to={`/search?q=${encodeURIComponent(search)}`} onClick={onChoose}
+              className="flex items-center gap-3 px-4 py-2 text-[15px] outline-none hover:bg-page focus-visible:bg-page">
+              <History aria-hidden className="size-4 shrink-0 text-muted" />
+              <span className="truncate">{search}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 /** The search box: small in the header, large at the top of the home page. */
 export function SearchBox({ className = "", large = false, label = "Search namma kovai" }: { className?: string; large?: boolean; label?: string }) {
@@ -11,6 +49,8 @@ export function SearchBox({ className = "", large = false, label = "Search namma
   const [params] = useSearchParams();
   const location = useLocation();
   const [text, setText] = useState("");
+  const [open, setOpen] = useState(false);
+  const { user } = useAuth();
 
   // Show the current search in the box, and empty it on other pages.
   useEffect(() => {
@@ -21,12 +61,16 @@ export function SearchBox({ className = "", large = false, label = "Search namma
     event.preventDefault();
     const query = text.trim();
     if (query) {
+      setOpen(false);
       navigate(`/search?q=${encodeURIComponent(query)}`);
     }
   };
 
   return (
-    <form role="search" onSubmit={submit} className={`relative ${className}`}>
+    <form role="search" onSubmit={submit} className={`relative ${className}`}
+      onFocus={() => setOpen(true)}
+      onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
+      onKeyDown={(event) => event.key === "Escape" && setOpen(false)}>
       <Search aria-hidden className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted ${large ? "left-4 size-5" : "left-3 size-[18px]"}`} />
       <input
         type="search"
@@ -39,6 +83,7 @@ export function SearchBox({ className = "", large = false, label = "Search namma
           ? "rounded-xl py-3.5 pl-12 pr-4 text-base"
           : "rounded-md py-2 pl-10 pr-3 text-[15px]"}`}
       />
+      {open && user && !text && <LastSearches onChoose={() => setOpen(false)} />}
     </form>
   );
 }
@@ -58,26 +103,37 @@ function Account() {
     );
   }
   return (
-    <Link
-      to="/account"
-      aria-label={`Your account, ${user.displayName}`}
-      className="grid size-9 shrink-0 place-items-center rounded-full bg-green text-sm font-bold uppercase hover:bg-accent"
-    >
-      {user.displayName.trim().charAt(0)}
-    </Link>
+    <span className="flex items-center gap-2">
+      {user.roles.includes("ADMIN") && (
+        <Link to="/admin" className="hidden shrink-0 rounded-md border border-line px-3 py-1.5 text-sm font-semibold hover:bg-surface sm:block">Admin</Link>
+      )}
+      <NavLink to="/saved" aria-label="Saved places" title="Saved places"
+        className={({ isActive }) => `grid size-9 shrink-0 place-items-center rounded-full hover:bg-surface ${isActive ? "text-lime" : "text-ink"}`}>
+        <Bookmark aria-hidden className="size-5" />
+      </NavLink>
+      <Link
+        to="/account"
+        aria-label={`Your account, ${user.displayName}`}
+        className="grid size-9 shrink-0 place-items-center rounded-full bg-green text-sm font-bold uppercase hover:bg-accent"
+      >
+        {user.displayName.trim().charAt(0)}
+      </Link>
+    </span>
   );
 }
 
-/** Tabs that only fit on wide screens; between 1024 and 1280 px they are under "More". */
-const WIDE_ONLY = ["/entertainment", "/areas"];
-
 /** The red line under the current page is the only place the header uses colour. */
-const TAB = "shrink-0 border-b-[3px] py-3 text-[15px] font-medium transition-colors lg:py-[21px]";
+const TAB = "shrink-0 whitespace-nowrap border-b-[3px] py-3 text-[15px] font-medium transition-colors lg:text-sm xl:text-[15px]";
 const tabColour = (active: boolean) => (active ? "border-kovai text-ink" : "border-transparent text-muted hover:text-ink");
 
-/** The panel behind "More": every page of the sitemap. */
+/**
+ * The panel behind "More": every page of the sitemap, and under each section the kinds of places
+ * it has (Engineering colleges, Schools, Banks...), each opening that section already filtered.
+ */
 function SiteMenu({ onClose, onEscape }: { onClose: () => void; onEscape: () => void }) {
   const first = useRef<HTMLAnchorElement>(null);
+  // The same list (and cache) as the home page. Until it arrives, the menu shows the sections only.
+  const categories = useQuery({ queryKey: ["categories", "all"], queryFn: () => listCategories(), staleTime: 5 * 60_000 });
   // Focus the first link once, when the menu opens.
   useEffect(() => first.current?.focus(), []);
   useEffect(() => {
@@ -87,14 +143,31 @@ function SiteMenu({ onClose, onEscape }: { onClose: () => void; onEscape: () => 
   }, [onEscape]);
 
   return (
-    <div id="site-menu" className="max-h-[70dvh] overflow-y-auto border-t border-line bg-surface">
+    <div id="site-menu" className="max-h-[75dvh] overflow-y-auto border-t border-line bg-surface">
       <nav aria-label="All pages" className="page-width columns-2 gap-8 py-6 sm:columns-3 lg:columns-4">
-        {SITEMAP.map(({ to, title }, index) => (
-          <Link key={to} to={to} ref={index === 0 ? first : undefined} onClick={onClose}
-            className="block break-inside-avoid py-1.5 font-board text-xl text-ink hover:text-link">
-            {title}
-          </Link>
-        ))}
+        {SITEMAP.map(({ to, title }, index) => {
+          const section = sectionOfPath(to);
+          const kinds = section ? (categories.data ?? []).filter((kind) => kind.section === section && kind.count > 0) : [];
+          return (
+            <div key={to} className="break-inside-avoid pb-4">
+              <Link to={to} ref={index === 0 ? first : undefined} onClick={onClose}
+                className="block py-1 font-board text-xl text-ink hover:text-link">
+                {title}
+              </Link>
+              {kinds.length > 0 && (
+                <ul className="space-y-1 text-sm leading-snug">
+                  {kinds.map((kind) => (
+                    <li key={kind.slug}>
+                      <Link to={`${to}?category=${kind.slug}`} onClick={onClose} className="text-muted hover:text-ink">
+                        {kind.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          );
+        })}
       </nav>
     </div>
   );
@@ -118,17 +191,19 @@ export function Layout() {
         Skip to content
       </a>
       <header className="sticky top-0 z-30 border-b border-line bg-page">
-        <div className="page-width flex flex-wrap items-center gap-x-5 lg:flex-nowrap lg:gap-x-6 xl:gap-x-8">
-          <Link to="/" className="shrink-0 py-3 lg:py-0" aria-label="namma kovai home">
+        {/* Phone: logo and account, then search, then the tabs. Wider: logo, search and account on
+            one line and every section in a row under them. */}
+        <div className="page-width flex flex-wrap items-center gap-x-5 xl:gap-x-8">
+          <Link to="/" className="shrink-0 py-3" aria-label="namma kovai home">
             <Logo className="h-10 w-auto" />
           </Link>
-          <span className="order-2 ml-auto lg:order-4 lg:ml-0"><Account /></span>
-          <SearchBox className="order-3 w-full lg:ml-auto lg:w-52 xl:w-64" />
-          <div className="order-4 flex w-full min-w-0 items-end gap-6 lg:order-2 lg:w-auto">
-            <nav aria-label="Main" className="no-scrollbar flex min-w-0 gap-5 overflow-x-auto lg:overflow-visible xl:gap-6">
+          <span className="order-2 ml-auto lg:order-3 lg:ml-0"><Account /></span>
+          <SearchBox className="order-3 w-full lg:order-2 lg:ml-auto lg:w-80" />
+          <div className="order-4 flex w-full min-w-0 items-end gap-5">
+            {/* On small screens the row fades out on the right, so it reads as "swipe for more". */}
+            <nav aria-label="Main" className="no-scrollbar flex min-w-0 gap-5 overflow-x-auto pr-6 max-lg:[mask-image:linear-gradient(to_right,black_85%,transparent)] lg:gap-4 lg:pr-0 xl:gap-6">
               {tabs.map(({ to, label }) => (
-                <NavLink key={to} to={to}
-                  className={({ isActive }) => `${TAB} ${tabColour(isActive)} ${WIDE_ONLY.includes(to) ? "lg:max-xl:hidden" : ""}`}>
+                <NavLink key={to} to={to} className={({ isActive }) => `${TAB} ${tabColour(isActive)}`}>
                   {label}
                 </NavLink>
               ))}
@@ -176,7 +251,9 @@ export function Layout() {
           </p>
         </div>
       </footer>
-      <ScrollRestoration />
+      {/* A page opened from the address bar has the key "default", whichever page it is. Without its own
+          address as the key it would start where the last opened page was scrolled to. */}
+      <ScrollRestoration getKey={({ key, pathname, search }) => (key === "default" ? pathname + search : key)} />
     </div>
   );
 }

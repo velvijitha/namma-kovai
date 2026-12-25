@@ -2,18 +2,23 @@ import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { toProblem } from "../api/client";
-import { listAreas, listCategories, listCuisines, listPlaces, type PlaceFilter } from "../api/endpoints";
+import { getFilterOptions, listAreas, listCategories, listCuisines, listPlaces, type PlaceFilter } from "../api/endpoints";
 import type { Scope, Section, VegType } from "../api/types";
 import { PlaceGrid, PlaceGridSkeleton, PlaceList, PlaceListSkeleton } from "../components/PlaceCard";
 import { MapSearchChips, SectionGuide } from "../components/SectionGuide";
+import { NearestNote, SortSelect, useSort } from "../components/SortSelect";
 import { VegMark } from "../components/VegMark";
 import { Button, Notice, PageTitle } from "../components/ui";
 import type { SectionInfo } from "../content/sections";
+import { price } from "../lib/format";
 
 const PAGE_SIZE = 12;
 
 /** Practical sections are shown as a compact list; a big photo of the tenth bank helps nobody. */
 const COMPACT: Section[] = ["SERVICES", "TRANSPORT", "HEALTH"];
+
+/** A number from the address bar, or nothing when it is not one of the choices. */
+const oneOf = (value: string | null, choices: number[]) => choices.find((choice) => String(choice) === value);
 
 const VEG_TYPES: VegType[] = ["VEG_AND_NON_VEG", "PURE_VEG"];
 
@@ -70,10 +75,12 @@ function useFilters(info: SectionInfo) {
     section: info.section,
     category: params.get("category") || undefined,
     area: params.get("area") || undefined,
+    minRating: oneOf(params.get("rating"), [3, 4]),
   };
   if (info.section === "FOOD") {
     filter.cuisine = params.get("cuisine") || undefined;
     filter.veg = VEG_TYPES.find((type) => type === veg);
+    filter.maxPrice = oneOf(params.get("price"), [1, 2, 3, 4]);
   }
   if (info.section === "VISIT") {
     filter.scope = scope === "CITY" || scope === "DISTRICT" ? (scope as Scope) : undefined;
@@ -88,11 +95,12 @@ function useFilters(info: SectionInfo) {
     }
     setParams(next, { replace: true });
   };
-  const filtered = [...params.keys()].length > 0;
-  return { filter, set, filtered, clear: () => setParams({}, { replace: true }) };
+  // The order is not a filter: it hides nothing, and "Clear filters" keeps it.
+  const order = params.get("sort");
+  const filtered = [...params.keys()].some((key) => key !== "sort");
+  return { filter, set, filtered, clear: () => setParams(order ? { sort: order } : {}, { replace: true }) };
 }
 
-/** One section of the sitemap, e.g. "Hotels & Stays": filters beside the listings, then the guide text. */
 /** The three example photos beside each section's title. */
 const STACKS: Record<SectionInfo["section"], string[]> = {
   FOOD: ["biryani-3", "dosa-2", "chicken65-3"],
@@ -108,14 +116,18 @@ const STACKS: Record<SectionInfo["section"], string[]> = {
   TRANSPORT: ["bus-1", "train-1", "auto-1"],
 };
 
+/** One section of the sitemap, e.g. "Hotels & Stays": filters beside the listings, then the guide text. */
 export function SectionPage({ info }: { info: SectionInfo }) {
   const { filter, set, filtered, clear } = useFilters(info);
+  const { sort, sortFilter } = useSort();
   const categories = useQuery({ queryKey: ["categories", info.section], queryFn: () => listCategories({ section: info.section }) });
   const areas = useQuery({ queryKey: ["areas"], queryFn: listAreas });
   const cuisines = useQuery({ queryKey: ["cuisines"], queryFn: listCuisines, enabled: info.section === "FOOD" });
+  const options = useQuery({ queryKey: ["filter-options", info.section], queryFn: () => getFilterOptions(info.section) });
+  const reviewed = (options.data?.reviewed ?? 0) > 0;
   const places = useInfiniteQuery({
-    queryKey: ["places", filter],
-    queryFn: ({ pageParam }) => listPlaces({ ...filter, page: pageParam, size: PAGE_SIZE }),
+    queryKey: ["places", filter, sortFilter],
+    queryFn: ({ pageParam }) => listPlaces({ ...filter, ...sortFilter, page: pageParam, size: PAGE_SIZE }),
     initialPageParam: 0,
     getNextPageParam: (last) => (last.page + 1 < last.totalPages ? last.page + 1 : undefined),
   });
@@ -123,7 +135,9 @@ export function SectionPage({ info }: { info: SectionInfo }) {
   const total = places.data?.pages[0]?.totalItems;
   const listed = categories.data?.filter((category) => category.count > 0) ?? [];
   const notListed = categories.data?.filter((category) => category.count === 0) ?? [];
-  const sectionEmpty = !filtered && total === 0;
+  // Sorted by distance, the places without a map pin are missing from the count.
+  const listings = `${total} ${total === 1 ? "listing" : "listings"}${sort === "NEAREST" ? " with a map pin" : ""}`;
+  const sectionEmpty = !filtered && !sort && total === 0;
   const badFilter = places.isError && toProblem(places.error).status === 400;
   const compact = COMPACT.includes(info.section);
   const columns = "sm:grid-cols-2 xl:grid-cols-3";
@@ -134,8 +148,8 @@ export function SectionPage({ info }: { info: SectionInfo }) {
       <PageTitle title={info.title} subtitle={info.intro} photos={STACKS[info.section]}>
         <p className="text-sm text-muted">
           {total === undefined ? " "
-            : filtered ? `${total} ${total === 1 ? "listing matches" : "listings match"} your filters.`
-              : total === 0 ? "No listings yet." : `${total} ${total === 1 ? "listing" : "listings"}.`}
+            : filtered ? `${listings} ${total === 1 ? "matches" : "match"} your filters.`
+              : total === 0 ? "No listings yet." : `${listings}.`}
           {total ? " Most are still marked “needs verification”: we know the name and the kind of place, but not yet the exact branch or whether it is open. Check before you go." : ""}
         </p>
       </PageTitle>
@@ -180,18 +194,31 @@ export function SectionPage({ info }: { info: SectionInfo }) {
                 <FilterSelect label="Cuisine" value={filter.cuisine ?? ""} onChange={(value) => set("cuisine", value)}
                   options={(cuisines.data ?? []).map((cuisine) => ({ value: cuisine.slug, label: cuisine.name }))} />
               )}
+              {(options.data?.priceLevels.length ?? 0) > 0 && (
+                <FilterSelect label="Price" value={String(filter.maxPrice ?? "")} onChange={(value) => set("price", value)}
+                  options={options.data!.priceLevels.map((level) => ({ value: String(level), label: `Up to ${price(level)?.symbols}` }))} />
+              )}
+              {reviewed && (
+                <FilterSelect label="Reviews" value={String(filter.minRating ?? "")} onChange={(value) => set("rating", value)}
+                  options={[{ value: "4", label: "4 stars and up" }, { value: "3", label: "3 stars and up" }]} />
+              )}
               {filtered && (
                 <button type="button" onClick={clear} className="px-1 py-2 text-sm font-semibold text-link underline-offset-4 hover:underline">Clear filters</button>
               )}
             </div>
           </aside>
 
-          <div className="min-w-0 space-y-8">
+          <div className="min-w-0 space-y-6">
+            <div className="flex items-start justify-between gap-4">
+              <p className="py-2 text-sm text-muted">{total ? `${items.length} of ${total} shown` : ""}</p>
+              <SortSelect first="Suggested" reviewed={reviewed} />
+            </div>
+            <NearestNote />
             {info.section === "VISIT" && filter.scope === "DISTRICT" && (
               <p className="text-sm text-muted">District trips are outside the city. Check the distance and the road before you go.</p>
             )}
             {badFilter && <Notice tone="error">One of these filters is not known. <button type="button" onClick={clear} className="font-semibold underline">Clear filters</button></Notice>}
-            {places.isError && !badFilter && <Notice tone="error">Could not load the list. Is the backend running?</Notice>}
+            {places.isError && !badFilter && <Notice tone="error">Could not load the list. Please try again in a minute.</Notice>}
             {!places.isPending && !places.isError && items.length === 0 && (
               <Notice>Nothing matches these filters yet. <button type="button" onClick={clear} className="font-semibold underline">Clear filters</button></Notice>
             )}

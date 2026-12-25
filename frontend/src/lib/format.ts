@@ -132,7 +132,7 @@ export function verificationLabel(verification: Verification): Label {
     case "VERIFIED":
       return { text: "Verified", explanation: "Checked against the official website or contact, including the map pin." };
     case "PLATFORM_CONFIRMED":
-      return { text: "Platform-confirmed", explanation: "Seen as an active listing on a booking, delivery or ticket site." };
+      return { text: "Platform-confirmed", explanation: "Seen as an active listing on the brand's own store list, or on a booking, delivery or ticket site." };
     default:
       return {
         text: "Needs verification",
@@ -171,6 +171,10 @@ export function mapQuery(place: Pick<PlacePage, "name" | "area" | "locality">): 
 }
 
 /** A web search limited to one site, e.g. this restaurant on zomato.com. */
+export function googleSearchUrl(text: string): string {
+  return `https://www.google.com/search?q=${encodeURIComponent(text)}`;
+}
+
 export function siteSearchUrl(site: string, text: string): string {
   return `https://www.google.com/search?q=${encodeURIComponent(`${text} site:${site}`)}`;
 }

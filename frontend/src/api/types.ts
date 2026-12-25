@@ -23,6 +23,15 @@ export type Scope = "CITY" | "DISTRICT";
 
 export type VegType = "PURE_VEG" | "VEG_AND_NON_VEG";
 
+export type PlaceSort = "SUGGESTED" | "NAME" | "NEWEST" | "RATING" | "NEAREST";
+
+/** Which filters make sense for a section right now. */
+export interface FilterOptions {
+  priceLevels: number[];
+  /** How many places have a review. */
+  reviewed: number;
+}
+
 export interface Page<T> {
   items: T[];
   page: number;
@@ -212,6 +221,12 @@ export interface Submission {
   reviewerNote: string | null;
   createdAt: string;
   reviewedAt: string | null;
+}
+
+/** A place picked for this user, and what they like about it, e.g. ["Biryani", "Peelamedu"]. */
+export interface Recommendation {
+  place: PlaceCard;
+  because: string[];
 }
 
 export interface User {

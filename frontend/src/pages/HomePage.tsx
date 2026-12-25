@@ -2,8 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, MapPin } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
-import { listAreas, listCategories, listEvents, listPlaces, MAX_PAGE_SIZE, type PlaceFilter } from "../api/endpoints";
+import { listAreas, listCategories, listEvents, listPlaces, listRecentlyViewed, listRecommendations, MAX_PAGE_SIZE, type PlaceFilter } from "../api/endpoints";
 import type { PlaceCard as Place, Section, VegType } from "../api/types";
+import { useAuth } from "../auth/AuthContext";
 import { EventList, EventListSkeleton } from "../components/EventCard";
 import { SearchBox } from "../components/Layout";
 import { Photo, PhotoCredit } from "../components/Photo";
@@ -138,6 +139,39 @@ function WhereToEat() {
   );
 }
 
+/**
+ * For logged-in readers: places like the ones they saved, opened or reviewed well. Each card says
+ * why it is there. Nothing is shown until the backend knows at least three places they like.
+ */
+function PickedForYou() {
+  const { user } = useAuth();
+  const picks = useQuery({ queryKey: ["me", "picks"], queryFn: listRecommendations, enabled: !!user });
+  if (!user || !picks.data || picks.data.length < 4) {
+    return null;
+  }
+  const why = new Map(picks.data.map((pick) => [pick.place.id, `You like ${pick.because.join(" and ")}`]));
+  return (
+    <div className="page-width">
+      <Row title="Picked for you" subtitle="Like the places you saved and opened. New ones every day."
+        places={picks.data.map((pick) => pick.place)} note={(place) => why.get(place.id)} desktop={picks.data.length >= 8 ? 8 : 4} loading={false} />
+    </div>
+  );
+}
+
+/** For logged-in readers: the places they opened last. It waits for four, a full row on a laptop. */
+function PickUpAgain() {
+  const { user } = useAuth();
+  const viewed = useQuery({ queryKey: ["me", "viewed"], queryFn: listRecentlyViewed, enabled: !!user });
+  if (!user || !viewed.data || viewed.data.items.length < 4) {
+    return null;
+  }
+  return (
+    <div className="page-width">
+      <Row title="You looked at these" link={{ to: "/saved", label: "Saved places" }} places={viewed.data.items} loading={false} />
+    </div>
+  );
+}
+
 /** One big place and four smaller ones: places to visit with real photos. */
 function AroundTheCity({ places, loading }: { places: Place[] | undefined; loading: boolean }) {
   const pictures = usePictures(places);
@@ -228,7 +262,8 @@ function ownPhotosFirst(places: Place[] | undefined, count = 12) {
 export function HomePage() {
   const visit = usePlaces("visit", { section: "VISIT", scope: "CITY" });
   const district = usePlaces("district", { section: "VISIT", scope: "DISTRICT" });
-  const events = useQuery({ queryKey: ["home", "events"], queryFn: () => listEvents({ size: 5 }) });
+  // New events appear on an open page within five minutes.
+  const events = useQuery({ queryKey: ["home", "events"], queryFn: () => listEvents({ size: 5 }), refetchInterval: 5 * 60_000 });
   const areas = useQuery({ queryKey: ["areas"], queryFn: listAreas });
   const categories = useQuery({ queryKey: ["categories", "all"], queryFn: () => listCategories() });
   const failed = [visit, district, events, categories].some((query) => query.isError);
@@ -245,7 +280,9 @@ export function HomePage() {
     <div className="space-y-16 pb-4 sm:space-y-24">
       <title>namma kovai – a guide to Coimbatore</title>
       <Opening total={total} />
-      {failed && <div className="page-width"><Notice tone="error">Some listings could not be loaded. Is the backend running?</Notice></div>}
+      {failed && <div className="page-width"><Notice tone="error">Some listings could not be loaded. Please try again in a minute.</Notice></div>}
+      <PickedForYou />
+      <PickUpAgain />
       <Cravings />
       <WhereToEat />
 

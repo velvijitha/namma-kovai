@@ -1,8 +1,12 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import type { PlaceCard as Card } from "../api/types";
+import { useAuth } from "../auth/AuthContext";
 import { listPictures } from "../content/pictures";
 import { PlaceCard } from "./PlaceCard";
+
+vi.mock("../auth/AuthContext", () => ({ useAuth: vi.fn(() => ({ user: null, checking: false }) as ReturnType<typeof useAuth>) }));
 
 const lake: Card = {
   id: 9, type: "DESTINATION", name: "Singanallur Lake", slug: "singanallur-lake",
@@ -21,7 +25,9 @@ const mess: Card = {
 };
 
 const show = (place: Card) => render(
-  <MemoryRouter><PlaceCard place={place} picture={listPictures([place]).get(place.id) ?? null} /></MemoryRouter>,
+  <QueryClientProvider client={new QueryClient()}>
+    <MemoryRouter><PlaceCard place={place} picture={listPictures([place]).get(place.id) ?? null} /></MemoryRouter>
+  </QueryClientProvider>,
 );
 
 describe("PlaceCard", () => {

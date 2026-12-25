@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Star } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { Link, Navigate, useNavigate } from "react-router";
+import { Link, Navigate } from "react-router";
 import { toProblem } from "../api/client";
 import { changePassword, listMyReviews, listMySuggestions, updateProfile } from "../api/endpoints";
 import type { Submission } from "../api/types";
@@ -127,12 +127,12 @@ function MySuggestions() {
 
 export function AccountPage() {
   const { user, checking, logout } = useAuth();
-  const navigate = useNavigate();
+  const leave = useMutation({ mutationFn: logout });
   if (checking) {
     return <Spinner />;
   }
   if (!user) {
-    return <Navigate to="/login?next=%2Faccount" replace />;
+    return <Navigate to={leave.isIdle ? "/login?next=%2Faccount" : "/"} replace />;
   }
   const box = "scroll-mt-40 rounded-md border border-line bg-surface p-6";
   return (
@@ -143,6 +143,7 @@ export function AccountPage() {
         <div>
           <h1 className="font-board text-5xl leading-none">{user.displayName}</h1>
           <p className="text-sm text-muted">{user.email} · member since {date(user.createdAt)}</p>
+          {user.roles.includes("ADMIN") && <p className="mt-1 text-sm"><Link to="/admin" className="font-semibold text-link hover:underline">Open the admin pages</Link></p>}
         </div>
       </header>
       <section className={box}>
@@ -161,7 +162,10 @@ export function AccountPage() {
         <h2 className="mb-4 font-board text-3xl">Password</h2>
         <PasswordForm />
       </section>
-      <Button variant="danger" onClick={() => { navigate("/", { replace: true }); void logout(); }}>Log out</Button>
+      <div className="space-y-4">
+        {leave.isError && <Notice tone="error">You are still logged in. {toProblem(leave.error).message}</Notice>}
+        <Button variant="danger" disabled={leave.isPending} onClick={() => leave.mutate()}>Log out</Button>
+      </div>
     </div>
   );
 }

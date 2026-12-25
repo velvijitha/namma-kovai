@@ -34,7 +34,7 @@ export function Scroller({ title, subtitle, link, extra, toolbar, children }: {
  * A row of place cards. On a laptop it shows `desktop` cards (a row of four, or two rows); on a
  * phone all of them, to swipe through.
  */
-export function Row({ title, subtitle, link, extra, toolbar, places, loading, desktop = 4 }: {
+export function Row({ title, subtitle, link, extra, toolbar, places, loading, note, desktop = 4 }: {
   title: string;
   subtitle?: string;
   link?: { to: string; label: string };
@@ -42,6 +42,8 @@ export function Row({ title, subtitle, link, extra, toolbar, places, loading, de
   toolbar?: ReactNode;
   places: Place[] | undefined;
   loading: boolean;
+  /** A line under each card, e.g. why it was picked. */
+  note?: (place: Place) => string | undefined;
   desktop?: 4 | 8;
 }) {
   const pictures = usePictures(places);
@@ -53,7 +55,7 @@ export function Row({ title, subtitle, link, extra, toolbar, places, loading, de
       {loading
         ? [0, 1, 2, 3].map((index) => <PlaceCardSkeleton key={index} wide />)
         : places!.map((place, index) => (
-          <PlaceCard key={place.id} place={place} picture={pictures.get(place.id) ?? null} wide
+          <PlaceCard key={place.id} place={place} picture={pictures.get(place.id) ?? null} wide note={note?.(place)}
             className={index >= desktop ? "lg:hidden" : ""} />
         ))}
     </Scroller>

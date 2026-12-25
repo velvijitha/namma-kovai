@@ -21,7 +21,8 @@ function AuthCard({ title, subtitle, children }: { title: string; subtitle: stri
         <p className="mt-2 text-muted">{subtitle}</p>
         <div className="mt-8">{children}</div>
         <p className="mt-10 border-t border-line pt-4 text-sm text-muted">
-          With an account you can rate the places you visit and suggest corrections. Browsing never needs one.
+          With an account you can save places, rate the ones you visit and suggest corrections. We also keep a list of the places
+          you open, which only you can see and clear. Browsing never needs an account.
         </p>
       </div>
     </div>
@@ -61,7 +62,7 @@ export function LoginPage() {
   };
 
   return (
-    <AuthCard title="Welcome back" subtitle="Log in to write reviews and suggest edits.">
+    <AuthCard title="Welcome back" subtitle="Log in to save places, write reviews and suggest edits.">
       <form onSubmit={submit} className="space-y-4" noValidate>
         {problem && Object.keys(problem.fields).length === 0 && <Notice tone="error">{problem.message}</Notice>}
         <TextField label="E-mail" name="email" type="email" autoComplete="email" required value={email}

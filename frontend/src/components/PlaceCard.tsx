@@ -3,7 +3,9 @@ import { Link } from "react-router";
 import type { PlaceCard as Place } from "../api/types";
 import { listPictures, type Picture } from "../content/pictures";
 import { cardDetails, closureLabel, verificationLabel, whereText } from "../lib/format";
+import { distanceKm, distanceText, useHere } from "../lib/location";
 import { Photo } from "./Photo";
+import { SaveButton } from "./SaveButton";
 import { VegMark } from "./VegMark";
 import { RatingBadge } from "./ui";
 
@@ -23,6 +25,18 @@ function Status({ place }: { place: Place }) {
   return good.length > 0 ? <p className="mt-1 text-[13px] text-link">{good.join(" · ")}</p> : null;
 }
 
+/** Where the place is, and how far away once the reader has shared their location. */
+function Where({ place }: { place: Place }) {
+  const here = useHere();
+  const km = here && distanceKm(here, place);
+  return (
+    <p className="flex gap-1.5 text-sm text-muted">
+      {km !== null && <span className="shrink-0 font-semibold text-ink">{distanceText(km)}</span>}
+      <span className="line-clamp-1">{whereText(place)}</span>
+    </p>
+  );
+}
+
 /** Width of a card in a row: swiped on a phone, one column of a grid from 1024 px. */
 export const ROW_CARD = "w-[72vw] sm:w-[300px] lg:w-auto";
 
@@ -30,37 +44,40 @@ export const ROW_CARD = "w-[72vw] sm:w-[300px] lg:w-auto";
  * One place in a list: a photo, the name, what it is and where. The picture chosen for the card
  * goes along to the place page, so the page opens with the same photo.
  */
-export function PlaceCard({ place, picture, wide, big, className = "" }: {
+export function PlaceCard({ place, picture, wide, big, note, className = "" }: {
   place: Place;
   picture: Picture | null;
   /** In a row that scrolls sideways on phones. */
   wide?: boolean;
   big?: boolean;
+  /** One line about why this card is here, e.g. "350 m from here". */
+  note?: string;
   className?: string;
 }) {
+  // The bookmark sits on the photo but beside the link, because a button inside a link is not allowed.
   return (
-    <Link
-      to={`/p/${place.slug}`}
-      state={{ picture: picture?.example ? picture.id : null }}
-      className={`group block shrink-0 snap-start ${wide ? ROW_CARD : "w-full"} ${className}`}
-    >
-      <Photo picture={picture} zoom className={`rounded-xl ${big ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[4/3]"}`} />
-      <div className="pt-3">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className={`font-board leading-tight text-ink decoration-kovai decoration-2 underline-offset-4 group-hover:underline ${big ? "text-2xl sm:text-3xl" : "text-xl"}`}>
-            {place.name}
-          </h3>
-          <RatingBadge rating={place.averageRating} />
+    <div className={`relative shrink-0 snap-start ${wide ? ROW_CARD : "w-full"} ${className}`}>
+      <Link to={`/p/${place.slug}`} state={{ picture: picture?.example ? picture.id : null }} className="group block">
+        <Photo picture={picture} zoom className={`rounded-xl ${big ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[4/3]"}`} />
+        <div className="pt-3">
+          <div className="flex items-start justify-between gap-3">
+            <h3 className={`font-board leading-tight text-ink decoration-kovai decoration-2 underline-offset-4 group-hover:underline ${big ? "text-2xl sm:text-3xl" : "text-xl"}`}>
+              {place.name}
+            </h3>
+            <RatingBadge rating={place.averageRating} />
+          </div>
+          <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
+            <VegMark type={place.restaurant?.vegType} />
+            <span className="line-clamp-1">{cardDetails(place)}</span>
+          </p>
+          {note ? <p className="line-clamp-1 text-sm text-muted">{whereText(place)}</p> : <Where place={place} />}
+          {note && <p className="mt-1 line-clamp-1 text-[13px] text-lime">{note}</p>}
+          {big && <p className="mt-2 line-clamp-2 max-w-xl text-[15px] text-ink/85">{place.shortDescription}</p>}
+          <Status place={place} />
         </div>
-        <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
-          <VegMark type={place.restaurant?.vegType} />
-          <span className="line-clamp-1">{cardDetails(place)}</span>
-        </p>
-        <p className="line-clamp-1 text-sm text-muted">{whereText(place)}</p>
-        {big && <p className="mt-2 line-clamp-2 max-w-xl text-[15px] text-ink/85">{place.shortDescription}</p>}
-        <Status place={place} />
-      </div>
-    </Link>
+      </Link>
+      <SaveButton place={place} round className="absolute right-2 top-2" />
+    </div>
   );
 }
 
@@ -114,7 +131,7 @@ export function PlaceList({ places }: { places: Place[] }) {
               <div className="min-w-0 flex-1">
                 <h3 className="font-board text-lg leading-tight decoration-kovai decoration-2 underline-offset-4 group-hover:underline">{place.name}</h3>
                 <p className="mt-0.5 line-clamp-1 text-sm text-muted">{cardDetails(place)}</p>
-                <p className="line-clamp-1 text-sm text-muted">{whereText(place)}</p>
+                <Where place={place} />
                 {picture?.example && <p className="mt-0.5 text-[11px] uppercase tracking-wider text-muted/80">Example photo</p>}
               </div>
               <RatingBadge rating={place.averageRating} />

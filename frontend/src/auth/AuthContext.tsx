@@ -11,6 +11,7 @@ interface Auth {
   checking: boolean;
   login(email: string, password: string): Promise<void>;
   register(email: string, password: string, displayName: string): Promise<void>;
+  /** Fails when the backend cannot be reached: then the login cookie is still there, and we must not pretend otherwise. */
   logout(): Promise<void>;
   /** After the backend sends a new token, e.g. when the password changed. */
   accept(response: AuthResponse): void;
@@ -66,11 +67,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         accept(await endpoints.register(email, password, displayName));
       },
       async logout() {
-        try {
-          await endpoints.logout();
-        } finally {
-          forget();
-        }
+        await endpoints.logout();
+        forget();
       },
     }),
     [user, checking, accept, forget],
