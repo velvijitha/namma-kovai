@@ -1,0 +1,19 @@
+# What changes on a real server with a domain. Switch it on with these lines in deploy/.env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.https.yml
+#   DOMAIN=your-domain.example
+services:
+  web:
+    environment:
+      NGINX_ENVSUBST_TEMPLATE_DIR: /etc/nginx/modes/https
+      DOMAIN: ${DOMAIN:?Set DOMAIN in deploy/.env}
+      ACME_DIRECTORY: ${ACME_DIRECTORY:-https://acme-v02.api.letsencrypt.org/directory}
+    # Open to everybody: 80 only leads on to 443, and Let's Encrypt asks there.
+    ports: !override
+      - "80:8080"
+      - "443:8443"
+    volumes:
+      # Keep the certificates. Let's Encrypt gives only a few per week for the same name.
+      - certificates:/var/lib/acme
+
+volumes:
+  certificates:

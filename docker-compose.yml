@@ -1,5 +1,5 @@
 # Local development services: PostgreSQL (the data) and Redis (the cache).
-# The backend and frontend containers join in Phase 11.
+# The whole site in containers, as on a server, is in deploy/docker-compose.yml.
 #
 # Start:  docker compose up -d --wait
 # Stop:   docker compose down          (keeps your data)
@@ -21,9 +21,6 @@ services:
       - "127.0.0.1:5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
-      # Read-only copies of the SQL files, so psql inside the container can run them.
-      - ./backend/src/main/resources/db/migration:/schema/migration:ro
-      - ./backend/src/test/resources/db:/schema/tests:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s

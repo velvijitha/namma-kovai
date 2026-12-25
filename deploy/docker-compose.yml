@@ -1,0 +1,164 @@
+# The whole site, the way it runs on a server. (For writing code, use the docker-compose.yml in
+# the main folder: it starts only the database and Redis.)
+#
+# From this folder:
+#   docker compose up -d --build --wait     build and start, or update
+#   docker compose ps                       what is running, and is it healthy?
+#   docker compose logs -f web backend      watch the logs
+#   docker compose down                     stop (keeps all data)
+#
+# The settings come from the file ".env" in this folder. See .env.example.
+name: namma-kovai-live
+
+# The same rules for every container. The less a container may do, the less somebody can do who
+# breaks into it.
+x-rules: &rules
+  # Start again after a crash or when the server restarts.
+  restart: unless-stopped
+  # None of root's special rights, and no way to get them.
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  # Keep the last 30 MB of logs. Without a limit they fill the disk one day.
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: "3"}
+
+services:
+  # Nginx with the finished website: the only container that can be reached from outside.
+  web:
+    <<: *rules
+    build: ../frontend
+    image: namma-kovai/web
+    environment:
+      # local = http:// on this computer, https = a real domain (docker-compose.https.yml)
+      NGINX_ENVSUBST_TEMPLATE_DIR: /etc/nginx/modes/${SITE_MODE:-local}
+      NGINX_ENVSUBST_FILTER: "^(DOMAIN|ACME_DIRECTORY)$$"
+    ports:
+      # 127.0.0.1 = from this computer only.
+      - "127.0.0.1:${HTTP_PORT:-8088}:8080"
+    volumes:
+      - photos:/data/uploads:ro
+    # Nothing on its disk can be changed, except in these two folders in memory.
+    read_only: true
+    tmpfs: ["/tmp", "/etc/nginx/conf.d:uid=101,gid=101"]
+    mem_limit: 96m
+    networks: [front]
+    # Not "healthy": during an update the website then stays open, and only says "try again in a
+    # minute" where it needs the backend.
+    depends_on: [backend]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/up"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  backend:
+    <<: *rules
+    build: ../backend
+    image: namma-kovai/backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/nammakovai
+      DB_USERNAME: nammakovai
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in deploy/.env}
+      REDIS_HOST: redis
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in deploy/.env}
+      # Only for the very first start, see .env.example.
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - photos:/data/uploads
+    read_only: true
+    tmpfs: ["/tmp"]
+    mem_limit: 768m
+    # "front" also leads to the internet: the weekly map check needs it.
+    networks: [front, data]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      # "Ready" needs the database. Without Redis the site is only slower, so that is not checked.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/actuator/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      # Half a minute is normal, but a small, busy server may need a few. It is "healthy" as soon as
+      # it answers, so a long limit costs nothing.
+      start_period: 180s
+    # Time to finish the requests it is working on.
+    stop_grace_period: 40s
+
+  postgres:
+    <<: *rules
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in deploy/.env}
+    volumes:
+      - database:/var/lib/postgresql/data
+      # Runs once, when the database is still empty.
+      - ./postgres:/docker-entrypoint-initdb.d:ro
+    # It starts as root, takes over its data folder and then becomes the user "postgres".
+    cap_add: [CHOWN, DAC_READ_SEARCH, FOWNER, SETGID, SETUID]
+    mem_limit: 384m
+    shm_size: 128m
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -q -h 127.0.0.1 -U nammakovai -d nammakovai"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+
+  # A pure cache: nothing is saved to disk, so losing it never loses data.
+  redis:
+    <<: *rules
+    image: redis:8-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    user: redis
+    read_only: true
+    mem_limit: 192m
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # Copies the database and new photos into deploy/backups every day. The same tool brings a
+  # backup back:  docker compose exec backup sh site.sh help
+  backup:
+    <<: *rules
+    image: postgres:17-alpine
+    command: ["sh", "/tools/site.sh", "daily"]
+    working_dir: /tools
+    environment:
+      PGHOST: postgres
+      PGDATABASE: nammakovai
+      PGUSER: nammakovai
+      PGPASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in deploy/.env}
+      KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - photos:/data/uploads
+      - ./backups:/backups
+      - ./content:/content:ro
+      - ./tools:/tools:ro
+    # To put photos back it writes into a folder that belongs to the backend's user.
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    read_only: true
+    tmpfs: ["/tmp"]
+    mem_limit: 128m
+    init: true
+    networks: [data]
+    depends_on:
+      backend: {condition: service_healthy}
+
+networks:
+  # Nginx and the backend.
+  front:
+  # The backend, the database and Redis. No way in from outside and no way out to the internet.
+  data:
+    internal: true
+
+volumes:
+  database:
+  photos:

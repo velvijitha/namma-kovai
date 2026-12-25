@@ -1,0 +1,9 @@
+# Built or downloaded again inside the image.
+node_modules
+dist
+coverage
+*.tsbuildinfo
+# Never needed there.
+.env*
+Dockerfile
+.dockerignore

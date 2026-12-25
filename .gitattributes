@@ -1,2 +1,5 @@
 # Store text files with the same line endings on every computer.
 * text=auto
+# These run inside Linux containers, which do not understand Windows line endings.
+*.sh text eol=lf
+mvnw text eol=lf

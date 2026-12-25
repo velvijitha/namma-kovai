@@ -1,0 +1,6 @@
+# Trying it out on your own laptop: no domain, no certificate.
+server {
+    listen 8080;
+    include site/up.conf;
+    include site/pages.conf;
+}

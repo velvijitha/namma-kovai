@@ -11,6 +11,7 @@ backend/uploads/
 # Node / Vite
 frontend/node_modules/
 frontend/dist/
+frontend/coverage/
 
 # IDEs
 .idea/
@@ -31,3 +32,7 @@ scripts/photos/node_modules/
 
 # TypeScript build cache
 *.tsbuildinfo
+
+# The live site: its data copies and its backups (they contain personal data)
+deploy/content/
+deploy/backups/

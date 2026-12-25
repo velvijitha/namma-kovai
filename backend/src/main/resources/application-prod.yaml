@@ -2,6 +2,13 @@
 #   - Without the DB_ values or JWT_SECRET the app does not start.
 #   - Without REDIS_HOST it does start, but has no cache: /actuator/health then
 #     reports DOWN, so check that address after every deployment.
+server:
+  # Nginx stands in front of the backend and passes on the visitor's address in the header
+  # X-Forwarded-For. Without this line every visitor would seem to be Nginx, and ten wrong
+  # passwords of one person would lock out everybody. "native" believes the header only when it
+  # comes from a private network address, so a visitor cannot invent an address.
+  forward-headers-strategy: native
+
 spring:
   datasource:
     url: ${DB_URL}

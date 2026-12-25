@@ -1,0 +1,6 @@
+# Send only what the build needs. Everything else, and every secret, stays outside the image.
+*
+!.mvn
+!mvnw
+!pom.xml
+!src/main
