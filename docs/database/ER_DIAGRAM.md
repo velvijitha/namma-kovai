@@ -1,9 +1,20 @@
-# Namma Kovai: Database Design (ER Diagram)
+# The database
 
-PostgreSQL schema for Namma Kovai. The source of truth is the Flyway migrations in
-[`db/migration`](../../backend/src/main/resources/db/migration): V1 creates the tables, V2 adds
-the categories and cuisines, V3 adds the city directory (areas, listings, new events table) and
-V4 adds login sessions and V5 five more shop categories. This page shows the result after V5. GitHub renders the diagrams below automatically.
+The PostgreSQL tables of namma kovai. The source of truth is the Flyway migrations in
+[`db/migration`](../../backend/src/main/resources/db/migration): the numbered SQL files that Flyway runs
+in order, once each. GitHub draws the diagrams below by itself.
+
+| Version | What it did |
+|---|---|
+| V1 | Created the tables |
+| V2 | Added the categories and cuisines |
+| V3 | Added the city directory: areas, listings, a new events table |
+| V4 | Added login sessions |
+| V5 | Added five more shop categories |
+| V6 | Added the results of the weekly map check |
+| V7 | Added the word search and removed three indexes no query used |
+
+This page shows the result after V7.
 
 ## How to read the diagrams
 
@@ -19,11 +30,11 @@ each review belongs to exactly one user.
 
 The overview shows only tables and relationships. The four detailed diagrams
 after it show the columns. To stay readable they leave out `created_at` /
-`updated_at` (present on every table) and the "who did it" links
-`places.created_by`, `events.created_by`, `reviews.moderated_by` and
-`user_submissions.reviewer_id` (all of which point to `users`).
+`updated_at`, the "who did it" links `places.created_by`, `events.created_by`,
+`reviews.moderated_by`, `user_submissions.reviewer_id` and `osm_sync_runs.requested_by`
+(all of which point to `users`), and a few plain text fields such as phone numbers and web addresses.
 
-## 1. Overview: all 21 tables
+## 1. Overview: all 22 tables
 
 ```mermaid
 erDiagram
@@ -54,6 +65,7 @@ erDiagram
     places |o--o{ user_submissions : "corrected by"
     events |o--o{ user_submissions : "corrected by"
     users |o--o{ audit_logs : "performed"
+    users |o--o{ osm_sync_runs : "started"
 ```
 
 ## 2. Identity: who you are and what you may do
@@ -144,6 +156,7 @@ erDiagram
         integer rating_sum
         integer review_count
         tsvector search_vector "generated, for full-text search"
+        text search_words "generated, tidied name + area + short text"
         integer version "optimistic locking"
     }
     destinations {
@@ -242,6 +255,7 @@ erDiagram
     places |o--o{ user_submissions : "corrected by"
     events |o--o{ user_submissions : "corrected by"
     users |o--o{ audit_logs : "performed"
+    users |o--o{ osm_sync_runs : "started"
 
     reviews {
         bigint id PK
@@ -290,6 +304,21 @@ erDiagram
         jsonb after_state
         varchar request_id
     }
+    osm_sync_runs {
+        bigint id PK
+        varchar run_trigger "SCHEDULE or ADMIN"
+        varchar status "SUCCEEDED or FAILED"
+        timestamptz started_at
+        timestamptz finished_at
+        timestamptz map_date "how fresh the map was"
+        integer added
+        integer already_listed
+        integer duplicates
+        integer not_sorted
+        jsonb added_places
+        jsonb missing_places "gone from the map, only reported"
+        varchar message "why it failed"
+    }
 ```
 
 ## Tables at a glance
@@ -317,6 +346,7 @@ erDiagram
 | | `search_history` | one search | normalised query; user may be null |
 | Operations | `user_submissions` | one suggestion or correction | target rules depend on type |
 | | `audit_logs` | one admin change | append-only, enforced by triggers |
+| | `osm_sync_runs` | one weekly map check | finished not before it started; counts never negative |
 
 ## The design decisions
 
@@ -358,9 +388,9 @@ erDiagram
 | `uq_users_email` | login lookup |
 | `uq_places_slug`, `uq_events_slug` | detail pages (`/places/:slug`) |
 | `ix_places_category_status`, `ix_places_type_status` | listing pages and filters |
-| `ix_places_search`, `ix_events_search` (GIN) | full-text search |
-| `ix_places_name_trgm`, `ix_events_title_trgm` (GIN, trigram) | typo-tolerant search |
-| `ix_places_location` | "near me" bounding-box queries |
+| `ix_places_search_words` (GIN, trigram) | the search: each word anywhere in the name, area or short text |
+| `ix_places_search` (GIN) | the search: words that are only in the long description |
+| `ix_places_location` | places within some kilometres of a point ("Eat close by") |
 | `ix_destinations_hidden_gems` (partial) | hidden-gems page |
 | `ix_restaurant_cuisines_cuisine` | cuisine filter |
 | `ix_reviews_place_created` | reviews on a detail page |
@@ -373,5 +403,13 @@ erDiagram
 | `ix_search_history_user_recent`, `ix_search_history_created` | my history, analytics |
 | `ix_user_submissions_status_created` | admin submissions inbox |
 | `ix_audit_logs_entity`, `ix_audit_logs_actor` | history of one item or one admin |
+| `ix_audit_logs_created` | the change log, newest first |
 
-Phase 7 checks with `EXPLAIN ANALYZE` that each index is actually used.
+The rest (`ix_favorites_place`, `ix_user_roles_role` and the like) sit on foreign keys, so that
+deleting a row does not have to read a whole table. To see how often each index is used:
+
+```sql
+SELECT relname, indexrelname, idx_scan FROM pg_stat_user_indexes ORDER BY relname, idx_scan DESC;
+```
+
+PostgreSQL reads a small table from start to end even when it has an index, because that is faster.
