@@ -101,9 +101,15 @@ public class SubmissionService {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
+    @Transactional(readOnly = true)
+    public SubmissionResponse getForReview(Long id) {
+        Submission submission = find(id);
+        return SubmissionResponse.from(submission, fromJson(submission.getPayload()), true);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
     public SubmissionResponse review(Long id, Long adminId, SubmissionStatus decision, ReviewDecision body) {
-        Submission submission = submissions.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("This suggestion does not exist."));
+        Submission submission = find(id);
         if (submission.getStatus() != SubmissionStatus.PENDING) {
             throw new ConflictException("This suggestion was already " + submission.getStatus().name().toLowerCase()
                     + ".");
@@ -134,6 +140,11 @@ public class SubmissionService {
                         event ? "is not an event category" : "is not a category for places"));
         return new Submission(userId, request.type(), null, null, toJson(new SubmissionPayload(message,
                 request.evidenceUrl(), name, category.getId(), category.getName(), Texts.withoutHtml(request.area()))));
+    }
+
+    private Submission find(Long id) {
+        return submissions.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("This suggestion does not exist."));
     }
 
     private Place publicPlace(String slug) {

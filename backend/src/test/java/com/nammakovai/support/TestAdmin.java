@@ -3,6 +3,8 @@ package com.nammakovai.support;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.jayway.jsonpath.JsonPath;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.UUID;
 import org.springframework.boot.test.context.TestComponent;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -13,10 +15,13 @@ import org.springframework.test.web.servlet.assertj.MvcTestResult;
 public class TestAdmin {
 
     private static final String ADMIN = "/api/v1/admin";
+    /** Well before the token's 15 minutes are over: on a slow computer all tests together take longer. */
+    private static final Duration RENEW_AFTER = Duration.ofMinutes(5);
 
     private final TestBrowser browser;
     private final JdbcTemplate jdbc;
     private String token;
+    private Instant loggedInAt;
 
     public TestAdmin(TestBrowser browser, JdbcTemplate jdbc) {
         this.browser = browser;
@@ -26,9 +31,10 @@ public class TestAdmin {
     public record CreatedPlace(int id, String slug, int version) {
     }
 
-    /** Logs in once and keeps the token, because checking a password is slow on purpose. */
+    /** Keeps the token for a while, because checking a password is slow on purpose. */
     public synchronized String token() {
-        if (token == null) {
+        if (token == null || loggedInAt.plus(RENEW_AFTER).isBefore(Instant.now())) {
+            loggedInAt = Instant.now();
             token = browser.loginAs("admin@test.example", "test-admin-password").accessToken();
         }
         return token;

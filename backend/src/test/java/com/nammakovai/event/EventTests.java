@@ -97,6 +97,9 @@ class EventTests {
         assertThat(upcoming("&area=rs-puram")).contains(event.slug());
         assertThat(upcoming("&area=gandhipuram")).doesNotContain(event.slug());
         assertThat(upcoming("&q=" + word)).containsExactly(event.slug());
+        // Each word may be in a different field: the title, the kind of event and the area.
+        assertThat(upcoming("&q=hackathon rs puram " + word)).containsExactly(event.slug());
+        assertThat(upcoming("&q=hackathon gandhipuram " + word)).isEmpty();
     }
 
     @Test
@@ -132,6 +135,60 @@ class EventTests {
         CreatedEvent second = create(title, TODAY.plusDays(8), TODAY.plusDays(8), "");
 
         assertThat(second.slug()).isEqualTo(first.slug() + "-2");
+    }
+
+    @Test
+    void anEventIsChangedOnlyByWhoeverSawTheLatestVersion() {
+        String title = newName("Meetup");
+        CreatedEvent event = create(title, TODAY.plusDays(3), TODAY.plusDays(3), "");
+        CreatedEvent other = create(newName("Other"), TODAY.plusDays(3), TODAY.plusDays(3), "");
+        String path = "/events/" + event.id();
+        String version = ", \"version\": " + event.version();
+
+        expectProblemWith("version", admin.put(path, json(title, TODAY, TODAY, "")));
+        expectProblemWith("slug", admin.put(path, json(title, TODAY, TODAY, version + ", \"slug\": \"" + other.slug() + "\"")));
+
+        MvcTestResult saved = admin.put(path, json("New name", TODAY.plusDays(4), TODAY.plusDays(4), version));
+        assertThat(saved).hasStatusOk();
+        assertThat(saved).bodyJson().extractingPath("$.event.title").isEqualTo("New name");
+        assertThat(saved).bodyJson().extractingPath("$.event.slug").as("shared links keep working").isEqualTo(event.slug());
+
+        // A second administrator still has the old page open.
+        assertThat(admin.put(path, json("Old page", TODAY, TODAY, version))).hasStatus(409);
+        assertThat(admin.get(path)).hasStatusOk().bodyJson().extractingPath("$.event.title").isEqualTo("New name");
+        assertThat(admin.auditRows("EVENT", event.id())).as("create and one update").isEqualTo(2);
+    }
+
+    @Test
+    void anArchivedEventComesBackAsADraft() {
+        CreatedEvent event = create(newName("Comeback"), TODAY.plusDays(3), TODAY.plusDays(3), "");
+        assertThat(admin.post("/events/" + event.id() + "/restore", null)).as("not archived yet").hasStatus(409);
+        assertThat(admin.post("/events/" + event.id() + "/archive", null)).hasStatusOk();
+        assertThat(admin.get("/events?status=ARCHIVED&size=50")).hasStatusOk()
+                .bodyJson().extractingPath("$.items[*].id").asArray().contains(event.id());
+        assertThat(admin.post("/events/" + event.id() + "/restore", null)).hasStatusOk()
+                .bodyJson().extractingPath("$.status").isEqualTo("DRAFT");
+        assertThat(mvc.get().uri("/api/v1/events/" + event.slug())).as("still hidden").hasStatus(404);
+    }
+
+    @Test
+    void visitorsCorrectAPublicEvent() {
+        CreatedEvent event = create(newName("Fest"), TODAY.plusDays(3), TODAY.plusDays(3), "");
+        String token = browser.registerNewUser().accessToken();
+        String correction = """
+                {"type": "EVENT_CORRECTION", "eventSlug": "%s", "message": "The fest was moved to Sunday.",
+                 "evidenceUrl": "https://example.test/event"}""".formatted(event.slug());
+        assertThat(browser.post("/api/v1/submissions", token, correction)).as("a draft").hasStatus(404);
+        assertThat(admin.post("/events/" + event.id() + "/publish", null)).hasStatusOk();
+        assertThat(browser.post("/api/v1/submissions", token, correction)).hasStatus(201)
+                .bodyJson().extractingPath("$.eventSlug").isEqualTo(event.slug());
+    }
+
+    @Test
+    void aTamilTitleNeedsAWebAddress() {
+        expectProblemWith("slug", admin.post("/events", json("பொங்கல் விழா", TODAY, TODAY, "")));
+        assertThat(admin.post("/events", json("பொங்கல் விழா", TODAY, TODAY,
+                ", \"slug\": \"" + newName("pongal").replace(' ', '-') + "\""))).hasStatus(201);
     }
 
     @Test

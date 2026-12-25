@@ -7,7 +7,7 @@ import org.springframework.http.CacheControl;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-/** Serves the upload folder at /media/. In production Nginx will do this (Phase 11). */
+/** Serves the upload folder at /media/. On a server Nginx does this instead (frontend/nginx/site/pages.conf). */
 @Configuration
 @EnableConfigurationProperties(StorageProperties.class)
 public class MediaConfig implements WebMvcConfigurer {

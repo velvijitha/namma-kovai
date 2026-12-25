@@ -9,6 +9,7 @@ import com.nammakovai.place.dto.ImageDetails;
 import com.nammakovai.place.dto.ImageResponse;
 import com.nammakovai.storage.ImageProcessor;
 import com.nammakovai.storage.ImageStorage;
+import java.util.List;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -42,6 +43,14 @@ public class AdminImageService {
         this.storage = storage;
         this.audit = audit;
         this.transaction = new TransactionTemplate(transactionManager);
+    }
+
+    /** Also for drafts and archived places, whose public page does not exist. */
+    public List<ImageResponse> list(Long placeId) {
+        if (!places.existsById(placeId)) {
+            throw placeNotFound();
+        }
+        return images.findByPlace_IdOrderBySortOrderAscIdAsc(placeId).stream().map(ImageResponse::from).toList();
     }
 
     public ImageResponse add(Long placeId, byte[] file, ImageDetails details) {

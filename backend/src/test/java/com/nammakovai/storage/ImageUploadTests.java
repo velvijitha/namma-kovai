@@ -120,6 +120,16 @@ class ImageUploadTests {
     }
 
     @Test
+    void adminsSeeThePhotosOfAHiddenPlaceToo() throws IOException {
+        int photo = upload();
+        assertThat(admin.post("/places/" + place.id() + "/archive", null)).hasStatusOk();
+
+        assertThat(admin.get("/places/" + place.id() + "/images")).hasStatusOk()
+                .bodyJson().extractingPath("$[*].id").asArray().containsExactly(photo);
+        assertThat(admin.get("/places/999999/images")).hasStatus(404);
+    }
+
+    @Test
     void thereIsAlwaysExactlyOneCover() throws IOException {
         int first = upload();
         int second = upload();

@@ -3,6 +3,7 @@ package com.nammakovai.security;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.nammakovai.admin.AdminOverviewService;
 import com.nammakovai.audit.AuditService;
 import com.nammakovai.common.dto.PageParams;
 import com.nammakovai.place.AdminImageService;
@@ -33,6 +34,9 @@ class AdminAccessTests {
 
     @Autowired
     private AdminPlaceService places;
+
+    @Autowired
+    private AdminOverviewService overview;
 
     @Autowired
     private AdminImageService images;
@@ -76,7 +80,8 @@ class AdminAccessTests {
                 new TestingAuthenticationToken("1", null, "ROLE_CITIZEN"));
         PageParams page = new PageParams(0, 10);
 
-        assertThatThrownBy(() -> places.list(null, page)).isInstanceOf(AccessDeniedException.class);
+        assertThatThrownBy(() -> overview.load()).isInstanceOf(AccessDeniedException.class);
+        assertThatThrownBy(() -> places.list(null, null, null, null, page)).isInstanceOf(AccessDeniedException.class);
         assertThatThrownBy(() -> places.archive(1L)).isInstanceOf(AccessDeniedException.class);
         assertThatThrownBy(() -> images.delete(1L)).isInstanceOf(AccessDeniedException.class);
         assertThatThrownBy(() -> moderation.unhide(1L)).isInstanceOf(AccessDeniedException.class);

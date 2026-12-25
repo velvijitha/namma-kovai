@@ -12,7 +12,7 @@
 -- database is left exactly as it was. Sample rows use obviously fake names
 -- ("Sample ...", "...@example.test"): they are not real places or people.
 --
--- Run it with:  powershell -ExecutionPolicy Bypass -File scripts\test-schema.ps1
+-- SchemaConstraintTests runs it, together with all other backend tests.
 -- =============================================================================
 
 BEGIN;

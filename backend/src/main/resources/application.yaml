@@ -82,3 +82,13 @@ app:
   storage:
     # Uploaded photos. Git ignores this folder.
     directory: uploads
+  # The weekly OpenStreetMap check (OsmSyncService). It adds places that are new on the
+  # map, labelled "Needs verification", and lists the ones that have gone from it.
+  osm-sync:
+    # Sunday 4 a.m. (Asia/Kolkata). Seconds, minutes, hours, day, month, weekday. "-" = off.
+    cron: "0 0 4 * * SUN"
+    overpass-url: https://overpass-api.de/api/interpreter
+    timeout: 4m
+    retry-pause: 90s
+    # true: new places go live at once. false: they wait as drafts for an admin.
+    publish-new: true

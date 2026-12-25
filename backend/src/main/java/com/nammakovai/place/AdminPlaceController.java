@@ -1,5 +1,6 @@
 package com.nammakovai.place;
 
+import com.nammakovai.category.Section;
 import com.nammakovai.common.dto.PageParams;
 import com.nammakovai.common.dto.PageResponse;
 import com.nammakovai.config.OpenApiConfig;
@@ -14,6 +15,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Size;
 import java.net.URI;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.ResponseEntity;
@@ -40,10 +42,14 @@ public class AdminPlaceController {
     }
 
     @GetMapping("/places")
-    @Operation(summary = "List all places, including drafts and archived ones")
+    @Operation(summary = "List all places, including drafts and archived ones. All filters are optional")
     public PageResponse<AdminPlaceRow> list(
-            @RequestParam(required = false) PlaceStatus status, @Valid @ParameterObject PageParams page) {
-        return service.list(status, page);
+            @RequestParam(required = false) PlaceStatus status,
+            @RequestParam(required = false) VerificationStatus verification,
+            @RequestParam(required = false) Section section,
+            @RequestParam(required = false) @Size(max = 60) String q,
+            @Valid @ParameterObject PageParams page) {
+        return service.list(status, verification, section, q, page);
     }
 
     @GetMapping("/places/{id}")

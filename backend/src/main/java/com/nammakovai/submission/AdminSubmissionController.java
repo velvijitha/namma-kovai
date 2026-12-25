@@ -38,6 +38,12 @@ public class AdminSubmissionController {
         return service.listForReview(status, page);
     }
 
+    @GetMapping("/{id}")
+    @Operation(summary = "One suggestion, for example to fill in the form for a new listing")
+    public SubmissionResponse get(@PathVariable Long id) {
+        return service.getForReview(id);
+    }
+
     @PostMapping("/{id}/approve")
     @Operation(summary = "Mark as approved, after you have edited the listing yourself")
     public SubmissionResponse approve(@PathVariable Long id, @CurrentUserId Long adminId,

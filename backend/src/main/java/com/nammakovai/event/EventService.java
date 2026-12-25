@@ -1,6 +1,7 @@
 package com.nammakovai.event;
 
 import com.nammakovai.common.CoimbatoreTime;
+import com.nammakovai.common.SearchWords;
 import com.nammakovai.common.dto.PageParams;
 import com.nammakovai.common.dto.PageResponse;
 import com.nammakovai.common.exception.ResourceNotFoundException;
@@ -9,7 +10,6 @@ import com.nammakovai.event.dto.EventCard;
 import com.nammakovai.event.dto.EventPage;
 import java.time.LocalDate;
 import java.util.EnumSet;
-import java.util.Locale;
 import java.util.Set;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -37,10 +37,10 @@ public class EventService {
     public PageResponse<EventCard> list(When when, String category, String area, String search, PageParams page) {
         LocalDate today = CoimbatoreTime.today();
         PageRequest request = PageRequest.of(page.page(), page.size());
-        String pattern = likePattern(search);
+        String words = SearchWords.withoutFillers(Texts.clean(search));
         var found = when == When.PAST
-                ? events.findPast(PUBLIC, Texts.clean(category), Texts.clean(area), pattern, today, request)
-                : events.findUpcoming(PUBLIC, Texts.clean(category), Texts.clean(area), pattern, today, request);
+                ? events.findPast(PUBLIC, Texts.clean(category), Texts.clean(area), words, today, request)
+                : events.findUpcoming(PUBLIC, Texts.clean(category), Texts.clean(area), words, today, request);
         return PageResponse.of(found, EventCard::from);
     }
 
@@ -48,14 +48,5 @@ public class EventService {
         return events.findBySlugAndStatusIn(slug, PUBLIC)
                 .map(EventPage::from)
                 .orElseThrow(() -> new ResourceNotFoundException("This event does not exist."));
-    }
-
-    /** The same "contains" search as for places; % and _ are escaped. */
-    private static String likePattern(String search) {
-        String text = Texts.clean(search);
-        if (text == null) {
-            return null;
-        }
-        return "%" + text.toLowerCase(Locale.ROOT).replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
     }
 }

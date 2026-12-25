@@ -7,3 +7,10 @@ app:
   initial-admin:
     email: admin@test.example
     password: test-admin-password
+  osm-sync:
+    # The tests never ask the real server. This address refuses at once (nothing listens
+    # on port 9), so a test can check what a failed run does without waiting.
+    cron: "-"
+    overpass-url: http://127.0.0.1:9/api/interpreter
+    timeout: 5s
+    retry-pause: 0s

@@ -8,10 +8,12 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.io.IOException;
+import java.util.List;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -33,6 +35,12 @@ public class AdminImageController {
 
     public AdminImageController(AdminImageService service) {
         this.service = service;
+    }
+
+    @GetMapping("/places/{placeId}/images")
+    @Operation(summary = "The photos of any place, also of a draft")
+    public List<ImageResponse> list(@PathVariable Long placeId) {
+        return service.list(placeId);
     }
 
     @PostMapping(path = "/places/{placeId}/images", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

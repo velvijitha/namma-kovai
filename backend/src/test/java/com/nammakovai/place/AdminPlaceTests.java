@@ -5,10 +5,12 @@ import static com.nammakovai.support.TestAdmin.detailsJson;
 import static com.nammakovai.support.TestAdmin.newName;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.jayway.jsonpath.JsonPath;
 import com.nammakovai.common.CoimbatoreTime;
 import com.nammakovai.support.IntegrationTest;
 import com.nammakovai.support.TestAdmin;
 import com.nammakovai.support.TestAdmin.CreatedPlace;
+import com.nammakovai.support.TestBrowser;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
@@ -30,6 +32,26 @@ class AdminPlaceTests {
         assertThat(admin.get("/places/" + place.id())).hasStatusOk();
         assertThat(admin.get("/places?status=DRAFT&size=50")).hasStatusOk()
                 .bodyJson().extractingPath("$.items[*].id").asArray().contains(place.id());
+    }
+
+    @Test
+    void findsPlacesByNameAreaStatusAndSection() {
+        String name = newName("Findable 100%");
+        CreatedPlace college = admin.publishedListing(name, "engineering-colleges", null);
+        CreatedPlace draft = admin.draftDestination(name);
+        String search = "/places?q=" + name.toUpperCase();
+
+        assertThat(admin.get(search)).hasStatusOk().bodyJson().extractingPath("$.items[*].id").asArray()
+                .as("newest first").containsExactly(draft.id(), college.id());
+        assertThat(admin.get(search + "&status=DRAFT")).bodyJson().extractingPath("$.items[*].id").asArray()
+                .containsExactly(draft.id());
+        assertThat(admin.get(search + "&section=EDUCATION")).bodyJson().extractingPath("$.items[*].id").asArray()
+                .containsExactly(college.id());
+        assertThat(admin.get(search + "&verification=VERIFIED")).bodyJson().extractingPath("$.totalItems").isEqualTo(0);
+        assertThat(admin.get("/places?section=EDUCATION&q=" + college.slug())).bodyJson().extractingPath("$.items[0].area")
+                .isEqualTo("Test area");
+        assertThat(admin.get("/places?q=" + "x".repeat(61))).hasStatus(400);
+        assertThat(admin.get("/places?section=NOWHERE")).hasStatus(400);
     }
 
     @Test
@@ -110,6 +132,23 @@ class AdminPlaceTests {
         assertThat(result).bodyJson().extractingPath("$.details.name").isEqualTo(newName);
         assertThat(result).bodyJson().extractingPath("$.slug").isEqualTo(place.slug());
         assertThat(result).bodyJson().extractingPath("$.version").isEqualTo(place.version() + 1);
+    }
+
+    @Test
+    void aRestaurantIsEditedWithItsCuisinesAndPrice() {
+        CreatedPlace cafe = admin.publishedRestaurant();
+        int version = JsonPath.read(TestBrowser.body(admin.get("/places/" + cafe.id())), "$.version");
+        String path = "/restaurants/" + cafe.id();
+        String name = newName("Renamed cafe");
+
+        MvcTestResult saved = admin.put(path, admin.restaurantJson(name, "cafe", version).replace("PURE_VEG", "VEG_AND_NON_VEG"));
+        assertThat(saved).hasStatusOk();
+        assertThat(saved).bodyJson().extractingPath("$.details.name").isEqualTo(name);
+        assertThat(saved).bodyJson().extractingPath("$.restaurant.vegType").isEqualTo("VEG_AND_NON_VEG");
+        assertThat(saved).bodyJson().extractingPath("$.restaurant.cuisines.length()").isEqualTo(2);
+        assertThat(admin.put(path, admin.restaurantJson(name, "cafe", version))).as("an old page").hasStatus(409);
+        expectProblemWith("details.source", admin.put(path, admin.restaurantJson(name, "cafe", version + 1)
+                .replace("\"Test data\"", "null")));
     }
 
     @Test

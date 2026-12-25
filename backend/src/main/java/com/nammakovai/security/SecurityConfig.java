@@ -1,6 +1,7 @@
 package com.nammakovai.security;
 
 import jakarta.servlet.DispatcherType;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -15,6 +16,8 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtGra
 import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
 import org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
+import org.springframework.web.servlet.HandlerExceptionResolver;
 
 /** Who may call which address. Every request passes through these rules first. */
 @Configuration
@@ -24,8 +27,11 @@ public class SecurityConfig {
     private static final String AUTH_PATH = "/api/v1/auth/";
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityErrorHandler errorHandler) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityErrorHandler errorHandler, RateLimiter limiter,
+            @Qualifier("handlerExceptionResolver") HandlerExceptionResolver errorPages) throws Exception {
         return http
+                // Right after we know who is asking.
+                .addFilterAfter(new RequestLimitFilter(limiter, errorPages), AnonymousAuthenticationFilter.class)
                 .authorizeHttpRequests(rules -> rules
                         // Internal forward to the error page; the original request was already checked.
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()

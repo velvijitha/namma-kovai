@@ -4,9 +4,11 @@ import com.nammakovai.auth.dto.AuthResponse;
 import com.nammakovai.auth.dto.LoginRequest;
 import com.nammakovai.auth.dto.RegisterRequest;
 import com.nammakovai.common.exception.UnauthorizedException;
+import com.nammakovai.security.ClientAddress;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,14 +35,14 @@ public class AuthController {
 
     @PostMapping("/register")
     @Operation(summary = "Create a citizen account and log in")
-    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
-        return cookie.respond(HttpStatus.CREATED, authService.register(request));
+    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request, HttpServletRequest http) {
+        return cookie.respond(HttpStatus.CREATED, authService.register(request, ClientAddress.of(http)));
     }
 
     @PostMapping("/login")
     @Operation(summary = "Log in with e-mail and password")
-    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
-        return cookie.respond(HttpStatus.OK, authService.login(request));
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request, HttpServletRequest http) {
+        return cookie.respond(HttpStatus.OK, authService.login(request, ClientAddress.of(http)));
     }
 
     @PostMapping("/refresh")

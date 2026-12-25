@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.apache.tomcat.util.http.InvalidParameterException;
 import org.hibernate.exception.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -68,6 +69,22 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(UnauthorizedException.class)
     ResponseEntity<Object> handleUnauthorized(UnauthorizedException ex, WebRequest request) {
         return respondUnauthorized(ex, ex.getMessage(), request);
+    }
+
+    /** Too many wrong passwords, or too many requests. Retry-After tells programs when to come back. */
+    @ExceptionHandler(TooManyRequestsException.class)
+    ResponseEntity<Object> handleTooMany(TooManyRequestsException ex, WebRequest request) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.set(HttpHeaders.RETRY_AFTER, String.valueOf(ex.getSeconds()));
+        return handleExceptionInternal(ex,
+                ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS, ex.getMessage()),
+                headers, HttpStatus.TOO_MANY_REQUESTS, request);
+    }
+
+    /** An address like ?q=%zz. That is the visitor's mistake, not ours, so it must not fill our error log. */
+    @ExceptionHandler(InvalidParameterException.class)
+    ResponseEntity<Object> handleBrokenAddress(InvalidParameterException ex, WebRequest request) {
+        return respond(ex, HttpStatus.BAD_REQUEST, "This web address is not written correctly.", request);
     }
 
     // ---- Spring Security exceptions (see SecurityErrorHandler) --------------

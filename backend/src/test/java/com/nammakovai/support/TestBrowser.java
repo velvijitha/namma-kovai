@@ -4,6 +4,7 @@ import com.jayway.jsonpath.JsonPath;
 import jakarta.servlet.http.Cookie;
 import java.io.UnsupportedEncodingException;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 import org.springframework.boot.test.context.TestComponent;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -33,6 +34,12 @@ public class TestBrowser {
         return "user-" + UUID.randomUUID() + "@test.example";
     }
 
+    /** Like in real life, every browser has its own internet address, so nobody uses up the attempts of others. */
+    public static String newAddress() {
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        return "10.%d.%d.%d".formatted(random.nextInt(256), random.nextInt(256), random.nextInt(256));
+    }
+
     public Login registerNewUser() {
         return toLogin(register(newEmail(), PASSWORD, "Test User"));
     }
@@ -42,12 +49,20 @@ public class TestBrowser {
     }
 
     public MvcTestResult register(String email, String password, String displayName) {
-        return postJson("/api/v1/auth/register", """
+        return registerFrom(newAddress(), email, password, displayName);
+    }
+
+    public MvcTestResult registerFrom(String address, String email, String password, String displayName) {
+        return postJsonFrom(address, "/api/v1/auth/register", """
                 {"email": "%s", "password": "%s", "displayName": "%s"}""".formatted(email, password, displayName));
     }
 
     public MvcTestResult login(String email, String password) {
-        return postJson("/api/v1/auth/login", """
+        return loginFrom(newAddress(), email, password);
+    }
+
+    public MvcTestResult loginFrom(String address, String email, String password) {
+        return postJsonFrom(address, "/api/v1/auth/login", """
                 {"email": "%s", "password": "%s"}""".formatted(email, password));
     }
 
@@ -86,7 +101,7 @@ public class TestBrowser {
 
     /** Without a token this is a visitor who is not logged in. */
     public MvcTestResult send(HttpMethod method, String uri, String accessToken, String json) {
-        var request = mvc.method(method).uri(uri);
+        var request = mvc.method(method).uri(uri).remoteAddress(newAddress());
         if (accessToken != null) {
             request.header(HttpHeaders.AUTHORIZATION, "Bearer " + accessToken);
         }
@@ -97,7 +112,12 @@ public class TestBrowser {
     }
 
     public MvcTestResult postJson(String uri, String json) {
-        return mvc.post().uri(uri).contentType(MediaType.APPLICATION_JSON).content(json).exchange();
+        return postJsonFrom(newAddress(), uri, json);
+    }
+
+    public MvcTestResult postJsonFrom(String address, String uri, String json) {
+        return mvc.post().uri(uri).remoteAddress(address).contentType(MediaType.APPLICATION_JSON).content(json)
+                .exchange();
     }
 
     public static Login toLogin(MvcTestResult result) {

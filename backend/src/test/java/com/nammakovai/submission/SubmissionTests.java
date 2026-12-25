@@ -151,6 +151,21 @@ class SubmissionTests {
                 .containsExactly("We could not find this clinic.", "Added to the hospital list.");
     }
 
+    @Test
+    void administratorsAreLedToTheEntryEvenWhenItIsHidden() {
+        String author = browser.registerNewUser().accessToken();
+        var place = admin.publishedDestination();
+        MvcTestResult sent = browser.post(SUBMISSIONS, author, correction(place.slug(), "This place has closed."));
+        assertThat(sent).bodyJson().extractingPath("$.placeId").as("only for administrators").isNull();
+        int id = id(sent);
+        assertThat(admin.post("/places/" + place.id() + "/archive", null)).hasStatusOk();
+
+        MvcTestResult found = admin.get("/submissions/" + id);
+        assertThat(found).hasStatusOk().bodyJson().extractingPath("$.placeId").isEqualTo(place.id());
+        assertThat(found).bodyJson().extractingPath("$.place").as("no public page any more").isNull();
+        assertThat(admin.get("/submissions/999999")).hasStatus(404);
+    }
+
     private static String correction(String placeSlug, String message) {
         return """
                 {"type": "PLACE_CORRECTION", "placeSlug": "%s", "message": "%s",

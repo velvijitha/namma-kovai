@@ -1,5 +1,6 @@
 package com.nammakovai.audit;
 
+import com.nammakovai.common.cache.PublicCache;
 import com.nammakovai.common.dto.PageParams;
 import com.nammakovai.common.dto.PageResponse;
 import com.nammakovai.common.web.RequestIdFilter;
@@ -29,10 +30,12 @@ public class AuditService {
 
     private final JdbcClient jdbc;
     private final JsonMapper json;
+    private final PublicCache cache;
 
-    public AuditService(JdbcClient jdbc, JsonMapper json) {
+    public AuditService(JdbcClient jdbc, JsonMapper json, PublicCache cache) {
         this.jdbc = jdbc;
         this.json = json;
+        this.cache = cache;
     }
 
     /**
@@ -41,6 +44,8 @@ public class AuditService {
      * an entry.
      *
      * The actor is read from the login itself, so no caller can forget it or get it wrong.
+     * For the same reason the cache is cleared here: every change by an admin or by the weekly map
+     * check passes this method, so visitors never see the old version.
      */
     @Transactional(propagation = Propagation.MANDATORY)
     public void record(AuditAction action, AuditEntity entityType, Long entityId, Object before, Object after) {
@@ -65,6 +70,7 @@ public class AuditService {
                 .param("requestId", MDC.get(RequestIdFilter.MDC_KEY))
                 .param("ipAddress", ipAddress)
                 .update();
+        cache.clearAfterCommit();
     }
 
     /** Newest first. Both filters are optional. */

@@ -17,7 +17,7 @@ public class OpenApiConfig {
     OpenAPI nammaKovaiOpenApi() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Namma Kovai API")
+                        .title("namma kovai API")
                         .version("v1")
                         .description("Discover places, food, events and hackathons in Coimbatore."))
                 .components(new Components().addSecuritySchemes(BEARER, new SecurityScheme()

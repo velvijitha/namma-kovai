@@ -7,12 +7,14 @@ import com.nammakovai.audit.AuditEntity;
 import com.nammakovai.audit.AuditService;
 import com.nammakovai.category.Category;
 import com.nammakovai.category.CategoryRepository;
+import com.nammakovai.category.Section;
 import com.nammakovai.common.CoimbatoreTime;
 import com.nammakovai.common.dto.PageParams;
 import com.nammakovai.common.dto.PageResponse;
 import com.nammakovai.common.exception.ConflictException;
 import com.nammakovai.common.exception.InvalidFieldException;
 import com.nammakovai.common.exception.ResourceNotFoundException;
+import com.nammakovai.common.validation.Texts;
 import com.nammakovai.place.dto.AdminPlaceResponse;
 import com.nammakovai.place.dto.AdminPlaceRow;
 import com.nammakovai.place.dto.DestinationRequest;
@@ -22,6 +24,7 @@ import com.nammakovai.place.dto.PlaceDetails;
 import com.nammakovai.place.dto.RestaurantRequest;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.domain.Sort;
@@ -64,9 +67,11 @@ public class AdminPlaceService {
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<AdminPlaceRow> list(PlaceStatus status, PageParams page) {
+    public PageResponse<AdminPlaceRow> list(PlaceStatus status, VerificationStatus verification, Section section,
+            String search, PageParams page) {
         Sort newestFirst = Sort.by("createdAt", "id").descending();
-        return PageResponse.of(places.findForAdmin(status, page.sortedBy(newestFirst)), AdminPlaceRow::from);
+        return PageResponse.of(places.findForAdmin(status, verification, section, likePattern(search),
+                page.sortedBy(newestFirst)), AdminPlaceRow::from);
     }
 
     @Transactional(readOnly = true)
@@ -260,6 +265,18 @@ public class AdminPlaceService {
 
     private Place find(Long id) {
         return places.findById(id).orElseThrow(AdminPlaceService::notFound);
+    }
+
+    /**
+     * Admins look for a name they know, so here a simple "contains" is enough. % and _ are
+     * wildcards in SQL LIKE, so they are escaped: searching for "100%" finds "100%", not everything.
+     */
+    private static String likePattern(String search) {
+        String text = Texts.clean(search);
+        if (text == null) {
+            return null;
+        }
+        return "%" + text.toLowerCase(Locale.ROOT).replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
     }
 
     private static ResourceNotFoundException notFound() {

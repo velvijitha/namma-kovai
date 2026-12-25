@@ -45,7 +45,8 @@ class AuditLogTests {
         assertThat(log).bodyJson().extractingPath("$.items[1].before").isNull();
         assertThat(log).bodyJson().extractingPath("$.items[0].actorId").isEqualTo(1);
         assertThat(log).bodyJson().extractingPath("$.items[0].actorName").asString().isNotBlank();
-        assertThat(log).bodyJson().extractingPath("$.items[0].ipAddress").isEqualTo("127.0.0.1");
+        assertThat(log).bodyJson().extractingPath("$.items[0].ipAddress")
+                .isEqualTo(change.getRequest().getRemoteAddr());
         assertThat(log).bodyJson().extractingPath("$.items[0].requestId")
                 .isEqualTo(change.getResponse().getHeader("X-Request-Id"));
         assertThat(log).bodyJson().extractingPath("$.totalItems").isEqualTo(2);

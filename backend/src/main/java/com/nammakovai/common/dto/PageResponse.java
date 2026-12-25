@@ -11,4 +11,9 @@ public record PageResponse<T>(List<T> items, int page, int size, long totalItems
         return new PageResponse<>(page.getContent().stream().map(toDto).toList(),
                 page.getNumber(), page.getSize(), page.getTotalElements(), page.getTotalPages());
     }
+
+    /** For lists that come from plain SQL: the finished items of this page and the number of all of them. */
+    public static <T> PageResponse<T> of(List<T> items, PageParams page, long total) {
+        return new PageResponse<>(items, page.page(), page.size(), total, (int) Math.ceilDiv(total, page.size()));
+    }
 }

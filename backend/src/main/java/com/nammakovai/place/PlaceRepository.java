@@ -1,6 +1,8 @@
 package com.nammakovai.place;
 
 import com.nammakovai.category.Section;
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -12,52 +14,43 @@ import org.springframework.data.jpa.repository.Query;
 /** Works for every kind of place at once. */
 public interface PlaceRepository extends JpaRepository<Place, Long> {
 
-    /**
-     * The filters of the public list. Every filter is optional (null = no filter). Subclass
-     * fields are checked with "exists" subqueries, so the query stays one SELECT over places.
-     */
-    String PUBLIC_FILTERS = """
-            from Place p left join p.locality a
-            where p.status = com.nammakovai.place.PlaceStatus.ACTIVE
-              and (:section is null or p.category.section = :section)
-              and (:categorySlug is null or p.category.slug = :categorySlug)
-              and (:areaSlug is null or a.slug = :areaSlug)
-              and (:scope is null or p.scope = :scope)
-              and (:hiddenGem is null
-                   or exists (select d.id from Destination d where d.id = p.id and d.hiddenGem = :hiddenGem))
-              and (:vegType is null
-                   or exists (select r.id from Restaurant r where r.id = p.id and r.vegType = :vegType))
-              and (:cuisineSlug is null
-                   or exists (select r.id from Restaurant r join r.cuisines c where r.id = p.id and c.slug = :cuisineSlug))
-              and (:pattern is null
-                   or lower(p.name) like :pattern escape '!'
-                   or lower(p.area) like :pattern escape '!'
-                   or lower(p.shortDescription) like :pattern escape '!'
-                   or lower(p.category.name) like :pattern escape '!'
-                   or lower(a.name) like :pattern escape '!'
-                   or exists (select r.id from Restaurant r join r.cuisines c
-                              where r.id = p.id and lower(c.name) like :pattern escape '!'))
-            """;
-
-    /** Places with photos first (they make the better first impression), then by name. */
-    @EntityGraph(attributePaths = {"category", "locality"})
-    @Query(value = "select p " + PUBLIC_FILTERS + """
-            order by case when exists (select i.id from PlaceImage i where i.place = p) then 0 else 1 end,
-                     p.name, p.id""",
-            countQuery = "select count(p) " + PUBLIC_FILTERS)
-    Page<Place> findPublic(Section section, String categorySlug, String areaSlug, Scope scope, Boolean hiddenGem,
-            VegType vegType, String cuisineSlug, String pattern, Pageable page);
-
     @EntityGraph(attributePaths = {"category", "locality"})
     Optional<Place> findBySlugAndStatus(String slug, PlaceStatus status);
+
+    /** In any order: PlaceCards sorts them. */
+    @EntityGraph(attributePaths = {"category", "locality"})
+    List<Place> findByIdIn(Collection<Long> ids);
 
     boolean existsByIdAndStatus(Long id, PlaceStatus status);
 
     boolean existsBySlug(String slug);
 
+    @Query("""
+            select distinct r.priceLevel from Restaurant r
+            where r.status = com.nammakovai.place.PlaceStatus.ACTIVE and r.priceLevel is not null
+              and (:section is null or r.category.section = :section)
+            order by r.priceLevel""")
+    List<Integer> findPriceLevels(Section section);
+
+    @Query("""
+            select count(p) from Place p
+            where p.status = com.nammakovai.place.PlaceStatus.ACTIVE and p.reviewCount > 0
+              and (:section is null or p.category.section = :section)""")
+    long countReviewed(Section section);
+
+    /** Every filter is optional. The search also looks in the web address. */
     @EntityGraph(attributePaths = "category")
-    @Query("select p from Place p where (:status is null or p.status = :status)")
-    Page<Place> findForAdmin(PlaceStatus status, Pageable page);
+    @Query("""
+            select p from Place p
+            where (:status is null or p.status = :status)
+              and (:verification is null or p.verificationStatus = :verification)
+              and (:section is null or p.category.section = :section)
+              and (:pattern is null
+                   or lower(p.name) like :pattern escape '!'
+                   or lower(p.area) like :pattern escape '!'
+                   or p.slug like :pattern escape '!')""")
+    Page<Place> findForAdmin(PlaceStatus status, VerificationStatus verification, Section section, String pattern,
+            Pageable page);
 
     /**
      * Lets the database do the adding. Reading the numbers, adding in Java and writing them

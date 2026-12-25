@@ -1,5 +1,6 @@
 package com.nammakovai.review;
 
+import com.nammakovai.common.cache.PublicCache;
 import com.nammakovai.common.dto.PageParams;
 import com.nammakovai.common.dto.PageResponse;
 import com.nammakovai.common.exception.ConflictException;
@@ -30,11 +31,13 @@ public class ReviewService {
     private final ReviewRepository reviews;
     private final PlaceRepository places;
     private final UserRepository users;
+    private final PublicCache cache;
 
-    public ReviewService(ReviewRepository reviews, PlaceRepository places, UserRepository users) {
+    public ReviewService(ReviewRepository reviews, PlaceRepository places, UserRepository users, PublicCache cache) {
         this.reviews = reviews;
         this.places = places;
         this.users = users;
+        this.cache = cache;
     }
 
     @Transactional(readOnly = true)
@@ -60,7 +63,7 @@ public class ReviewService {
         Review review = new Review(places.getReferenceById(placeId), users.getReferenceById(userId));
         write(review, request);
         reviews.save(review);
-        places.changeRating(placeId, request.rating(), 1);
+        changeRating(placeId, request.rating(), 1);
         return OwnReviewResponse.from(review);
     }
 
@@ -68,14 +71,20 @@ public class ReviewService {
         Review review = findOwnForUpdate(userId, reviewId);
         int difference = request.rating() - review.getRating();
         write(review, request);
-        places.changeRating(review.getPlace().getId(), difference, 0);
+        changeRating(review.getPlace().getId(), difference, 0);
         return OwnReviewResponse.from(review);
     }
 
     public void delete(Long userId, Long reviewId) {
         Review review = findOwnForUpdate(userId, reviewId);
         reviews.delete(review);
-        places.changeRating(review.getPlace().getId(), -review.getRating(), -1);
+        changeRating(review.getPlace().getId(), -review.getRating(), -1);
+    }
+
+    /** The lists show the stars, so what the cache remembers is old from now on. */
+    private void changeRating(Long placeId, int sumChange, int countChange) {
+        places.changeRating(placeId, sumChange, countChange);
+        cache.clearAfterCommit();
     }
 
     /** Reviews are plain text, so HTML tags are removed before saving. */

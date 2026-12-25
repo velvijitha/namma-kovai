@@ -123,8 +123,11 @@ class RegisterAndLoginTests {
     @Test
     void passwordLimitIsCountedInBytes() {
         // 24 Tamil letters are 72 bytes: the most BCrypt can use. One more is too long.
-        assertThat(browser.register(newEmail(), "க".repeat(24), "Asha")).hasStatus(201);
-        assertThat(browser.register(newEmail(), "க".repeat(25), "Asha")).hasStatus(400);
+        String letters = "கசடதபறயரலவ".repeat(3);
+        assertThat(browser.register(newEmail(), letters.substring(0, 24), "Asha")).hasStatus(201);
+        MvcTestResult tooLong = browser.register(newEmail(), letters.substring(0, 25), "Asha");
+        assertThat(tooLong).hasStatus(400);
+        assertThat(tooLong).bodyJson().extractingPath("$.errors[0].message").asString().contains("long");
     }
 
     @Test

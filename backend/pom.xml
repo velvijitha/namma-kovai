@@ -5,14 +5,14 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.2.0</version>
+		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.nammakovai</groupId>
 	<artifactId>namma-kovai-backend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>namma-kovai-backend</name>
-	<description>Namma Kovai REST API</description>
+	<description>namma kovai REST API</description>
 	<properties>
 		<java.version>21</java.version>
 		<!-- "mvnw spring-boot:run" uses the dev profile. The packaged jar has NO default profile,
@@ -130,5 +130,35 @@
 			</plugin>
 		</plugins>
 	</build>
+
+	<profiles>
+		<!-- Shows which lines no test runs: mvnw -Pcoverage test, then open target/site/jacoco/index.html -->
+		<profile>
+			<id>coverage</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.jacoco</groupId>
+						<artifactId>jacoco-maven-plugin</artifactId>
+						<version>0.8.16</version>
+						<executions>
+							<execution>
+								<goals>
+									<goal>prepare-agent</goal>
+								</goals>
+							</execution>
+							<execution>
+								<id>report</id>
+								<phase>test</phase>
+								<goals>
+									<goal>report</goal>
+								</goals>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 
 </project>
